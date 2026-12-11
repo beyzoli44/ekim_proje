@@ -1,0 +1,16 @@
+# Uygulamanın genel ayarları. Bu dosya repoya girer, içine şifre YAZILMAZ.
+# Veritabanı bağlantı bilgileri application-local.yml dosyasındadır.
+
+spring:
+  application:
+    name: camasirhane-backend   # Uygulamanın adı (loglarda görünür)
+  profiles:
+    active: local               # application-local.yml dosyasını da yükler
+  jpa:
+    hibernate:
+      ddl-auto: none            # Şemayı veritabanı ekibinin schema.sql dosyası yönetir, Java tablo oluşturmaz
+    open-in-view: false         # Veritabanı bağlantısı istek boyunca açık tutulmaz
+    show-sql: false             # Çalışan SQL sorgularını konsola yazdırma (gerekirse true yapılabilir)
+
+server:
+  port: 8080                    # Uygulamanın çalışacağı port: http://localhost:8080

@@ -1,0 +1,8 @@
+# Bu dosyayı kopyalayıp adını application-local.yml yapın ve kendi PostgreSQL şifrenizi yazın.
+# application-local.yml asla commitlenmez.
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/camasirhane   # pgAdmin'de oluşturduğunuz veritabanı
+    username: postgres                                 # PostgreSQL kullanıcı adınız
+    password: SIFRENIZI_YAZIN                          # PostgreSQL şifreniz
