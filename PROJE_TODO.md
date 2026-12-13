@@ -132,7 +132,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 - [x] `kuyruk/` paketine geliş sırası ve öncelik stratejilerini yaz. Geliş sırası en eski kaydı seçsin. Öncelik stratejisi önce yüksek önceliği, sonra en eski kaydı seçsin. İki kuralda zaman eşitse küçük kayıt kimliği kazansın. Rana'ya üretimde kullanacağı geliş sırası stratejisinin çağrısını ver.
 - [x] `bildirim/` paketinde `SiraGeldi(kullaniciId, slotId)` olayını dinle. Beyza Mazıcı'nın tablolarıyla eşleyip ilgili öğrenciye sıra bildirimi yaz. Aynı olayı tekrar işlediğinde öğrenci ve slot için tek bildirim kalsın.
 - [x] `tasarim_kaliplari/strategy.md` ve `observer.md` dosyalarına UML ve demo adımlarını koy.
-- [ ] **Geçiş koşulu.** Üç örnek kayıtla iki stratejinin farklı öğrenci seçtiği, aynı bildirimin iki kez kaydedilmediği gösterildi. Olay tipi Rana'ya teslim edildi ve PR birleşti.
+- [x] **Geçiş koşulu.** Üç örnek kayıtla iki stratejinin farklı öğrenci seçtiği, aynı bildirimin iki kez kaydedilmediği gösterildi. Olay tipi Rana'ya teslim edildi ve PR birleşti.
 
 ### 17. Rana — Kuyruk ve bildirim API'lerini bağla
 **Dal:** `feature/kuyruk-bildirim-api` · **İnceleyen:** Büşra
