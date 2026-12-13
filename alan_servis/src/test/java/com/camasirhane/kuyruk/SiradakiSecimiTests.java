@@ -24,7 +24,7 @@ import com.camasirhane.bildirim.SiraGeldi;
 import com.camasirhane.rezervasyon.RezervasyonServisi;
 
 /**
- * Yerel PostgreSQL'de SQL 01–04'ün ve ortak demo kullanıcılarının kurulu olmasını ister.
+ * Yerel PostgreSQL'de SQL 01–05'in ve ortak demo kullanıcılarının kurulu olmasını ister.
  * Olay, iptal commit edildikten sonra yayımlandığı için testler geri alınan bir transaction
  * içinde çalışmaz. Her test kendi kayıtlarını siler.
  */
@@ -93,6 +93,7 @@ class SiradakiSecimiTests {
 
     @AfterEach
     void temizle() {
+        jdbc.update("delete from bildirim where slot_id = ?", slotId);
         jdbc.update("delete from bekleme_kaydi where slot_id = ?", slotId);
         jdbc.update("""
                 delete from rezervasyon_gecmisi where rezervasyon_id in
