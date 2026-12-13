@@ -88,9 +88,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 **Dal:** `feature/sema-entegrasyonu` · **İnceleyen:** Beyza Mazıcı
 
 - [x] SQL 01–04 dosyalarındaki 16 tabloyu `veri_tabani/schema_taslak.sql` dosyasında birleştir. Boş PostgreSQL'de taslağın aynı tabloları, yabancı anahtarları, iptal trigger'ını ve rapor view'ını kurduğunu doğrula. ER diyagramında taslak kapsamını güncelle.
-- [ ] SQL 01–05 dosyalarını bu sırayla `veri_tabani/schema.sql` içinde birleştir. `veri_tabani/er_diyagrami.md` dosyasında 20 tabloyu ve yabancı anahtarları göster.
+- [x] SQL 01–05 dosyalarını bu sırayla `veri_tabani/schema.sql` içinde birleştir. `veri_tabani/er_diyagrami.md` dosyasında 20 tabloyu ve yabancı anahtarları göster.
 - [x] `veri_tabani/ornek_veri.sql` dosyasında ortak yurt, iki makine, A, B, yönetici, slot `1001` ve manuel ceza için bir tür hazırla. Baki'nin 10. adımda teslim ettiği demo parola özetlerini kullan. Sabit kimliklerden sonra otomatik üretilecek kimlikler mevcut kayıtlarla çakışmasın. SQL 01–04 üzerinde doğrula.
-- [ ] SQL 05 eklendiğinde arıza ve sıra bildirimi demosu için gerekli tür kayıtlarını `veri_tabani/ornek_veri.sql` dosyasına ekle.
+- [x] SQL 05 eklendiğinde arıza ve sıra bildirimi demosu için gerekli tür kayıtlarını `veri_tabani/ornek_veri.sql` dosyasına ekle.
 - [x] `veri_tabani/README.md` içinde boş veritabanında çalıştırılacak iki dosyanın sırasını yaz. Önce `schema.sql`, ardından `ornek_veri.sql`.
 - [ ] **Geçiş koşulu.** Boş `camasirhane` veritabanında iki dosya hatasız çalışıyor. 20 tablo, iptal trigger'ı, rapor view'ı, bakım prosedürü, iki makine ve slot `1001` görünüyor. A, B ve yönetici giriş yapabiliyor. PR birleşti.
 
@@ -193,7 +193,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 24. Emir — Veritabanı Yönetim Sistemleri sunum provasını yönet
 
 - [x] Emir boş PostgreSQL'de SQL 01–04 taslağındaki 16 tabloyu doğrular. Yerel provada aynı slottaki ikinci aktif rezervasyonun reddedildiğini, iptal geçmişinin yazıldığını ve rapor view'ının iki makine için 1 ve 0 döndürdüğünü gösterir.
-- [ ] Emir boş veritabanına kurulumu, 20 tabloyu ve ER diyagramını gösterir.
+- [x] Emir boş veritabanına kurulumu, 20 tabloyu ve ER diyagramını gösterir.
 - [ ] Büşra bir makine durum geçişini ve geçmiş kaydını gösterir.
 - [ ] Ayşe Beyza aynı slotta ikinci aktif kaydın reddedildiğini, iptalden sonra trigger kaydını gösterir.
 - [ ] Rana rapor view'ında biri dolu, biri boş iki makinenin sayılarını gösterir.

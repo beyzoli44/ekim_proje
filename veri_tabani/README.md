@@ -1,8 +1,8 @@
 # Veri Tabanı
 
-[ER diyagramı](er_diyagrami.md) SQL parçalarındaki tablo ilişkilerini gösterir. [Demo verisi](ornek_veri.sql), çamaşırhane 1, iki makine, iki öğrenci, yönetici, slot 1001 ve bir ceza türü kurar. Slot, dosyanın çalıştırıldığı günü izleyen gün Türkiye saatiyle 10.00–11.00 arasındadır. Giriş bilgileri [oturum belgesinde](../arayuz/api/oturum.md) bulunur.
+[ER diyagramı](er_diyagrami.md) SQL parçalarındaki tablo ilişkilerini gösterir. [Demo verisi](ornek_veri.sql), çamaşırhane 1, iki makine, iki öğrenci, yönetici, slot 1001, bir ceza türü ve `SIRA_GELDI` bildirim türü kurar. Slot, dosyanın çalıştırıldığı günü izleyen gün Türkiye saatiyle 10.00–11.00 arasındadır. Giriş bilgileri [oturum belgesinde](../arayuz/api/oturum.md) bulunur.
 
-Birleşik şema hazırlanana kadar boş veritabanına önce [SQL 01–04 şema taslağını](schema_taslak.sql), ardından `ornek_veri.sql` dosyasını yükleyebilirsiniz. Taslak, `sql/` içindeki 01–04 dosyalarındaki 16 tabloyu tek transaction içinde kurar. Arıza, bakım ve bildirim nesneleri için SQL 05 teslimi gerekir.
+Boş veritabanına önce [birleşik şemayı](schema.sql), ardından `ornek_veri.sql` dosyasını yükleyin. Birleşik şema, `sql/` içindeki 01–05 dosyalarının 20 tablosunu, rezervasyon iptal trigger'ını, rapor view'ını ve bakım prosedürünü kurar.
 
 > Not: Backend (Spring Boot) tablo oluşturmaz (`ddl-auto: none`). Tabloların oluşması için bu klasördeki `.sql` dosyasının pgAdmin'de çalıştırılması gerekir.
 
