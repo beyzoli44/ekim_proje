@@ -49,9 +49,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 06. Beyza Mazıcı — Flutter ekranlarını örnek cevaplarla çalıştır
 **Dal:** `feature/flutter-rezervasyon-ekranlari` · **İnceleyen:** Ayşe Beyza
 
-- [x ] Flutter projesini `arayuz/` içinde oluştur. Makine listesi için `lib/makine/makine_listesi.dart`, saat seçimi için `lib/rezervasyon/bos_saatler.dart`, rezervasyonlar için `lib/rezervasyon/rezervasyonlarim.dart` dosyalarını aç.
-- [x ] 04 ve 05'teki örnek JSON'ları kullan. Makine `1` seçilince slot `1001` görünsün. Onaydan sonra kullanıcı rezervasyonlarım ekranında makineyi ve 10.00–11.00 aralığını görsün.
-- [x ] **Geçiş koşulu.** Üç ekran emülatörde açılıyor, seçimden onaya kadar akış tamamlanıyor ve PR birleşti.
+- [x] Flutter projesini `arayuz/` içinde oluştur. Makine listesi için `lib/makine/makine_listesi.dart`, saat seçimi için `lib/rezervasyon/bos_saatler.dart`, rezervasyonlar için `lib/rezervasyon/rezervasyonlarim.dart` dosyalarını aç.
+- [x] 04 ve 05'teki örnek JSON'ları kullan. Makine `1` seçilince slot `1001` görünsün. Onaydan sonra kullanıcı rezervasyonlarım ekranında makineyi ve 10.00–11.00 aralığını görsün.
+- [x] **Geçiş koşulu.** Üç ekran emülatörde açılıyor, seçimden onaya kadar akış tamamlanıyor ve PR birleşti.
 
 ### 07. Rana — Kuyruk, ceza ve rapor görünümünü hazırla
 **Dal:** `feature/kuyruk-ceza-rapor-sql` · **İnceleyen:** Ayşe Beyza
