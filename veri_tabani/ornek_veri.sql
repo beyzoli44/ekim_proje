@@ -45,6 +45,9 @@ from demo_gunu;
 insert into public.ceza_turu (ad)
 values ('Manuel Ceza');
 
+insert into public.bildirim_turu (kod, ad)
+values ('SIRA_GELDI', 'Sıra Geldi');
+
 -- Bir sonraki üretilen kimlik, sabit demo kimliklerinden sonra gelir.
 alter table public.yurt alter column id restart with 2;
 alter table public.blok alter column id restart with 2;

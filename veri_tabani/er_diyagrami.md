@@ -1,6 +1,6 @@
 # Veritabanı ER diyagramı
 
-Bu diyagram, `development` dalında yer alan SQL 01–04 dosyalarındaki 16 tabloyu ve yabancı anahtarlarını gösterir. Aynı tablolar [şema taslağında](schema_taslak.sql) bir araya getirilmiştir. Arıza, bakım ve bildirim tabloları SQL 05 tesliminde diyagrama eklenecektir.
+Bu diyagram, [birleşik şemadaki](schema.sql) 20 tabloyu ve yabancı anahtarlarını gösterir.
 
 ```mermaid
 erDiagram
@@ -25,6 +25,14 @@ erDiagram
     kullanici ||..o{ bekleme_kaydi : kullanici_id
     kullanici ||..o{ ceza : kullanici_id
     ceza_turu ||..o{ ceza : ceza_turu_id
+
+    makine ||..o{ ariza : makine_id
+    kullanici ||..o{ ariza : bildiren_kullanici_id
+    ariza ||..o{ bakim : ariza_id
+    kullanici ||..o{ bakim : gorevli_id
+    kullanici ||..o{ bildirim : kullanici_id
+    slot |o..o{ bildirim : slot_id
+    bildirim_turu ||..o{ bildirim : bildirim_turu_id
 
     yurt {
         bigint id PK
@@ -92,8 +100,28 @@ erDiagram
         bigint kullanici_id FK
         bigint ceza_turu_id FK
     }
+    bildirim_turu {
+        bigint id PK
+    }
+    ariza {
+        bigint id PK
+        bigint makine_id FK
+        bigint bildiren_kullanici_id FK
+    }
+    bakim {
+        bigint id PK
+        bigint ariza_id FK
+        bigint gorevli_id FK
+    }
+    bildirim {
+        bigint id PK
+        bigint kullanici_id FK
+        bigint slot_id FK
+        bigint bildirim_turu_id FK
+    }
 ```
 
 - `kullanici.oda_id` sütunu boş olabilir. Öğrenci rolündeki kullanıcı için oda bağlantısı zorunludur.
 - `makine_durum_gecmisi.degistiren_id` boş olabilir. İlgili kullanıcı silinirse geçmiş satırı korunur ve bu alan boşaltılır.
 - Bir slotun birden çok rezervasyon kaydı olabilir. Kısmi benzersiz indeks bunlardan en fazla birinin `AKTIF` olmasına izin verir.
+- `bildirim.slot_id` boş olabilir. İlgili slot silinirse bildirim korunur ve bu alan boşaltılır.
