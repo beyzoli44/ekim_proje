@@ -22,8 +22,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 02. Büşra — Makine tablolarını ekle
 **Dal:** `feature/makine-tablolari` · **İnceleyen:** Emir
 
-- [ ] `veri_tabani/sql/02_makine_tablolari.sql` dosyasına `makine_turu`, `makine`, `yikama_programi` ve `makine_durum_gecmisi` tablolarını ekle. Makineyi çamaşırhaneye ve türüne bağla. Makine durumu `BOS`, `CALISIYOR` veya `ARIZALI` olsun. Geçmiş satırı makine kimliği, önceki durum, yeni durum ve değişiklik zamanını tutsun.
-- [ ] **Geçiş koşulu.** SQL 01'den sonra SQL 02 çalışıyor, geçersiz makine durumu reddediliyor ve PR birleşti. Ayşe Beyza slotta `makine.id` değerini, Baki makine sorgusunda `camasirhane_id` alanını kullanır.
+- [x] `veri_tabani/sql/02_makine_tablolari.sql` dosyasına `makine_turu`, `makine`, `yikama_programi` ve `makine_durum_gecmisi` tablolarını ekle. Makineyi çamaşırhaneye ve türüne bağla. Makine durumu `BOS`, `CALISIYOR` veya `ARIZALI` olsun. Geçmiş satırı makine kimliği, önceki durum, yeni durum ve değişiklik zamanını tutsun.
+- [x] **Geçiş koşulu.** SQL 01'den sonra SQL 02 çalışıyor, geçersiz makine durumu reddediliyor ve PR birleşti. Ayşe Beyza slotta `makine.id` değerini, Baki makine sorgusunda `camasirhane_id` alanını kullanır.
 
 ### 03. Ayşe Beyza — Slot ve rezervasyon şemasını hazırla
 **Dal:** `feature/rezervasyon-tablolari` · **İnceleyen:** Emir
