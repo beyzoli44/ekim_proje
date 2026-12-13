@@ -1,12 +1,13 @@
 # Rezervasyon API örnekleri
 
-Bu belge TODO 05 için Flutter ekranlarının kullanacağı istek ve cevap sözleşmesini tanımlar. Örnekler henüz çalışan rezervasyon API'sinden alınmış cevaplar değildir. API, TODO 13'te uygulanacak ve gerçek cevaplarla bu belge karşılaştırılacaktır. Bir alan değişirse bu belge aynı PR'da güncellenmeli ve Beyza Mazıcı'ya bildirilmelidir.
+Bu belge TODO 05 için hazırlanan ve TODO 13'te yerel API uygulamasıyla doğrulanan istek ve cevap sözleşmesini tanımlar. Dört uç nokta, gerçek PostgreSQL üzerinde Spring MVC entegrasyon testleriyle kontrol edilmiştir. Aşağıdaki kimlikler ve tarihler okunabilir demo örnekleridir; yeni kayıtlardaki kimlikler değişebilir. Bir alan değişirse bu belge aynı PR'da güncellenmeli ve Beyza Mazıcı'ya bildirilmelidir.
 
 ## Ortak kurallar ve demo verisi
 
 - Yerel API adresi: `http://localhost:8080`.
 - Bütün çağrılar `Authorization: Bearer <token>` başlığını ister. Öğrenci kimliği oturumdan alınır; gövdede `kullaniciId` gönderilmez. Aşağıdaki token adları yer tutucudur.
 - Tarih-saat değerleri ofsetli ISO 8601 biçimindedir. Örneklerde Türkiye saati için `+03:00` kullanılır.
+- PostgreSQL'den okunan cevaplar UTC (`Z`) ofsetiyle de dönebilir. `2026-12-14T07:00:00Z` ile `2026-12-14T10:00:00+03:00` aynı anı gösterir. Flutter, saati yerel gösterime çevirmelidir.
 - Demo: makine `1`, slot `1001`, öğrenci A `101`, öğrenci B `102`, oluşturulan rezervasyon `2001`.
 - Örnek gün `2026-12-14`, saat `10:00–11:00` olarak seçilmiştir. Demoda tarihi çalıştırılan günün ertesi günüyle, sorguyu ve cevapları birlikte güncelleyin.
 - GET ve DELETE isteklerinde gövde yoktur. POST isteği `Content-Type: application/json` kullanır. JSON cevaplar `application/json` biçimindedir; `204` cevabının gövdesi yoktur.
@@ -192,4 +193,19 @@ Bu alanlar POST başarı cevabında ve rezervasyonlarım listesinin her öğesin
 5. B, A'nın rezervasyonunu iptal etmeye çalışırsa `403` göster.
 6. A kendi rezervasyonunu iptal ederse gövdesiz `204` al; listeleri yenile.
 
-Bu akış TODO 05'te örnek cevaplarla hazırlanır; gerçek API ve eşzamanlı istek doğrulaması TODO 13 kapsamındadır.
+Bu akış TODO 05'te örnek cevaplarla hazırlanmıştır. TODO 13'ün yerel entegrasyon testlerinde gerçek PostgreSQL, giriş token'ları ve eşzamanlı iki istek kullanılarak doğrulanmıştır.
+
+## Oturum ve bulunamayan kayıtlar
+
+Eksik veya geçersiz token `401 Unauthorized`, öğrenci olmayan rol `403 Forbidden` alır. Eksik/negatif `slotId` ve geçersiz tarih biçimi `400 Bad Request` verir. Bulunamayan makine, slot veya iptal edilecek rezervasyon için `404 Not Found` döner.
+
+## Rana için iptal olayı sözleşmesi
+
+- Java tipi: `com.camasirhane.rezervasyon.SlotBosaldi`
+- Alan: `long slotId`; erişim: `olay.slotId()`.
+- Yalnızca `AKTIF → IPTAL` geçişinin veritabanı transaction'ı commit edildikten sonra Spring `ApplicationEventPublisher` ile yayımlanır.
+- Rollback veya aynı kayda tekrar iptal isteği yeni olay üretmez.
+- Kuyruk dinleyicisi kurulu değilken de iptal `204` döner.
+- Dinlemek için `@EventListener` kullanılabilir. Dinleyici veritabanına yazacaksa kendi metodunda `@Transactional(propagation = Propagation.REQUIRES_NEW)` kullanmalıdır; iptal transaction'ı zaten commit edilmiştir. Varsayılan bir `@TransactionalEventListener` ile ikinci bir commit beklenmemelidir.
+
+Bu belge olayın teknik teslimidir; Rana'ya ayrıca mesaj gönderilmemiştir.
