@@ -98,7 +98,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 - [x] `makine/` paketinde Factory Method ile çamaşır ve kurutma makinesi türlerini oluştur. State ile `BOS → CALISIYOR → BOS` ve `BOS → ARIZALI → BOS` geçişlerini uygula. Geçerli geçişte geçmişe bir kayıt yaz. `ARIZALI → CALISIYOR` isteğinde makineyi ve geçmişi aynı bırak.
 - [x] Baki'ye arıza açma ve bakım kapatmada çağıracağı metot imzalarını ver. `tasarim_kaliplari/factory_method.md`, `state.md` ve `repository.md` dosyalarını yaz. Repository diyagramında 04'te birleşen API → repository → PostgreSQL çağrısı görünsün.
-- [ ] **Geçiş koşulu.** İki makine türü oluşturulabiliyor, geçerli ve geçersiz geçişler belirtilen sonucu veriyor, arıza metotları Baki'ye aktarılmış ve PR birleşti.
+- [x] **Geçiş koşulu.** İki makine türü oluşturulabiliyor, geçerli ve geçersiz geçişler belirtilen sonucu veriyor, arıza metotları Baki'ye aktarılmış ve PR birleşti.
 
 ### 13. Ayşe Beyza — Rezervasyon API'sini tamamla
 **Dal:** 05'te açılan `feature/rezervasyon-api` · **İnceleyen:** Emir
