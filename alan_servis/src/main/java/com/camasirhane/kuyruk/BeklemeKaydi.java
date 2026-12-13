@@ -48,6 +48,23 @@ public class BeklemeKaydi {
         this.durum = BeklemeDurumu.BEKLIYOR;
     }
 
+    /** Strateji gösterimi gibi bellek içi örnek kayıtlar için fabrika metodu. */
+    public static BeklemeKaydi ornek(
+            Long id,
+            Long slotId,
+            Long kullaniciId,
+            OffsetDateTime katilmaZamani,
+            int oncelik) {
+        BeklemeKaydi kayit = new BeklemeKaydi();
+        kayit.id = id;
+        kayit.slotId = slotId;
+        kayit.kullaniciId = kullaniciId;
+        kayit.katilmaZamani = katilmaZamani;
+        kayit.oncelik = oncelik;
+        kayit.durum = BeklemeDurumu.BEKLIYOR;
+        return kayit;
+    }
+
     public void iptalEt() {
         durum = BeklemeDurumu.IPTAL;
     }

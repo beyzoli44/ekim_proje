@@ -126,7 +126,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 16. Büşra — Strategy ve Observer kalıplarını teslim et
 **Dal:** `feature/kuyruk-bildirim-kaliplari` · **İnceleyen:** Rana
 
-- [ ] `kuyruk/` paketine geliş sırası ve öncelik stratejilerini yaz. Geliş sırası en eski kaydı seçsin. Öncelik stratejisi önce yüksek önceliği, sonra en eski kaydı seçsin. İki kuralda zaman eşitse küçük kayıt kimliği kazansın. Rana'ya üretimde kullanacağı geliş sırası stratejisinin çağrısını ver.
+- [x] `kuyruk/` paketine geliş sırası ve öncelik stratejilerini yaz. Geliş sırası en eski kaydı seçsin. Öncelik stratejisi önce yüksek önceliği, sonra en eski kaydı seçsin. İki kuralda zaman eşitse küçük kayıt kimliği kazansın. Rana'ya üretimde kullanacağı geliş sırası stratejisinin çağrısını ver.
 - [ ] `bildirim/` paketinde `SiraGeldi(kullaniciId, slotId)` olayını dinle. Beyza Mazıcı'nın tablolarıyla eşleyip ilgili öğrenciye sıra bildirimi yaz. Aynı olayı tekrar işlediğinde öğrenci ve slot için tek bildirim kalsın.
 - [ ] `tasarim_kaliplari/strategy.md` ve `observer.md` dosyalarına UML ve demo adımlarını koy.
 - [ ] **Geçiş koşulu.** Üç örnek kayıtla iki stratejinin farklı öğrenci seçtiği, aynı bildirimin iki kez kaydedilmediği gösterildi. Olay tipi Rana'ya teslim edildi ve PR birleşti.
