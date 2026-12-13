@@ -19,60 +19,104 @@
 
 ## Kişi Bazında Yapılacaklar
 
-**İlk ortak hedef:** Bir öğrenci uygulamada yarın 10.00–11.00 için boş bir makine görsün, rezervasyon yapsın ve ekranı yeniden açtığında rezervasyonunu görebilsin. İkinci öğrenci aynı saati almaya çalıştığında ilk rezervasyon korunsun. Herkes aşağıdaki **İlk iş** maddesiyle paralel başlayabilir.
+**İlk demo hedefi.** Öğrenci A, Flutter'da yarın 10.00–11.00 için boş bir makine bulur, rezervasyon yapar ve uygulamayı yeniden açtığında kaydını görür. Öğrenci B aynı saati almaya çalıştığında API `409 Conflict` döndürür ve A'nın kaydı korunur.
 
-Mevcut iskelette Spring Boot'un `/api/health` uç noktası hazır. İş paketlerinde henüz uygulama kodu yok. [Veritabanı planı](veri_tabani/README.md) 20 tablo, trigger, view ve stored procedure öngörüyor. [Tasarım kalıpları planı](tasarim_kaliplari/README.md) dokuz kalıbı ilgili Java paketleriyle eşliyor. Aşağıdaki tablo adları, API yolları ve iş kuralları ekip için önerilen başlangıç tasarımıdır.
+### Dal açma ve PR sırası
 
-### Emir — Ortak tablolar, rezervasyon komutları ve yetki kontrolü
+Herkes bugün kendi başlığının altındaki **1 numaralı dalı** güncel `development` üzerinden açsın. Her PR'ın hedefi `development` olsun. Sonraki dalı, önceki PR'ınız birleştikten sonra güncel `development` üzerinden açın. Bir adımın başka bir PR'a ihtiyacı varsa ilgili maddede belirtilmiştir. Önce o adımdaki dosya veya sözleşme taslağını hazırlayabilir, birleştirmeyi bağımlılık geldikten sonra yapabilirsiniz.
 
-- [ ] **İlk iş:** `yurt → blok → çamaşırhane`, `blok → oda` ve `kullanıcı → rol` ilişkilerini çiz. Altı tablonun (`yurt`, `blok`, `oda`, `camasirhane`, `kullanici`, `rol`) anahtarlarını belirle. Kullanıcı ve çamaşırhane kimliklerinin adını ve tipini bugün ekiple paylaş.
-- [ ] Bu altı tablonun SQL'ini yaz. Diğer dört veritabanı sorumlusunun bölümlerini bağımlılık sırasıyla `veri_tabani/schema.sql` içinde birleştir. Tüm ilişkileri gösteren ER diyagramını son şemayla karşılaştır.
-- [ ] Ayşe Beyza ile oluşturma ve iptal metotlarını belirle. `rezervasyon` paketinde iki işlemi **Command** ile kapsülle. **Proxy** ile oturumdaki öğrencinin yalnızca kendi rezervasyonunu iptal edebilmesini sağla. `common` içinde rezervasyon ayarlarını tutan **Singleton** örneğini gerçek işlemde kullan.
-- [ ] `rapor` paketinde Rana'nın makine, arıza ve ceza sorgularını tek metotta birleştiren **Facade** sınıfını yaz. Rana'ya rapor API'sinden çağıracağı metodu teslim et.
-- [ ] **Tamamlanma kontrolü:** Boş bir `camasirhane` veritabanına şemayı pgAdmin'den kur ve 20 tabloyu göster. İki öğrenciyle iptal dene. Sahibi iptal edebilmeli, diğer öğrencinin isteğinde kayıt korunmalı.
+İlk dalını açmak için Emir'in örneği:
 
-### Büşra — Makine verisi, makine davranışı ve sıra seçimi
+```bash
+git fetch origin
+git switch -c feature/ortak-tablolar origin/development
+git push -u origin feature/ortak-tablolar
+```
 
-- [ ] **İlk iş:** Bir çamaşır ve bir kurutma makinesi örneği hazırla. `makine_turu`, `makine`, `yikama_programi` ve `makine_durum_gecmisi` tablolarının alanlarını yaz. Makinenin kimliğini, çamaşırhane bağlantısını ve durum değerlerini Baki ile Ayşe Beyza'ya ver.
-- [ ] Dört tablonun SQL'ini yaz. `makine` paketinde **Factory Method** ile iki makine türünü oluştur. **State** ile “boş → çalışıyor → boş” ve “boş → arızalı → boş” geçişlerini uygula. Her geçişi makine durum geçmişine kaydet. Baki'nin arıza servisinden çağıracağı metodu birlikte belirleyin.
-- [ ] `kuyruk` paketinde **Strategy** ile sıradakini seç. İlk demo için geliş sırasını kullan. İkinci bir seçim kuralını örnek veriler üzerinde göster. Rana'ya iki kuralın da kullandığı metodu teslim et.
-- [ ] `bildirim` paketinde **Observer** ile Rana'nın yayımladığı “sıran geldi” olayını dinle ve Beyza Mazıcı'nın bildirim tablolarına ilgili öğrenci için kayıt ekle. **Repository** kalıbının UML diyagramını Baki'nin çalışan makine sorgusu üzerinden çiz.
-- [ ] **Tamamlanma kontrolü:** Arızalı makineyi başlatma girişimi reddedilmeli. Aynı üç bekleme kaydında iki stratejinin kimi seçtiğini ve nedenini gösterebilmelisin.
+Diğer kişiler komutlardaki dal adını kendi ilk dalıyla değiştirsin. Her PR açıklamasına çalıştırdığınız adımları, beklenen sonucu ve gördüğünüz sonucu yazın. Örneğin “A için rezervasyon oluşturuldu. B aynı slotu isteyince 409 döndü. Veritabanında bir aktif kayıt kaldı.”
 
-### Ayşe Beyza — Zaman dilimleri ve rezervasyon
+### Ortak dosyalar ve demo verisi
 
-- [ ] **İlk iş:** Bir makine, bir saat dilimi ve iki öğrenci için örnek hazırla. Baki ve Beyza Mazıcı ile boş saat listeleme, rezervasyon oluşturma, öğrencinin rezervasyonlarını görme ve iptal işlemlerinin istek/cevap örneklerini paylaş.
-- [ ] `slot`, `rezervasyon` ve `rezervasyon_gecmisi` tablolarını yaz. Bitiş saatinin başlangıçtan sonra olmasını ve bir slotta en fazla bir aktif rezervasyon bulunmasını PostgreSQL kısıtlarıyla güvenceye al. Durum değişiminde geçmiş satırı ekleyen **trigger**'ı yaz.
-- [ ] `rezervasyon` paketinde listeleme, oluşturma, geçmişi görme ve iptal API'lerini yaz. Oluşturma ve iptali Emir'in komutlarına bağla. Dolu slot isteğine `409 Conflict` döndür. İptal edilen slotu Rana'nın kuyruk işlemine bildir.
-- [ ] **Tamamlanma kontrolü:** İki öğrenci son boş saati aynı anda istediğinde tek aktif kayıt kalmalı. İptalden sonra geçmiş tablosunda değişiklik görünmeli ve bekleyen yoksa saat yeniden alınabilmeli.
+- Beş veritabanı sorumlusu SQL parçalarını kendi dosyasında geliştirir. Çalıştırma sırası `01_ortak_tablolar.sql` → `02_makine_tablolari.sql` → `03_rezervasyon_tablolari.sql` → `04_kuyruk_ceza_rapor.sql` → `05_ariza_bakim_bildirim.sql` şeklindedir. Yollar aşağıdaki görevlerde yazılıdır. Emir bu beş parçadan pgAdmin'de tek seferde çalıştırılacak `veri_tabani/schema.sql` dosyasını hazırlar. Sonraki şema değişikliğini önce sahibinin SQL parçasında yapın ve `schema.sql` dosyasını aynı değişiklikle güncelleyin.
+- Demoda bir çamaşırhane, bir çamaşır makinesi, bir kurutma makinesi, iki öğrenci ve bir yönetici kullanın. Makine örnek kimlikleri `1` ve `2`, öğrenci kimlikleri `101` ve `102`, yönetici kimliği `103`, yarın 10.00–11.00 için slot kimliği `1001` olsun. Tarihi demo günü için güncelleyin. API'de tarih-saat değerlerini saat dilimi ofseti içeren ISO 8601 biçiminde gönderin.
+- Java paketlerine verilen yollar `alan_servis/src/main/java/com/camasirhane/` altındadır. API örneklerini ilgili sahibin `arayuz/api/` altındaki Markdown dosyasına yazın. Her örnekte HTTP metodu, yol, istek gövdesi, başarı cevabı ve varsa hata cevabı bulunsun.
 
-### Rana — Bekleme kuyruğu, cezalar ve yönetici raporu
+### Emir — Ortak tablolar, rezervasyon kalıpları ve rapor Facade
 
-- [ ] **İlk iş:** Aynı slotu bekleyen iki öğrenci için katılma sırasını ve biri ayrıldığında ne olacağını yaz. `bekleme_kaydi`, `ceza_turu` ve `ceza` tablolarının alanlarını çıkar. Ayşe Beyza ile iptal edilen slotun hangi bilgiyle kuyruğa iletileceğini belirle.
-- [ ] Üç tablonun SQL'ini yaz. Aynı öğrencinin aynı slotta iki aktif sıra kaydı açmasını engelle. Kuyruğa katılma ve ayrılma API'lerini yaz. Yer açılınca Büşra'nın seçim kuralını çağır ve seçilen öğrenci için Büşra'nın bildirim kodunun dinleyeceği “sıran geldi” olayını yayımla.
-- [ ] Yöneticinin ceza kaydetmesi ve listelemesi için servis yaz. Makine başına aktif rezervasyon sayısını veren SQL **view**'ını oluştur. Emir'e bu görünümü okuyan sorguyu ve arıza/ceza sayısı sorgularını teslim et. Yönetici raporu API'sinden Emir'in **Facade** sınıfını çağır.
-- [ ] **Tamamlanma kontrolü:** İki öğrenci beklerken iptal edilen slot için ilk öğrenciye bir bildirim ulaşmalı. Yönetici raporundaki sayılar aynı örnek verilerle pgAdmin'de aldığın sonuçlarla eşleşmeli.
+1. **`feature/ortak-tablolar`**
+   - [ ] `veri_tabani/sql/01_ortak_tablolar.sql` dosyasında `yurt`, `blok`, `oda`, `camasirhane`, `rol` ve `kullanici` tablolarını oluştur. Birincil anahtarları `id bigint`, yabancı anahtarları `<tablo>_id bigint` olarak tanımla. Bloku yurda, odayı ve çamaşırhaneyi bloka, kullanıcıyı rolüne ve odasına bağla. Öğrenci için oda zorunlu olsun. Görevli ve yönetici kaydı oda olmadan açılabilsin.
+   - [ ] `veri_tabani/ornek_ortak_veri.sql` dosyasına bir yurt, bir blok, bir oda, bir çamaşırhane ve üç rol ekle. İki öğrenci ve bir yönetici için ortak demo kimliklerini kullan. Dosyaları boş bir veritabanında sırayla çalıştır. Geçersiz `rol_id` ile kullanıcı eklemeyi dene. PostgreSQL kaydı reddetmeli.
+2. **`feature/rezervasyon-kaliplari`**
+   - [ ] `rezervasyon/` paketinde oluşturma ve iptal için `RezervasyonOlusturCommand` ile `RezervasyonIptalCommand` sınıflarını yaz. Komutların çağıracağı işlemleri bir arayüzde tanımla. Oluşturma işlemi `kullaniciId` ve `slotId`, iptal işlemi `kullaniciId` ve `rezervasyonId` alsın. Ayşe Beyza kendi PR'ında arayüzü servisle uygulasın ve controller'ı komutlara bağlasın. Emir'in PR'ı arayüz ve komutlarla önce birleşebilsin.
+   - [ ] `RezervasyonYetkiProxy` üzerinden iptal isteğindeki oturum kimliğini rezervasyon sahibinin kimliğiyle karşılaştır. Başka öğrencinin isteği `403 Forbidden` ile sonuçlansın. `common/` içinde varsayılan slot süresini 60 dakika olarak veren tek örnekli yapılandırmayı kullan ve ilk slotu oluştururken bu ayarı okut.
+   - [ ] `tasarim_kaliplari/` altında `command.md`, `proxy.md` ve `singleton.md` dosyalarına gerçek Java sınıflarını, UML diyagramını ve kalıbı çalıştıracak işlemi yaz. Proxy'ye farklı oturum ve sahip kimlikleri verildiğinde iptal işleminin çağrılmadığını doğrula. API üzerinden doğrulamayı Ayşe Beyza'nın PR'ında yapın.
+3. **`feature/sema-entegrasyonu`**
+   - [ ] Beş SQL parçası birleştikten sonra `veri_tabani/schema.sql` dosyasını hazırla. `veri_tabani/er_diyagrami.md` içinde 20 tabloyu ve yabancı anahtar ilişkilerini göster. `veri_tabani/ornek_veri.sql` ile ortak demo kayıtlarını, iki makineyi ve slotu hazırla. Tam şemayı ve örnek veriyi boş bir veritabanında çalıştır. Tabloları, trigger'ı, view'ı ve prosedürü pgAdmin'de göster.
+4. **`feature/rapor-facade`**
+   - [ ] Rana'nın `feature/ceza-rapor-api` dalındaki sorgu metotları hazır olduğunda `rapor/RaporFacade.java` içinde `ozetGetir()` metoduyla üç sonucu birleştir. API cevabında `makineRezervasyonSayilari`, `acikArizaSayisi` ve `toplamCezaSayisi` alanlarını döndür. `tasarim_kaliplari/facade.md` dosyasında çağrı zincirini ve UML diyagramını göster.
 
-### Baki — Kullanıcı, yurt, makine ve arıza servisleri
+### Büşra — Makine şeması, State, Factory Method, Strategy ve Observer
 
-- [ ] **İlk iş:** İlk demo için `GET /api/makineler` cevabını iki örnek makineyle yaz. Beyza Mazıcı bu örnekle ekranı kurarken sen Emir ve Büşra'nın tablo alanlarına göre Java sınıflarını hazırlayabilirsin. Makine listesini çamaşırhane kimliğine göre okuyan Spring Data JPA repository'sini yaz.
-- [ ] `kullanici` ve `yurt` paketlerinde öğrenci, görevli ve yönetici rollerini, giriş işlemini ve kullanıcının yurt bağlantısını uygula. Giriş yapan kullanıcının kimliğinin ve rolünün servislere nasıl aktarılacağını Emir ve Beyza Mazıcı'ya göster.
-- [ ] `makine` ve `ariza` paketlerinde çamaşırhaneye göre makine listeleme, arıza bildirme ve bakım sonrası arızayı kapatma işlemlerini yaz. Durum değişimini Büşra'nın State koduna, bakım kaydını Beyza Mazıcı'nın SQL prosedürüne bağla. Arızalı makineyi rezervasyona kapatmak için Ayşe Beyza ile aynı durum bilgisini kullan.
-- [ ] **Tamamlanma kontrolü:** Öğrenci arıza bildirdiğinde makine arızalı görünmeli ve yeni rezervasyon alamamalı. Görevli bakım kaydıyla arızayı kapattığında makine tekrar kullanılabilmeli.
+1. **`feature/makine-tablolari`**
+   - [ ] `veri_tabani/sql/02_makine_tablolari.sql` içine `makine_turu`, `makine`, `yikama_programi` ve `makine_durum_gecmisi` tablolarını yaz. Makineyi `camasirhane_id` ve `makine_turu_id` ile bağla. Durum değerleri `BOS`, `CALISIYOR` ve `ARIZALI` olsun. Geçmiş kaydında makine kimliği, önceki durum, yeni durum ve değişiklik zamanı bulunsun. Emir'in SQL'iyle birlikte çalıştır ve geçersiz durum değeri girilemediğini göster.
+2. **`feature/makine-kaliplari`**
+   - [ ] `makine/` paketinde Factory Method ile çamaşır ve kurutma makinesi türlerini oluştur. State ile `BOS → CALISIYOR → BOS` ve `BOS → ARIZALI → BOS` geçişlerini uygula. Geçerli geçişte geçmişe bir satır yaz. `ARIZALI → CALISIYOR` isteğinde durumu ve geçmişi koru. Baki'ye arıza açma ve kapatma işlemlerinde çağıracağı metotları ver.
+   - [ ] `tasarim_kaliplari/` altında `factory_method.md` ve `state.md` dosyalarını yaz. Baki'nin makine listeleme repository'si birleştikten sonra `repository.md` içinde API'den PostgreSQL'e giden gerçek çağrıyı göster.
+3. **`feature/kuyruk-bildirim-kaliplari`**
+   - [ ] `kuyruk/` paketinde Strategy ile iki seçim kuralı yaz. İlk kural kayıt zamanına göre en erken geleni seçsin. İkinci kural önceliği yüksek kaydı, öncelik eşitse en erken geleni seçsin. Kayıt zamanı da eşitse küçük kayıt kimliği kazansın. Rana'nın API'sinde ilk kuralı kullanın. Üç örnek kayıtla iki stratejinin farklı seçim yaptığını göster.
+   - [ ] Beyza Mazıcı'nın bildirim tabloları geldikten sonra `bildirim/` paketinde `SiraGeldi` olayından `kullaniciId` ve `slotId` okuyup ilgili öğrenci için tek bildirim kaydeden Observer'ı yaz. Olayın adını ve alanlarını Rana ile paylaş. `tasarim_kaliplari/strategy.md` ve `observer.md` dosyalarına UML ve demo adımlarını koy.
+
+### Ayşe Beyza — Slot ve rezervasyon
+
+1. **`feature/rezervasyon-tablolari`**
+   - [ ] `veri_tabani/sql/03_rezervasyon_tablolari.sql` içine `slot`, `rezervasyon` ve `rezervasyon_gecmisi` tablolarını yaz. Slotu makineye, rezervasyonu slota ve öğrenciye bağla. Slot bitişi başlangıcından sonra olsun. `AKTIF` rezervasyonlar için `slot_id` üzerinde kısmi benzersiz indeks oluştur. Rezervasyon `IPTAL` olduğunda trigger ile eski ve yeni durumu, rezervasyon kimliğini ve işlem zamanını geçmişe yaz.
+   - [ ] Emir ve Büşra'nın SQL dosyalarından sonra kendi dosyanı çalıştır. Aynı slotta ikinci aktif kaydın reddedildiğini, ilk kayıt iptal edilince yeni aktif kayıt açılabildiğini ve iptal geçmişinin oluştuğunu pgAdmin'de göster.
+2. **`feature/rezervasyon-api`**
+   - [ ] `arayuz/api/rezervasyon.md` dosyasına dört çağrıyı yaz. `GET /api/makineler/{makineId}/slotlar?tarih=YYYY-MM-DD` boş slotları `id`, `baslangic` ve `bitis` alanlarıyla versin. `POST /api/rezervasyonlar` gövdesinde `slotId` alsın ve `201 Created` ile oluşturulan kaydı dönsün. `GET /api/rezervasyonlarim` oturumdaki öğrencinin kayıtlarını dönsün. `DELETE /api/rezervasyonlar/{id}` başarılı iptalde `204 No Content` dönsün. Flutter örnekleri için rezervasyon cevabında `id`, `slotId`, `makineId`, `baslangic`, `bitis` ve `durum` alanlarını kullan.
+   - [ ] `rezervasyon/` içinde entity, repository, servis ve controller kodunu yaz. Emir'in komutlarını ve yetki kontrolünü bağla. Kullanıcı kimliğini Baki'nin oturum bilgisinden al. Aynı slot için iki eşzamanlı istekten biri `201`, diğeri `409` almalı. Arızalı makineye yeni rezervasyon isteği `409` dönmeli. Öğrenci B, A'nın rezervasyonunu iptal etmeye çalıştığında `403` almalı.
+   - [ ] İptal işlemi veritabanına başarıyla kaydedildiğinde `slotId` içeren `SlotBosaldi` olayını yayımla. Rana'nın kuyruk servisi bu olayı dinleyecek. İptal API'sini kuyruk servisi eklenmeden de çalıştırabilmelisin.
+
+### Rana — Kuyruk, ceza ve rapor API'si
+
+1. **`feature/kuyruk-ceza-rapor-sql`**
+   - [ ] `veri_tabani/sql/04_kuyruk_ceza_rapor.sql` içine `bekleme_kaydi`, `ceza_turu` ve `ceza` tablolarını yaz. Bekleme kaydında `slot_id`, `kullanici_id`, `katilma_zamani`, `oncelik` ve `durum` bulunsun. Aynı öğrencinin aynı slotta ikinci `BEKLIYOR` kaydını engelle. Cezayı öğrenciye ve ceza türüne bağla.
+   - [ ] `makine_rezervasyon_ozeti` view'ında makine kimliği ve aktif rezervasyon sayısı yer alsın. Aktif rezervasyonu olmayan makineyi de sıfırla göster. Biri dolu, biri boş iki makineyle sonucu doğrula.
+2. **`feature/kuyruk-bildirim-api`**
+   - [ ] Öğrencinin kuyruk kaydı için `POST /api/kuyruk` çağrısı `slotId` alsın ve `201` dönsün. Tekrar katılma isteği `409` dönsün. `DELETE /api/kuyruk/{id}` kendi kaydından ayrılan öğrenciye `204` dönsün. Ayrıca `GET /api/bildirimlerim` oturumdaki öğrencinin bildirimlerini `id`, `slotId`, `mesaj` ve `olusturmaZamani` alanlarıyla listelesin. İstek ve cevapları `arayuz/api/kuyruk_bildirim.md` dosyasına yaz.
+   - [ ] Ayşe Beyza'nın `SlotBosaldi` olayını dinle. Büşra'nın Strategy ve Observer kodu birleştikten sonra açılan slot için ilk bekleyeni seç. Kayıt durumunu `BILDIRILDI` yap ve `kullaniciId` ile `slotId` içeren `SiraGeldi` olayını yayımla. Kuyruk boşsa olay yayımlama. Bildirim boşalan saatin haberini versin. Öğrenci rezervasyonu normal API'den oluştursun. İki bekleyenden yalnız ilkine bildirim kaydedildiğini göster.
+3. **`feature/ceza-rapor-api`**
+   - [ ] Yönetici için `POST /api/cezalar` çağrısında `kullaniciId`, `cezaTuruId` ve `aciklama` alıp `201` dön. `GET /api/cezalar?kullaniciId=101` ile öğrencinin cezalarını listele. View'ı okuyan sorguyu, açık arıza sayısı sorgusunu ve toplam ceza sayısı sorgusunu Emir'e ver.
+   - [ ] Emir Facade'ı birleştirdikten sonra `feature/rapor-api-entegrasyonu` dalını aç. `GET /api/raporlar/ozet` çağrısını `RaporFacade.ozetGetir()` metoduna bağla. Öğrenci isteği `403`, yönetici isteği `200` dönsün. Üç sonucu pgAdmin ile karşılaştır. Cevapları `arayuz/api/ceza_rapor.md` içinde Beyza Mazıcı'ya teslim et.
+
+### Baki — Makine listeleme, oturum, kullanıcı ve arıza servisleri
+
+1. **`feature/makine-listeleme-api`**
+   - [ ] `arayuz/api/makineler.md` içine `GET /api/makineler?camasirhaneId=1` için çamaşır ve kurutma makinesi örneklerini yaz. Her kayıtta `id`, `ad`, `tur` ve `durum` bulunsun. Beyza Mazıcı ekranı bu örnekle kurabilir.
+   - [ ] Emir ve Büşra'nın tablolarıyla eşlenen Java sınıflarını ve Spring Data JPA repository'sini hazırla. Sorgu yalnızca parametredeki çamaşırhanenin makinelerini dönsün. Ortak demo verisiyle iki kayıt, makinesi olmayan çamaşırhane için boş liste bekle.
+2. **`feature/kullanici-oturum-api`**
+   - [ ] `POST /api/oturum` çağrısı `eposta` ve `sifre` alsın. Başarıda `200` ile `token`, `kullaniciId`, `rol` ve `camasirhaneId` alanlarını dönsün. Geçersiz bilgilerde `401` dönsün. Çamaşırhane bilgisi öğrencinin oda ve blok ilişkisinden gelsin. Çamaşırhane ataması olmayan yönetici için alan boş olabilir.
+   - [ ] `arayuz/api/oturum.md` dosyasında `Authorization: Bearer <token>` örneğini yaz. Öğrenci, görevli ve yönetici kimliğine servis içinden erişim biçimini Emir, Ayşe Beyza ve Rana'ya teslim et.
+3. **`feature/ariza-bakim-api`**
+   - [ ] `POST /api/arizalar` çağrısı oturumdaki öğrenciden `makineId` ve `aciklama` alıp `201` ile arıza kaydını dönsün. Büşra'nın State kodunu kullanarak makineyi `ARIZALI` yap. `POST /api/arizalar/{id}/bakim` görevli veya yöneticiden `aciklama` alsın ve Beyza Mazıcı'nın bakım prosedürünü çağırıp `204` dönsün.
+   - [ ] Bakım prosedürü ve State ile makineyi `BOS` durumuna alma işlemini aynı servis transaction'ında çalıştır. İstek ve cevapları `arayuz/api/ariza.md` dosyasına yaz. Öğrenci bakım açmaya çalışınca `403` bekle. Bir arıza aç, rezervasyonun reddedildiğini gör, ardından yetkili kullanıcıyla bakım kaydedip makinenin yeniden `BOS` olduğunu doğrula.
 
 ### Beyza Mazıcı — Flutter arayüzü ve veritabanı
 
-- [ ] **İlk iş:** `arayuz/` içinde Flutter projesini oluştur. Baki ve Ayşe Beyza'nın örnek cevaplarıyla önce üç ekranı hazırla: makine listesi, makinenin boş saatleri ve rezervasyonlarım. Öğrenci bir saate dokunup onay verdikten sonra rezervasyonunu listede görebilmeli.
-- [ ] `ariza`, `bakim`, `bildirim` ve `bildirim_turu` tablolarını yaz. Bakım kaydı açıp ilgili arızayı tek işlemde kapatan PostgreSQL **stored procedure**'ünün parametrelerini Baki'ye ver.
-- [ ] Bildirim tablolarının alanlarını Büşra ile paylaş. pgAdmin'de bir öğrenci için örnek sıra bildirimi ekle. Açık bir arıza üzerinde bakım prosedürünü çalıştırıp bakım kaydının oluştuğunu ve arızanın kapandığını doğrula.
-- [ ] **Tamamlanma kontrolü:** İlk üç ekranı gerçek API'ye bağla. Ardından giriş, kuyruğa katılma, bildirimleri görme, arıza bildirme ve yönetici raporu akışlarını bağla. İki öğrenci ve bir yöneticiyle rezervasyon, sıra bildirimi ve rapor akışını cihazda veya emülatörde göster.
+1. **`feature/flutter-rezervasyon-ekranlari`**
+   - [ ] Flutter projesini `arayuz/` içinde oluştur. `arayuz/lib/makine/makine_listesi.dart`, `arayuz/lib/rezervasyon/bos_saatler.dart` ve `arayuz/lib/rezervasyon/rezervasyonlarim.dart` ekranlarını oluştur. Baki ve Ayşe Beyza'nın örnek cevaplarıyla iki makineyi ve yarın 10.00 slotunu göster. Makine → saat → onay → rezervasyonlarım akışını emülatörde tamamla.
+2. **`feature/ariza-bakim-bildirim-sql`**
+   - [ ] `veri_tabani/sql/05_ariza_bakim_bildirim.sql` içine `ariza`, `bakim`, `bildirim` ve `bildirim_turu` tablolarını yaz. Arızayı makineye ve bildiren kullanıcıya, bakımı arızaya ve görevliye, bildirimi öğrenciye, slota ve bildirim türüne bağla. Sıra bildirimi için aynı öğrenci ve slotta yinelenen kayıtları önle.
+   - [ ] `bakim_kaydet(ariza_id, gorevli_id, aciklama)` prosedürü açık arızaya bir bakım kaydı açıp aynı işlemde arızayı kapatsın. Kapalı arıza için tekrar çağrıldığında ikinci bakım kaydı oluşmasın. Parametreleri Baki'ye, bildirim tablosu alanlarını Büşra'ya ver. pgAdmin'de bakım, arıza durumu ve örnek bildirim satırını göster.
+3. **`feature/flutter-rezervasyon-entegrasyonu`**
+   - [ ] Makine, rezervasyon ve oturum API'leri birleştikten sonra giriş ekranını ekle ve ilk üç ekranı gerçek API'lere bağla. Yükleme, boş liste ve hata durumlarını ekranda göster. `409` gelirse “Bu saat dolu” mesajı ver ve boş saatleri yenile. Öğrenci A ile rezervasyon yap, uygulamayı yeniden açıp kaydı doğrula. Öğrenci B ile aynı saati almaya çalış ve A'nın kaydının korunduğunu göster.
+4. **`feature/flutter-kuyruk-ariza-rapor`**
+   - [ ] Rana'nın API'leriyle kuyruğa katılma, ayrılma ve bildirim listesini bağla. Baki'nin API'siyle arıza bildirme ekranını bağla. Yönetici raporunda makine başına aktif rezervasyonu, açık arıza sayısını ve ceza sayısını göster. Öğrenci A rezervasyonu iptal ettiğinde sıradaki öğrenci B'nin bildirimi gördüğünü ve yöneticinin raporu açabildiğini emülatörde doğrula.
 
 ### İki ders için teslim sırası
 
-1. **İlk buluşma:** Yukarıdaki ilk işleri yan yana koyun. Tek bir makine, slot ve öğrenci örneği üzerinde anlaşın. SQL sütunları, Java alanları ve Flutter'ın okuyacağı JSON alanları için aynı örneği kullanın.
-2. **İlk çalışan sürüm:** Önce yalnızca öğrenci → boş saat → rezervasyon → rezervasyonlarım akışını PostgreSQL'den Flutter'a kadar çalıştırın. Sonra iptal ve kuyruk bildirimini, ardından arıza, bakım, ceza ve raporları birleştirin.
-3. **Veritabanı Yönetim Sistemleri sunumu:** Emir şemayı ve ER diyagramını, Ayşe Beyza çakışma kısıtını ve trigger'ı, Beyza Mazıcı bakım prosedürünü, Rana rapor görünümünü, Büşra da makine durum geçmişini aynı örnek veriler üzerinde göstersin.
-4. **Yazılım Tasarımı ve Kalıpları sunumu:** Emir ve Büşra, sahip oldukları her kalıp için `tasarim_kaliplari/` altında çözülen problemi, gerçek sınıfların UML diyagramını ve kalıbı çalıştıran kullanıcı işlemini belgelendirsin. Ayşe Beyza, Rana ve Baki bu işlemleri ilgili API'den çalıştırabilsin.
+1. **İlk birleşen sürüm.** Beş SQL parçası, örnek veri, oturum, makine listeleme ve rezervasyon API'leri üzerinde ilk demo akışını `development` dalından çalıştırın. Sonraki demoya iptal, kuyruk ve bildirimi, son demoya arıza, bakım, ceza ve raporu ekleyin.
+2. **Veritabanı Yönetim Sistemleri.** Emir boş veritabanına şema kurulumunu ve ER diyagramını, Büşra makine durum geçmişini, Ayşe Beyza çakışma kısıtını ve trigger'ı, Rana rapor view'ını, Beyza Mazıcı bakım prosedürünü aynı veriler üzerinde göstersin.
+3. **Yazılım Tasarımı ve Kalıpları.** Emir Command, Proxy, Singleton ve Facade'ı göstersin. Büşra Factory Method, State, Strategy, Observer ve Repository'yi göstersin. Her kalıp için ilgili UML dosyasını açın ve kalıbı kullanan API çağrısını veya kullanıcı işlemini çalıştırın.
 
 ---
 
