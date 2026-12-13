@@ -1,7 +1,5 @@
 # Ceza ve rapor API'si
 
-> Ceza çağrıları çalışıyor. `GET /api/raporlar/ozet` henüz yazılmadı, örneği ekranı hazırlamak içindir.
-
 Bütün çağrılar `Authorization: Bearer <token>` başlığı ister ve yalnızca yöneticiye açıktır. Öğrenci token'ıyla yapılan istek `403 Forbidden`, token'ı eksik veya geçersiz istek `401 Unauthorized` alır. Saatler ofsetli ISO 8601 biçimindedir. Aynı an `+03:00` veya `Z` ofsetiyle gelebilir, ekranda yerel saate çevirin.
 
 | Çağrı | İş | Başarılı cevap |
@@ -68,11 +66,20 @@ Yönetici isteği, `200 OK`:
     { "makineId": 1, "aktifRezervasyonSayisi": 1 },
     { "makineId": 2, "aktifRezervasyonSayisi": 0 }
   ],
-  "acikArizaSayisi": 0,
+  "acikArizaSayisi": 1,
   "toplamCezaSayisi": 1
 }
 ```
 
-Aktif rezervasyonu olmayan makine de `0` ile listede yer alır.
+Aktif rezervasyonu olmayan makine de `0` ile listede yer alır. `acikArizaSayisi` kapatılmış arızaları saymaz.
 
-Öğrenci isteği gövdesiz `403 Forbidden` alır.
+Öğrenci isteği, `403 Forbidden`:
+
+```json
+{
+  "timestamp": "2026-12-14T08:30:00.000Z",
+  "status": 403,
+  "error": "Forbidden",
+  "path": "/api/raporlar/ozet"
+}
+```

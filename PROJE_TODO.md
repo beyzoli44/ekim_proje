@@ -170,7 +170,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 21. Rana — Yönetici raporunu API'den aç
 **Dal:** `feature/rapor-api-entegrasyonu` · **İnceleyen:** Emir
 
-- [ ] `GET /api/raporlar/ozet` çağrısını `RaporFacade.ozetGetir()` metoduna bağla. Öğrenciye `403`, yöneticiye üç alanı içeren `200` dön. `arayuz/api/ceza_rapor.md` içine yönetici ve öğrenci örneklerini ekle.
+- [x] `GET /api/raporlar/ozet` çağrısını `RaporFacade.ozetGetir()` metoduna bağla. Öğrenciye `403`, yöneticiye üç alanı içeren `200` dön. `arayuz/api/ceza_rapor.md` içine yönetici ve öğrenci örneklerini ekle.
 - [ ] **Geçiş koşulu.** Üç alanın değerleri aynı veriyle pgAdmin'de hesaplanan sonuçlarla eşleşiyor. Beyza Mazıcı rapor örneğine erişebiliyor ve PR birleşti.
 
 ### 22. Beyza Mazıcı — Kuyruk, bildirim, arıza ve rapor ekranlarını bağla
