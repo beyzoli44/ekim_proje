@@ -1,6 +1,6 @@
 # Arıza ve bakım API örnekleri
 
-Bu sözleşme Flutter ekranı için hazırlanmıştır. Gerçek API cevapları, bakım prosedürü ve makine State kodu bağlandıktan sonra doğrulanacaktır.
+Bu sözleşme Flutter ekranı için hazırlanmıştır. `ArizaServisi`, istek doğrulamasını, oturum rolünü ve makine State geçişlerini uygular. SQL 05 hazır olduğunda gerçek kayıt işlemleri `ArizaKayitlari` üzerinden bağlanacak, servis Spring'e kaydedilecek ve HTTP çağrıları açılacaktır.
 
 ## Arıza bildir
 
