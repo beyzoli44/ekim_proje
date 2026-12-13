@@ -1,8 +1,6 @@
 # Kuyruk ve bildirim API'si
 
-> Kuyruk çağrıları çalışıyor. `GET /api/bildirimlerim` henüz yazılmadı, örneği ekranı hazırlamak içindir.
-
-Bütün çağrılar `Authorization: Bearer <token>` başlığı ister. Öğrenci kimliği token'dan okunur, istekte gönderilmez. Token eksik veya geçersizse `401`, kullanıcı öğrenci değilse `403` döner. Saatler ofsetli ISO 8601 biçimindedir.
+Bütün çağrılar `Authorization: Bearer <token>` başlığı ister. Öğrenci kimliği token'dan okunur, istekte gönderilmez. Token eksik veya geçersizse `401`, kullanıcı öğrenci değilse `403` döner. Saatler ofsetli ISO 8601 biçimindedir. Aynı an `+03:00` veya `Z` ofsetiyle gelebilir, ekranda yerel saate çevirin.
 
 | Çağrı | İş | Başarılı cevap |
 |---|---|---|
@@ -72,7 +70,7 @@ Başarılı olursa gövdesiz `204 No Content`, kayıt başka bir öğrenciye ait
 ]
 ```
 
-Bildirim yoksa `[]` döner. Bildirim saati öğrenci için ayırmaz. Öğrenci rezervasyonu `POST /api/rezervasyonlar` ile kendisi yapar.
+En yeni bildirim önce gelir, bildirim yoksa `[]` döner. Slot sonradan silinmişse `slotId` `null` olur. Bildirim saati öğrenci için ayırmaz. Öğrenci rezervasyonu `POST /api/rezervasyonlar` ile kendisi yapar.
 
 ## Kuyruk demosu için öğrenci C
 
