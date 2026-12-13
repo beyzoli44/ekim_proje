@@ -37,7 +37,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 - [x] `makine/` paketinde JPA eşlemelerini, repository'yi ve `GET /api/makineler?camasirhaneId=1` çağrısını yaz. Sorgu seçilen çamaşırhaneye göre filtrelesin.
 - [x] `arayuz/api/makineler.md` içinde çamaşır ve kurutma makinesini içeren cevap dizisini yaz. Her nesne `id`, `ad`, `tur` ve `durum` alanlarını içersin. SQL 01–03 üzerine yerel iki makine kaydıyla API'yi çalıştır.
-- [ ] **Geçiş koşulu.** Çamaşırhane `1` iki kayıt, makinesi olmayan çamaşırhane boş dizi dönüyor ve PR birleşti. Beyza Mazıcı örnek JSON'u kullanabilir.
+- [x] **Geçiş koşulu.** Çamaşırhane `1` iki kayıt, makinesi olmayan çamaşırhane boş dizi dönüyor ve PR birleşti. Beyza Mazıcı örnek JSON'u kullanabilir.
 
 ### 05. Ayşe Beyza — Rezervasyon API örneklerini Flutter'a ver
 **Dal:** `feature/rezervasyon-api` · **Teslim alan:** Beyza Mazıcı
@@ -82,7 +82,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 - [x] `POST /api/oturum` isteğinde `eposta` ve `sifre` kabul et. Başarıda `200` ve `token`, `kullaniciId`, `rol`, `camasirhaneId` alanlarını döndür. Hatalı parolada `401` ver. Öğrencinin çamaşırhanesini oda ve blok ilişkisinden bul. Yönetici için atama yoksa alan boş olabilir.
 - [x] `arayuz/api/oturum.md` dosyasına istek, cevap ve `Authorization: Bearer <token>` örneği koy. Emir, Ayşe Beyza ve Rana'ya servis içinde kimlik ve rolün nasıl okunacağını göster. Emir'e örnek SQL için iki öğrencinin ve yöneticinin demo parola özetlerini ver.
-- [ ] **Geçiş koşulu.** A ve yönetici doğru rolle giriş yapabiliyor, yanlış parola `401` dönüyor, Emir demo özetlerini almış ve PR birleşti.
+- [x] **Geçiş koşulu.** A ve yönetici doğru rolle giriş yapabiliyor, yanlış parola `401` dönüyor, Emir demo özetlerini almış ve PR birleşti.
 
 ### 11. Emir — Birleşik şemayı ve demo verisini hazırla
 **Dal:** `feature/sema-entegrasyonu` · **İnceleyen:** Beyza Mazıcı
