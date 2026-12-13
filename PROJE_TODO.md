@@ -89,7 +89,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 - [ ] SQL 01–05 dosyalarını bu sırayla `veri_tabani/schema.sql` içinde birleştir. `veri_tabani/er_diyagrami.md` dosyasında 20 tabloyu ve yabancı anahtarları göster.
 - [ ] `veri_tabani/ornek_veri.sql` dosyasını şema kurulumu sonrası çalışacak biçimde hazırla. Ortak yurt, iki makine, A, B, yönetici ve slot `1001` kurulsun. Baki'nin 10. adımda teslim ettiği demo parola özetlerini kullan. Sonraki demolarda arıza ve sıra bildirimi açılabilmesi için ilgili tür kayıtlarını, manuel ceza girişi için bir ceza türünü ekle. Sabit kimliklerden sonra otomatik üretilecek kimlikler mevcut kayıtlarla çakışmasın.
-- [ ] `veri_tabani/README.md` içinde boş veritabanında çalıştırılacak iki dosyanın sırasını yaz. Önce `schema.sql`, ardından `ornek_veri.sql`.
+- [x] `veri_tabani/README.md` içinde boş veritabanında çalıştırılacak iki dosyanın sırasını yaz. Önce `schema.sql`, ardından `ornek_veri.sql`.
 - [ ] **Geçiş koşulu.** Boş `camasirhane` veritabanında iki dosya hatasız çalışıyor. 20 tablo, iptal trigger'ı, rapor view'ı, bakım prosedürü, iki makine ve slot `1001` görünüyor. A, B ve yönetici giriş yapabiliyor. PR birleşti.
 
 ### 12. Büşra — Makine kalıplarını ve Repository diyagramını teslim et
