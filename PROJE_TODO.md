@@ -15,8 +15,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 01. Emir — Ortak tabloları kur
 **Dal:** `feature/ortak-tablolar` · **İnceleyen:** Büşra
 
-- [ ] `veri_tabani/sql/01_ortak_tablolar.sql` dosyasında `yurt`, `blok`, `oda`, `camasirhane`, `rol` ve `kullanici` tablolarını oluştur. Birincil anahtarlar `id bigint`, yabancı anahtarlar `<tablo>_id bigint` olsun. Bloku yurda, odayı ve çamaşırhaneyi bloka, kullanıcıyı role ve odasına bağla. Öğrenciye oda zorunlu olsun. Görevli ve yönetici odasız oluşturulabilsin.
-- [ ] Kullanıcı için benzersiz `eposta` alanı ve parola özetini tutacak `sifre_hash` alanı aç. `veri_tabani/ornek_ortak_veri.sql` içine ortak yurt, blok, oda, çamaşırhane, üç rol ve A/B/yönetici kayıtlarını koy. Baki, girişte kullanılacak demo parola özeti biçimini 10. adımda teslim edecek.
+- [x] `veri_tabani/sql/01_ortak_tablolar.sql` dosyasında `yurt`, `blok`, `oda`, `camasirhane`, `rol` ve `kullanici` tablolarını oluştur. Birincil anahtarlar `id bigint`, yabancı anahtarlar `<tablo>_id bigint` olsun. Bloku yurda, odayı ve çamaşırhaneyi bloka, kullanıcıyı role ve odasına bağla. Öğrenciye oda zorunlu olsun. Görevli ve yönetici odasız oluşturulabilsin.
+- [x] Kullanıcı için benzersiz `eposta` alanı ve parola özetini tutacak `sifre_hash` alanı aç. `veri_tabani/ornek_ortak_veri.sql` içine ortak yurt, blok, oda, çamaşırhane, üç rol ve A/B/yönetici kayıtlarını koy. Baki, girişte kullanılacak demo parola özeti biçimini 10. adımda teslim edecek.
 - [ ] **Geçiş koşulu.** Boş PostgreSQL veritabanında altı tablo kuruluyor, geçersiz `rol_id` ile kullanıcı eklenemiyor ve PR birleşti. Büşra `camasirhane.id` alanını kendi yabancı anahtarında kullanır.
 
 ### 02. Büşra — Makine tablolarını ekle
