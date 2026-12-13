@@ -117,7 +117,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 ### 15. Ayşe Beyza — İlk demoyu güncel development üzerinden doğrula
 
-- [ ] Ayşe Beyza, temiz demo verisiyle Spring Boot'u çalıştırır. Baki `/api/health` cevabının `UP` olduğunu ve iki öğrencinin giriş yapabildiğini gösterir.
+- [ ] Ayşe Beyza, temiz demo verisiyle ekip demosu için Spring Boot'u çalıştırır.
+- [x] Baki, güncel `development` ve temiz demo verisiyle `/api/health` cevabının `UP` olduğunu, iki öğrencinin giriş yapabildiğini ve iki makinenin listelendiğini gösterir.
 - [ ] Beyza Mazıcı iki oturum açar. B slota ait ekranı açık tutarken A, `1001` slotunu alır. A rezervasyonlarım ekranını yeniden açar. B eski ekrandan aynı saati onaylar ve dolu saat mesajını görür.
 - [ ] Ayşe Beyza pgAdmin'de `1001` için yalnız A'ya ait bir aktif kayıt olduğunu gösterir. B'nin iptal isteğinin `403` döndüğünü, A'nın iptalinden sonra geçmiş satırı oluştuğunu kontrol eder.
 - [ ] **Geçiş koşulu.** Ekip tek bir `development` commit'i üzerinden giriş, listeleme, rezervasyon, çakışma ve iptali gösterdi. Kuyruk demosu için slot ve kullanıcı verileri yeniden hazırlanabilir.
