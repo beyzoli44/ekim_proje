@@ -65,6 +65,10 @@ public class BeklemeKaydi {
         return kayit;
     }
 
+    public void bildirildiYap() {
+        durum = BeklemeDurumu.BILDIRILDI;
+    }
+
     public void iptalEt() {
         durum = BeklemeDurumu.IPTAL;
     }
