@@ -56,8 +56,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 07. Rana — Kuyruk, ceza ve rapor görünümünü hazırla
 **Dal:** `feature/kuyruk-ceza-rapor-sql` · **İnceleyen:** Ayşe Beyza
 
-- [ ] `veri_tabani/sql/04_kuyruk_ceza_rapor.sql` dosyasına `bekleme_kaydi`, `ceza_turu` ve `ceza` tablolarını ekle. Bekleme kaydında `slot_id`, `kullanici_id`, `katilma_zamani`, `oncelik` ve `durum` alanları bulunsun. Aynı öğrenci ve slot için iki `BEKLIYOR` satırını engelle. Cezayı öğrenciye ve ceza türüne bağla.
-- [ ] `makine_rezervasyon_ozeti` view'ında her makine için aktif rezervasyon sayısını ver. Aktif rezervasyonu olmayan makineyi sıfırla göster.
+- [x] `veri_tabani/sql/04_kuyruk_ceza_rapor.sql` dosyasına `bekleme_kaydi`, `ceza_turu` ve `ceza` tablolarını ekle. Bekleme kaydında `slot_id`, `kullanici_id`, `katilma_zamani`, `oncelik` ve `durum` alanları bulunsun. Aynı öğrenci ve slot için iki `BEKLIYOR` satırını engelle. Cezayı öğrenciye ve ceza türüne bağla.
+- [x] `makine_rezervasyon_ozeti` view'ında her makine için aktif rezervasyon sayısını ver. Aktif rezervasyonu olmayan makineyi sıfırla göster.
 - [ ] **Geçiş koşulu.** SQL 01–04 sırayla çalışıyor, yinelenen bekleme kaydı reddediliyor, iki örnek makine için view sırasıyla 1 ve 0 dönüyor ve PR birleşti.
 
 ### 08. Beyza Mazıcı — Arıza, bakım ve bildirim şemasını bitir
