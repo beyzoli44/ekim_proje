@@ -171,7 +171,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 **Dal:** `feature/rapor-api-entegrasyonu` · **İnceleyen:** Emir
 
 - [x] `GET /api/raporlar/ozet` çağrısını `RaporFacade.ozetGetir()` metoduna bağla. Öğrenciye `403`, yöneticiye üç alanı içeren `200` dön. `arayuz/api/ceza_rapor.md` içine yönetici ve öğrenci örneklerini ekle.
-- [ ] **Geçiş koşulu.** Üç alanın değerleri aynı veriyle pgAdmin'de hesaplanan sonuçlarla eşleşiyor. Beyza Mazıcı rapor örneğine erişebiliyor ve PR birleşti.
+- [x] **Geçiş koşulu.** Üç alanın değerleri aynı veriyle pgAdmin'de hesaplanan sonuçlarla eşleşiyor. Beyza Mazıcı rapor örneğine erişebiliyor ve PR birleşti.
 
 ### 22. Beyza Mazıcı — Kuyruk, bildirim, arıza ve rapor ekranlarını bağla
 **Dal:** `feature/flutter-kuyruk-ariza-rapor` · **İnceleyen:** Rana
