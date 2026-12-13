@@ -1,8 +1,8 @@
 # Kuyruk ve bildirim API'si
 
-> Bu örnekler API yazılmadan önce hazırlandı. Uygulama sırasında bir alan değişirse bu dosya aynı PR'da güncellenir.
+> Kuyruk çağrıları çalışıyor. `GET /api/bildirimlerim` henüz yazılmadı, örneği ekranı hazırlamak içindir.
 
-Bütün çağrılar `Authorization: Bearer <token>` başlığı ister. Öğrenci kimliği token'dan okunur, istekte gönderilmez. Saatler ofsetli ISO 8601 biçimindedir.
+Bütün çağrılar `Authorization: Bearer <token>` başlığı ister. Öğrenci kimliği token'dan okunur, istekte gönderilmez. Token eksik veya geçersizse `401`, kullanıcı öğrenci değilse `403` döner. Saatler ofsetli ISO 8601 biçimindedir.
 
 | Çağrı | İş | Başarılı cevap |
 |---|---|---|
@@ -31,7 +31,7 @@ Bütün çağrılar `Authorization: Bearer <token>` başlığı ister. Öğrenci
 { "kod": "ZATEN_KUYRUKTA" }
 ```
 
-Slot yoksa `404 Not Found` döner.
+`slotId` gönderilmezse `400 Bad Request`, slot yoksa `404 Not Found` döner.
 
 ## Kuyruğum
 
@@ -73,3 +73,11 @@ Başarılı olursa gövdesiz `204 No Content`, kayıt başka bir öğrenciye ait
 ```
 
 Bildirim yoksa `[]` döner. Bildirim saati öğrenci için ayırmaz. Öğrenci rezervasyonu `POST /api/rezervasyonlar` ile kendisi yapar.
+
+## Kuyruk demosu için öğrenci C
+
+Ortak demo verisinden sonra [ornek_kuyruk_verisi.sql](../../veri_tabani/ornek_kuyruk_verisi.sql) dosyasını bir kez çalıştırın. Öğrenci `104`, B ile aynı rolde ve odadadır.
+
+| Kimlik | E-posta | Yerel demo parolası |
+|---|---|---|
+| 104 | `ogrenci.c@example.com` | `DemoOgrenciC2026!` |

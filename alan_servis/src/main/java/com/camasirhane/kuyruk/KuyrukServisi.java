@@ -12,8 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 /**
  * Kuyruğa katılma, kuyruktan ayrılma ve bekleyen kayıtları listeleme.
  * <p>
- * Öğrenci kimliği parametre olarak gelir. Controller, oturum kodu (10. adım) birleşince
- * kimliği token'dan okuyup bu metotlara verecektir.
+ * Öğrenci kimliğini {@link KuyrukController} token'dan okuyup parametre olarak verir.
  */
 @Service
 public class KuyrukServisi {
@@ -39,7 +38,7 @@ public class KuyrukServisi {
         } catch (DataIntegrityViolationException hata) {
             if (hata.getMostSpecificCause() instanceof SQLException sqlHatasi
                     && BENZERSIZLIK_IHLALI.equals(sqlHatasi.getSQLState())) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "ZATEN_KUYRUKTA", hata);
+                throw new ZatenKuyruktaException(hata);
             }
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Slot bulunamadı.", hata);
         }
