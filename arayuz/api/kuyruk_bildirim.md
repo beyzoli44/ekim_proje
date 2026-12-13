@@ -31,6 +31,8 @@ Bütün çağrılar `Authorization: Bearer <token>` başlığı ister. Öğrenci
 { "kod": "ZATEN_KUYRUKTA" }
 ```
 
+Slot yoksa `404 Not Found` döner.
+
 ## Kuyruğum
 
 `GET /api/kuyrugum`
@@ -51,7 +53,7 @@ Kayıt yoksa `[]` döner.
 
 `DELETE /api/kuyruk/1`
 
-Başarılı olursa gövdesiz `204 No Content`, kayıt başka bir öğrenciye aitse `403 Forbidden` döner.
+Başarılı olursa gövdesiz `204 No Content`, kayıt başka bir öğrenciye aitse `403 Forbidden`, kayıt yoksa `404 Not Found` döner.
 
 ## Bildirimlerim
 
