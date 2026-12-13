@@ -1,22 +1,21 @@
 package com.camasirhane.rapor;
 
-import java.util.function.LongSupplier;
+import org.springframework.stereotype.Service;
 
 /** Yönetici raporunda kullanılan üç sorguyu bir çağrıda birleştirir. */
+@Service
 public class RaporFacade {
 
     private final RaporSorgulari raporSorgulari;
-    private final LongSupplier acikArizaSayisi;
 
-    public RaporFacade(RaporSorgulari raporSorgulari, LongSupplier acikArizaSayisi) {
+    public RaporFacade(RaporSorgulari raporSorgulari) {
         this.raporSorgulari = raporSorgulari;
-        this.acikArizaSayisi = acikArizaSayisi;
     }
 
     public RaporOzeti ozetGetir() {
         return new RaporOzeti(
                 raporSorgulari.makineRezervasyonSayilari(),
-                acikArizaSayisi.getAsLong(),
+                raporSorgulari.acikArizaSayisi(),
                 raporSorgulari.toplamCezaSayisi());
     }
 }

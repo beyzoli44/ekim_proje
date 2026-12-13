@@ -157,13 +157,13 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 - [x] Yönetici için `POST /api/cezalar` çağrısında `kullaniciId`, `cezaTuruId` ve `aciklama` al, `201` dön. `GET /api/cezalar?kullaniciId=101` yalnız ilgili öğrencinin cezalarını dönsün. API örneklerini `arayuz/api/ceza_rapor.md` dosyasına yaz.
 - [x] View'dan makine bazında aktif rezervasyon sayılarını, arıza tablosundan açık arıza sayısını ve ceza tablosundan toplam ceza sayısını okuyan üç sorgu metodu yaz. Emir'e sınıf ve metot adlarını PR üzerinden teslim et.
-- [ ] **Geçiş koşulu.** Yönetici örnek cezayı oluşturup listeliyor, öğrenci yönetici çağrılarına erişemiyor, üç sorgu pgAdmin sonuçlarıyla eşleşiyor ve PR birleşti.
+- [x] **Geçiş koşulu.** Yönetici örnek cezayı oluşturup listeliyor, öğrenci yönetici çağrılarına erişemiyor, üç sorgu pgAdmin sonuçlarıyla eşleşiyor ve PR birleşti.
 
 ### 20. Emir — Rapor Facade'ını birleştir
 **Dal:** `feature/rapor-facade` · **İnceleyen:** Rana
 
 - [x] `rapor/RaporFacade.java` içinde `ozetGetir()` ile mevcut makine ve ceza sorgularını, dışarıdan sağlanan açık arıza sayısıyla birleştir. Sonuçta `makineRezervasyonSayilari`, `acikArizaSayisi` ve `toplamCezaSayisi` alanlarını doldur. Makine sayıları için her öğede `makineId` ve `aktifRezervasyonSayisi` kullan.
-- [ ] Rana'nın açık arıza sorgusunu `RaporFacade` sınıfına bağla ve özeti üç gerçek sorguyla doğrula.
+- [x] Rana'nın açık arıza sorgusunu `RaporFacade` sınıfına bağla ve özeti üç gerçek sorguyla doğrula.
 - [x] `tasarim_kaliplari/facade.md` dosyasına UML diyagramını ve üç sorgudan tek sonucu üreten çağrıyı ekle.
 - [ ] **Geçiş koşulu.** Sınıf derleniyor, üç alan beklenen değerlerle dönüyor, Rana çağıracağı metodu biliyor ve PR birleşti.
 
@@ -203,7 +203,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 25. Büşra — Yazılım Tasarımı ve Kalıpları sunum provasını yönet
 
 - [x] Emir yerel provada Command ve Proxy için rezervasyon oluşturma, çakışma ve iptal akışını, Singleton için yeni slotun 60 dakikalık süre ayarını doğrular.
-- [ ] Emir Facade için yönetici raporunun üç gerçek sorgudan tek çağrıyla oluştuğunu gösterir.
+- [x] Emir Facade için yönetici raporunun üç gerçek sorgudan tek çağrıyla oluştuğunu gösterir.
 - [ ] Büşra Factory Method için iki makine türünü, State için geçerli ve reddedilen durum geçişini, Strategy için iki farklı seçimi, Observer için sıra bildirimini ve Repository için makine sorgusunu gösterir.
 - [ ] Ayşe Beyza, Rana ve Baki sırasıyla rezervasyon, kuyruk/rapor ve makine/arıza API'lerini çalıştırır. Beyza Mazıcı ekrandan kullanıcı akışını gösterir.
 - [ ] **Geçiş koşulu.** Dokuz UML dosyasındaki sınıflar kaynak kodla eşleşiyor ve her kalıbın çalıştığı işlem gösterilebiliyor.
