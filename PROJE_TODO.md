@@ -92,7 +92,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 - [x] `veri_tabani/ornek_veri.sql` dosyasında ortak yurt, iki makine, A, B, yönetici, slot `1001` ve manuel ceza için bir tür hazırla. Baki'nin 10. adımda teslim ettiği demo parola özetlerini kullan. Sabit kimliklerden sonra otomatik üretilecek kimlikler mevcut kayıtlarla çakışmasın. SQL 01–04 üzerinde doğrula.
 - [x] SQL 05 eklendiğinde arıza ve sıra bildirimi demosu için gerekli tür kayıtlarını `veri_tabani/ornek_veri.sql` dosyasına ekle.
 - [x] `veri_tabani/README.md` içinde boş veritabanında çalıştırılacak iki dosyanın sırasını yaz. Önce `schema.sql`, ardından `ornek_veri.sql`.
-- [ ] **Geçiş koşulu.** Boş `camasirhane` veritabanında iki dosya hatasız çalışıyor. 20 tablo, iptal trigger'ı, rapor view'ı, bakım prosedürü, iki makine ve slot `1001` görünüyor. A, B ve yönetici giriş yapabiliyor. PR birleşti.
+- [x] **Geçiş koşulu.** Boş `camasirhane` veritabanında iki dosya hatasız çalışıyor. 20 tablo, iptal trigger'ı, rapor view'ı, bakım prosedürü, iki makine ve slot `1001` görünüyor. A, B ve yönetici giriş yapabiliyor. PR birleşti.
 
 ### 12. Büşra — Makine kalıplarını ve Repository diyagramını teslim et
 **Dal:** `feature/makine-kaliplari` · **İnceleyen:** Baki
@@ -165,7 +165,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 - [x] `rapor/RaporFacade.java` içinde `ozetGetir()` ile mevcut makine ve ceza sorgularını, dışarıdan sağlanan açık arıza sayısıyla birleştir. Sonuçta `makineRezervasyonSayilari`, `acikArizaSayisi` ve `toplamCezaSayisi` alanlarını doldur. Makine sayıları için her öğede `makineId` ve `aktifRezervasyonSayisi` kullan.
 - [x] Rana'nın açık arıza sorgusunu `RaporFacade` sınıfına bağla ve özeti üç gerçek sorguyla doğrula.
 - [x] `tasarim_kaliplari/facade.md` dosyasına UML diyagramını ve üç sorgudan tek sonucu üreten çağrıyı ekle.
-- [ ] **Geçiş koşulu.** Sınıf derleniyor, üç alan beklenen değerlerle dönüyor, Rana çağıracağı metodu biliyor ve PR birleşti.
+- [x] **Geçiş koşulu.** Sınıf derleniyor, üç alan beklenen değerlerle dönüyor, Rana çağıracağı metodu biliyor ve PR birleşti.
 
 ### 21. Rana — Yönetici raporunu API'den aç
 **Dal:** `feature/rapor-api-entegrasyonu` · **İnceleyen:** Emir
