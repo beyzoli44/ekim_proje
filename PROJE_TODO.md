@@ -63,9 +63,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 08. Beyza Mazıcı — Arıza, bakım ve bildirim şemasını bitir
 **Dal:** `feature/ariza-bakim-bildirim-sql` · **İnceleyen:** Baki
 
-- [ ] `veri_tabani/sql/05_ariza_bakim_bildirim.sql` içine `ariza`, `bakim`, `bildirim` ve `bildirim_turu` tablolarını ekle. Arızayı makine ve bildiren kullanıcıya, bakımı arıza ve görevliye, bildirimi kullanıcı, slot ve bildirim türüne bağla. Aynı öğrenci ve slot için yinelenen sıra bildirimini engelle.
-- [ ] `bakim_kaydet(ariza_id, gorevli_id, aciklama)` prosedürü açık arızaya bakım kaydı ekleyip arızayı kapatsın. Kapalı arızada aynı çağrının tekrarı ikinci bakım satırı üretmesin. Baki'ye imzayı ve sonucu, Büşra'ya bildirim tablosu alanlarını PR üzerinden aktar.
-- [ ] **Geçiş koşulu.** SQL 01–05 kuruluyor. pgAdmin'de ilk bakım çağrısı bir satır ekleyip arızayı kapatıyor, tekrar çağrıda bakım sayısı bir kalıyor ve PR birleşti.
+- [x] `veri_tabani/sql/05_ariza_bakim_bildirim.sql` içine `ariza`, `bakim`, `bildirim` ve `bildirim_turu` tablolarını ekle. Arızayı makine ve bildiren kullanıcıya, bakımı arıza ve görevliye, bildirimi kullanıcı, slot ve bildirim türüne bağla. Aynı öğrenci ve slot için yinelenen sıra bildirimini engelle.
+- [x] `bakim_kaydet(ariza_id, gorevli_id, aciklama)` prosedürü açık arızaya bakım kaydı ekleyip arızayı kapatsın. Kapalı arızada aynı çağrının tekrarı ikinci bakım satırı üretmesin. Baki'ye imzayı ve sonucu, Büşra'ya bildirim tablosu alanlarını PR üzerinden aktar.
+- [x] **Geçiş koşulu.** SQL 01–05 kuruluyor. pgAdmin'de ilk bakım çağrısı bir satır ekleyip arızayı kapatıyor, tekrar çağrıda bakım sayısı bir kalıyor ve PR birleşti.
 
 ## Rezervasyonu uçtan uca çalıştırın
 
