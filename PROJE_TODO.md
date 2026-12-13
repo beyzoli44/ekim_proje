@@ -75,7 +75,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 - [x] `rezervasyon/` altında `RezervasyonOlusturCommand`, `RezervasyonIptalCommand` ve çağıracakları servis arayüzünü yaz. Oluşturma girdileri `kullaniciId` ve `slotId`, iptal girdileri `kullaniciId` ve `rezervasyonId` olsun. Arayüzü Ayşe Beyza 13. adımda uygulayabilsin.
 - [x] `RezervasyonYetkiProxy` oturum kimliği ile rezervasyon sahibinin kimliğini karşılaştırsın ve farklı kimlikte iptal komutunu çalıştırmasın. `common/` içinde 60 dakikalık varsayılan slot süresini sağlayan tek örnekli yapılandırmayı hazırla. Ayşe Beyza bu süreyi slot bitişi hesaplanırken kullanır.
 - [x] `tasarim_kaliplari/command.md`, `proxy.md`, `singleton.md` dosyalarına gerçek sınıfları, UML diyagramını ve gösterim adımını yaz.
-- [ ] **Geçiş koşulu.** Java kodu derleniyor, yetkisiz iptal kontrolünde iptal işlemi çağrılmıyor, Ayşe Beyza arayüzü okuyabiliyor ve PR birleşti.
+- [x] **Geçiş koşulu.** Java kodu derleniyor, yetkisiz iptal kontrolünde iptal işlemi çağrılmıyor, Ayşe Beyza arayüzü okuyabiliyor ve PR birleşti.
 
 ### 10. Baki — Giriş ve oturum kimliğini teslim et
 **Dal:** `feature/kullanici-oturum-api` · **İnceleyen:** Emir
