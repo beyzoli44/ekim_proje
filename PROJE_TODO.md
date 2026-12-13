@@ -35,8 +35,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 04. Baki — Makine listeleme API'sini teslim et
 **Dal:** `feature/makine-listeleme-api` · **İnceleyen:** Büşra
 
-- [ ] `makine/` paketinde JPA eşlemelerini, repository'yi ve `GET /api/makineler?camasirhaneId=1` çağrısını yaz. Sorgu seçilen çamaşırhaneye göre filtrelesin.
-- [ ] `arayuz/api/makineler.md` içinde çamaşır ve kurutma makinesini içeren cevap dizisini yaz. Her nesne `id`, `ad`, `tur` ve `durum` alanlarını içersin. SQL 01–03 üzerine yerel iki makine kaydıyla API'yi çalıştır.
+- [x] `makine/` paketinde JPA eşlemelerini, repository'yi ve `GET /api/makineler?camasirhaneId=1` çağrısını yaz. Sorgu seçilen çamaşırhaneye göre filtrelesin.
+- [x] `arayuz/api/makineler.md` içinde çamaşır ve kurutma makinesini içeren cevap dizisini yaz. Her nesne `id`, `ad`, `tur` ve `durum` alanlarını içersin. SQL 01–03 üzerine yerel iki makine kaydıyla API'yi çalıştır.
 - [ ] **Geçiş koşulu.** Çamaşırhane `1` iki kayıt, makinesi olmayan çamaşırhane boş dizi dönüyor ve PR birleşti. Beyza Mazıcı örnek JSON'u kullanabilir.
 
 ### 05. Ayşe Beyza — Rezervasyon API örneklerini Flutter'a ver
