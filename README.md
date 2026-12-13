@@ -14,7 +14,6 @@
 - Tasarım kalıpları
   - Emir
   - Büşra
-  - Beyza Mazıcı
 - Arayüz
   - Beyza Mazıcı
 
@@ -29,6 +28,7 @@ Mevcut iskelette Spring Boot'un `/api/health` uç noktası hazır. İş paketler
 - [ ] **İlk iş:** `yurt → blok → çamaşırhane`, `blok → oda` ve `kullanıcı → rol` ilişkilerini çiz. Altı tablonun (`yurt`, `blok`, `oda`, `camasirhane`, `kullanici`, `rol`) anahtarlarını belirle. Kullanıcı ve çamaşırhane kimliklerinin adını ve tipini bugün ekiple paylaş.
 - [ ] Bu altı tablonun SQL'ini yaz. Diğer dört veritabanı sorumlusunun bölümlerini bağımlılık sırasıyla `veri_tabani/schema.sql` içinde birleştir. Tüm ilişkileri gösteren ER diyagramını son şemayla karşılaştır.
 - [ ] Ayşe Beyza ile oluşturma ve iptal metotlarını belirle. `rezervasyon` paketinde iki işlemi **Command** ile kapsülle. **Proxy** ile oturumdaki öğrencinin yalnızca kendi rezervasyonunu iptal edebilmesini sağla. `common` içinde rezervasyon ayarlarını tutan **Singleton** örneğini gerçek işlemde kullan.
+- [ ] `rapor` paketinde Rana'nın makine, arıza ve ceza sorgularını tek metotta birleştiren **Facade** sınıfını yaz. Rana'ya rapor API'sinden çağıracağı metodu teslim et.
 - [ ] **Tamamlanma kontrolü:** Boş bir `camasirhane` veritabanına şemayı pgAdmin'den kur ve 20 tabloyu göster. İki öğrenciyle iptal dene. Sahibi iptal edebilmeli, diğer öğrencinin isteğinde kayıt korunmalı.
 
 ### Büşra — Makine verisi, makine davranışı ve sıra seçimi
@@ -36,6 +36,7 @@ Mevcut iskelette Spring Boot'un `/api/health` uç noktası hazır. İş paketler
 - [ ] **İlk iş:** Bir çamaşır ve bir kurutma makinesi örneği hazırla. `makine_turu`, `makine`, `yikama_programi` ve `makine_durum_gecmisi` tablolarının alanlarını yaz. Makinenin kimliğini, çamaşırhane bağlantısını ve durum değerlerini Baki ile Ayşe Beyza'ya ver.
 - [ ] Dört tablonun SQL'ini yaz. `makine` paketinde **Factory Method** ile iki makine türünü oluştur. **State** ile “boş → çalışıyor → boş” ve “boş → arızalı → boş” geçişlerini uygula. Her geçişi makine durum geçmişine kaydet. Baki'nin arıza servisinden çağıracağı metodu birlikte belirleyin.
 - [ ] `kuyruk` paketinde **Strategy** ile sıradakini seç. İlk demo için geliş sırasını kullan. İkinci bir seçim kuralını örnek veriler üzerinde göster. Rana'ya iki kuralın da kullandığı metodu teslim et.
+- [ ] `bildirim` paketinde **Observer** ile Rana'nın yayımladığı “sıran geldi” olayını dinle ve Beyza Mazıcı'nın bildirim tablolarına ilgili öğrenci için kayıt ekle. **Repository** kalıbının UML diyagramını Baki'nin çalışan makine sorgusu üzerinden çiz.
 - [ ] **Tamamlanma kontrolü:** Arızalı makineyi başlatma girişimi reddedilmeli. Aynı üç bekleme kaydında iki stratejinin kimi seçtiğini ve nedenini gösterebilmelisin.
 
 ### Ayşe Beyza — Zaman dilimleri ve rezervasyon
@@ -48,8 +49,8 @@ Mevcut iskelette Spring Boot'un `/api/health` uç noktası hazır. İş paketler
 ### Rana — Bekleme kuyruğu, cezalar ve yönetici raporu
 
 - [ ] **İlk iş:** Aynı slotu bekleyen iki öğrenci için katılma sırasını ve biri ayrıldığında ne olacağını yaz. `bekleme_kaydi`, `ceza_turu` ve `ceza` tablolarının alanlarını çıkar. Ayşe Beyza ile iptal edilen slotun hangi bilgiyle kuyruğa iletileceğini belirle.
-- [ ] Üç tablonun SQL'ini yaz. Aynı öğrencinin aynı slotta iki aktif sıra kaydı açmasını engelle. Kuyruğa katılma ve ayrılma API'lerini yaz. Yer açılınca Büşra'nın seçim kuralını çağır ve seçilen öğrenciyi Beyza Mazıcı'nın bildirim koduna ilet.
-- [ ] Yöneticinin ceza kaydetmesi ve listelemesi için servis yaz. Makine başına aktif rezervasyon sayısını veren SQL **view**'ını oluştur. Beyza Mazıcı'ya bu görünümü okuyan sorguyu ve arıza/ceza sayısı sorgularını teslim et. Yönetici raporu API'sinden onun **Facade** sınıfını çağır.
+- [ ] Üç tablonun SQL'ini yaz. Aynı öğrencinin aynı slotta iki aktif sıra kaydı açmasını engelle. Kuyruğa katılma ve ayrılma API'lerini yaz. Yer açılınca Büşra'nın seçim kuralını çağır ve seçilen öğrenci için Büşra'nın bildirim kodunun dinleyeceği “sıran geldi” olayını yayımla.
+- [ ] Yöneticinin ceza kaydetmesi ve listelemesi için servis yaz. Makine başına aktif rezervasyon sayısını veren SQL **view**'ını oluştur. Emir'e bu görünümü okuyan sorguyu ve arıza/ceza sayısı sorgularını teslim et. Yönetici raporu API'sinden Emir'in **Facade** sınıfını çağır.
 - [ ] **Tamamlanma kontrolü:** İki öğrenci beklerken iptal edilen slot için ilk öğrenciye bir bildirim ulaşmalı. Yönetici raporundaki sayılar aynı örnek verilerle pgAdmin'de aldığın sonuçlarla eşleşmeli.
 
 ### Baki — Kullanıcı, yurt, makine ve arıza servisleri
@@ -59,11 +60,11 @@ Mevcut iskelette Spring Boot'un `/api/health` uç noktası hazır. İş paketler
 - [ ] `makine` ve `ariza` paketlerinde çamaşırhaneye göre makine listeleme, arıza bildirme ve bakım sonrası arızayı kapatma işlemlerini yaz. Durum değişimini Büşra'nın State koduna, bakım kaydını Beyza Mazıcı'nın SQL prosedürüne bağla. Arızalı makineyi rezervasyona kapatmak için Ayşe Beyza ile aynı durum bilgisini kullan.
 - [ ] **Tamamlanma kontrolü:** Öğrenci arıza bildirdiğinde makine arızalı görünmeli ve yeni rezervasyon alamamalı. Görevli bakım kaydıyla arızayı kapattığında makine tekrar kullanılabilmeli.
 
-### Beyza Mazıcı — Flutter, bildirimler ve bakım kayıtları
+### Beyza Mazıcı — Flutter arayüzü ve veritabanı
 
 - [ ] **İlk iş:** `arayuz/` içinde Flutter projesini oluştur. Baki ve Ayşe Beyza'nın örnek cevaplarıyla önce üç ekranı hazırla: makine listesi, makinenin boş saatleri ve rezervasyonlarım. Öğrenci bir saate dokunup onay verdikten sonra rezervasyonunu listede görebilmeli.
 - [ ] `ariza`, `bakim`, `bildirim` ve `bildirim_turu` tablolarını yaz. Bakım kaydı açıp ilgili arızayı tek işlemde kapatan PostgreSQL **stored procedure**'ünün parametrelerini Baki'ye ver.
-- [ ] `bildirim` paketinde **Observer** ile “sıran geldi” olayını dinleyip ilgili öğrenciye bildirim kaydet. `rapor` paketinde Rana'nın üç sorgusunu tek metotta birleştiren **Facade**'ı yaz. **Repository** diyagramını Baki'nin çalışan makine sorgusu üzerinden çiz.
+- [ ] Bildirim tablolarının alanlarını Büşra ile paylaş. pgAdmin'de bir öğrenci için örnek sıra bildirimi ekle. Açık bir arıza üzerinde bakım prosedürünü çalıştırıp bakım kaydının oluştuğunu ve arızanın kapandığını doğrula.
 - [ ] **Tamamlanma kontrolü:** İlk üç ekranı gerçek API'ye bağla. Ardından giriş, kuyruğa katılma, bildirimleri görme, arıza bildirme ve yönetici raporu akışlarını bağla. İki öğrenci ve bir yöneticiyle rezervasyon, sıra bildirimi ve rapor akışını cihazda veya emülatörde göster.
 
 ### İki ders için teslim sırası
@@ -71,7 +72,7 @@ Mevcut iskelette Spring Boot'un `/api/health` uç noktası hazır. İş paketler
 1. **İlk buluşma:** Yukarıdaki ilk işleri yan yana koyun. Tek bir makine, slot ve öğrenci örneği üzerinde anlaşın. SQL sütunları, Java alanları ve Flutter'ın okuyacağı JSON alanları için aynı örneği kullanın.
 2. **İlk çalışan sürüm:** Önce yalnızca öğrenci → boş saat → rezervasyon → rezervasyonlarım akışını PostgreSQL'den Flutter'a kadar çalıştırın. Sonra iptal ve kuyruk bildirimini, ardından arıza, bakım, ceza ve raporları birleştirin.
 3. **Veritabanı Yönetim Sistemleri sunumu:** Emir şemayı ve ER diyagramını, Ayşe Beyza çakışma kısıtını ve trigger'ı, Beyza Mazıcı bakım prosedürünü, Rana rapor görünümünü, Büşra da makine durum geçmişini aynı örnek veriler üzerinde göstersin.
-4. **Yazılım Tasarımı ve Kalıpları sunumu:** Emir, Büşra ve Beyza Mazıcı sahip oldukları her kalıp için `tasarim_kaliplari/` altına şu üç şeyi koysun: çözülen problem, gerçek sınıfların UML diyagramı ve kalıbı çalıştıran kullanıcı işlemi. Ayşe Beyza, Rana ve Baki bu işlemleri ilgili API'den çalıştırabilsin.
+4. **Yazılım Tasarımı ve Kalıpları sunumu:** Emir ve Büşra, sahip oldukları her kalıp için `tasarim_kaliplari/` altında çözülen problemi, gerçek sınıfların UML diyagramını ve kalıbı çalıştıran kullanıcı işlemini belgelendirsin. Ayşe Beyza, Rana ve Baki bu işlemleri ilgili API'den çalıştırabilsin.
 
 ---
 
