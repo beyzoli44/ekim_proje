@@ -118,7 +118,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 ### 15. Ayşe Beyza — İlk demoyu güncel development üzerinden doğrula
 
-- [ ] Ayşe Beyza, temiz demo verisiyle Spring Boot'u çalıştırır. Baki `/api/health` cevabının `UP` olduğunu ve iki öğrencinin giriş yapabildiğini gösterir.
+- [ ] Ayşe Beyza, temiz demo verisiyle ekip demosu için Spring Boot'u çalıştırır.
+- [x] Baki, güncel `development` ve temiz demo verisiyle `/api/health` cevabının `UP` olduğunu, iki öğrencinin giriş yapabildiğini ve iki makinenin listelendiğini gösterir.
 - [ ] Beyza Mazıcı iki oturum açar. B slota ait ekranı açık tutarken A, `1001` slotunu alır. A rezervasyonlarım ekranını yeniden açar. B eski ekrandan aynı saati onaylar ve dolu saat mesajını görür.
 - [ ] Ayşe Beyza pgAdmin'de `1001` için yalnız A'ya ait bir aktif kayıt olduğunu gösterir. B'nin iptal isteğinin `403` döndüğünü, A'nın iptalinden sonra geçmiş satırı oluştuğunu kontrol eder.
 - [ ] **Geçiş koşulu.** Ekip tek bir `development` commit'i üzerinden giriş, listeleme, rezervasyon, çakışma ve iptali gösterdi. Kuyruk demosu için slot ve kullanıcı verileri yeniden hazırlanabilir.
@@ -191,6 +192,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 ### 24. Emir — Veritabanı Yönetim Sistemleri sunum provasını yönet
 
+- [x] Emir boş PostgreSQL'de SQL 01–04 taslağındaki 16 tabloyu doğrular. Yerel provada aynı slottaki ikinci aktif rezervasyonun reddedildiğini, iptal geçmişinin yazıldığını ve rapor view'ının iki makine için 1 ve 0 döndürdüğünü gösterir.
 - [ ] Emir boş veritabanına kurulumu, 20 tabloyu ve ER diyagramını gösterir.
 - [ ] Büşra bir makine durum geçişini ve geçmiş kaydını gösterir.
 - [ ] Ayşe Beyza aynı slotta ikinci aktif kaydın reddedildiğini, iptalden sonra trigger kaydını gösterir.
@@ -200,7 +202,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 ### 25. Büşra — Yazılım Tasarımı ve Kalıpları sunum provasını yönet
 
-- [ ] Emir Command ve Proxy için rezervasyon oluşturma ve iptal akışını, Singleton için slot süresi ayarının kullanımını, Facade için yönetici raporunun tek çağrıdan oluşmasını gösterir.
+- [x] Emir yerel provada Command ve Proxy için rezervasyon oluşturma, çakışma ve iptal akışını, Singleton için yeni slotun 60 dakikalık süre ayarını doğrular.
+- [ ] Emir Facade için yönetici raporunun üç gerçek sorgudan tek çağrıyla oluştuğunu gösterir.
 - [ ] Büşra Factory Method için iki makine türünü, State için geçerli ve reddedilen durum geçişini, Strategy için iki farklı seçimi, Observer için sıra bildirimini ve Repository için makine sorgusunu gösterir.
 - [ ] Ayşe Beyza, Rana ve Baki sırasıyla rezervasyon, kuyruk/rapor ve makine/arıza API'lerini çalıştırır. Beyza Mazıcı ekrandan kullanıcı akışını gösterir.
 - [ ] **Geçiş koşulu.** Dokuz UML dosyasındaki sınıflar kaynak kodla eşleşiyor ve her kalıbın çalıştığı işlem gösterilebiliyor.
