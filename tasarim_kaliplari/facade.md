@@ -1,6 +1,6 @@
 # Facade — Yönetici raporu
 
-`RaporFacade.ozetGetir()`, makine bazında aktif rezervasyon sayısını, açık arıza sayısını ve toplam ceza sayısını tek bir `RaporOzeti` nesnesinde birleştirir. Makine ve ceza sorguları `RaporSorgulari` üzerinden çalışır. Açık arıza sorgusu, Facade oluşturulurken bir `LongSupplier` olarak verilir.
+`RaporFacade.ozetGetir()`, makine bazında aktif rezervasyon sayısını, açık arıza sayısını ve toplam ceza sayısını tek bir `RaporOzeti` nesnesinde birleştirir. `RaporFacade` bir Spring servisidir ve üç sorguyu `RaporSorgulari` üzerinden çalıştırır.
 
 ## Rapor özeti
 
@@ -11,11 +11,8 @@ classDiagram
     }
     class RaporSorgulari {
         +makineRezervasyonSayilari() List~MakineRezervasyonSayisi~
+        +acikArizaSayisi() long
         +toplamCezaSayisi() long
-    }
-    class LongSupplier {
-        <<interface>>
-        +getAsLong() long
     }
     class RaporOzeti {
         +makineRezervasyonSayilari() List~MakineRezervasyonSayisi~
@@ -28,7 +25,6 @@ classDiagram
     }
 
     RaporFacade --> RaporSorgulari
-    RaporFacade --> LongSupplier : açık arıza sorgusu
     RaporFacade ..> RaporOzeti : döndürür
     RaporOzeti --> "0..*" MakineRezervasyonSayisi
 ```
@@ -37,14 +33,13 @@ classDiagram
 
 ## Gösterim
 
-19. adımın açık arıza sorgusu eklendiğinde Facade'a bu sorguyu verin ve aynı örneği 21. adımda controller'a bağlayın.
+21. adımda `RaporFacade` bean'ini controller'ın kurucusuna enjekte edin ve özeti tek çağrıyla alın.
 
 ```java
-RaporFacade facade = new RaporFacade(raporSorgulari, raporSorgulari::acikArizaSayisi);
-RaporOzeti ozet = facade.ozetGetir();
+RaporOzeti ozet = raporFacade.ozetGetir();
 ```
 
-Birinci makineye ait bir aktif rezervasyon, ikinci makineye ait sıfır aktif rezervasyon, sıfır açık arıza ve bir ceza bulunan demo verisinde dönen özet şu biçimdedir.
+Birinci makine için bir, ikinci makine için sıfır aktif rezervasyon bulunan yerel provada bir açık arıza, bir kapalı arıza ve bir ceza kullanıldı. `ozetGetir()` şu sonucu verdi.
 
 ```json
 {
@@ -52,7 +47,7 @@ Birinci makineye ait bir aktif rezervasyon, ikinci makineye ait sıfır aktif re
     {"makineId": 1, "aktifRezervasyonSayisi": 1},
     {"makineId": 2, "aktifRezervasyonSayisi": 0}
   ],
-  "acikArizaSayisi": 0,
+  "acikArizaSayisi": 1,
   "toplamCezaSayisi": 1
 }
 ```
