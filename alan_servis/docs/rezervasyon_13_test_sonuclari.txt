@@ -1,0 +1,16 @@
+TODO 13 - Yerel backend test sonucu
+Tarih: 13 Aralik 2026
+Java: 21.0.6; PostgreSQL: 17.10; Spring Boot: 4.2.0
+Veritabani: ayri yerel camasirhane_api13_test
+Test istemcisi: Spring MockMvc; gercek PostgreSQL ve gercek oturum servisi
+
+com.camasirhane.CamasirhaneApplicationTests: tests=1, failures=0, errors=0, skipped=0
+com.camasirhane.ceza.CezaControllerTests: tests=6, failures=0, errors=0, skipped=0
+com.camasirhane.ceza.CezaServisiTests: tests=4, failures=0, errors=0, skipped=0
+com.camasirhane.kuyruk.KuyrukControllerTests: tests=7, failures=0, errors=0, skipped=0
+com.camasirhane.kuyruk.KuyrukServisiTests: tests=7, failures=0, errors=0, skipped=0
+com.camasirhane.rapor.RaporSorgulariTests: tests=2, failures=0, errors=0, skipped=0
+com.camasirhane.rezervasyon.RezervasyonApiTests: tests=9, failures=0, errors=0, skipped=0
+
+TOPLAM: tests=36, failures=0, errors=0
+BUILD SUCCESS. Test sunucusu durduruldu.

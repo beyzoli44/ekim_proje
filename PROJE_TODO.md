@@ -42,9 +42,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 05. Ayşe Beyza — Rezervasyon API örneklerini Flutter'a ver
 **Dal:** `feature/rezervasyon-api` · **Teslim alan:** Beyza Mazıcı
 
-- [ ] `arayuz/api/rezervasyon.md` dosyasına dört örnek koy. `GET /api/makineler/1/slotlar?tarih=YYYY-MM-DD` için `id`, `baslangic`, `bitis` alanlarını göster. `POST /api/rezervasyonlar` için `{"slotId":1001}` isteğini, `201` cevabını ve dolu slot için `409` cevabını göster. `GET /api/rezervasyonlarim` için öğrencinin kayıt dizisini, `DELETE /api/rezervasyonlar/{id}` için `204` ve `403` örneklerini yaz.
-- [ ] Rezervasyon cevabındaki alanları `id`, `slotId`, `makineId`, `baslangic`, `bitis` ve `durum` olarak sabitle. Alanları uygularken değiştirmen gerekirse aynı PR'da örnekleri de güncelle ve Beyza Mazıcı'ya bildir.
-- [ ] **Geçiş koşulu.** Dal GitHub'a gönderildi, Beyza Mazıcı iki API örneğini okuyabiliyor ve dört çağrının örnekleri tamam. Bu dalın PR'ı 13. adımın sonunda birleşir.
+- [x] `arayuz/api/rezervasyon.md` dosyasına dört örnek koy. `GET /api/makineler/1/slotlar?tarih=YYYY-MM-DD` için `id`, `baslangic`, `bitis` alanlarını göster. `POST /api/rezervasyonlar` için `{"slotId":1001}` isteğini, `201` cevabını ve dolu slot için `409` cevabını göster. `GET /api/rezervasyonlarim` için öğrencinin kayıt dizisini, `DELETE /api/rezervasyonlar/{id}` için `204` ve `403` örneklerini yaz.
+- [x] Rezervasyon cevabındaki alanları `id`, `slotId`, `makineId`, `baslangic`, `bitis` ve `durum` olarak sabitle. Alanları uygularken değiştirmen gerekirse aynı PR'da örnekleri de güncelle ve Beyza Mazıcı'ya bildir.
+- [x] **Geçiş koşulu.** Dal GitHub'a gönderildi, Beyza Mazıcı iki API örneğini okuyabiliyor ve dört çağrının örnekleri tamam. Bu dalın PR'ı 13. adımın sonunda birleşir.
 
 ### 06. Beyza Mazıcı — Flutter ekranlarını örnek cevaplarla çalıştır
 **Dal:** `feature/flutter-rezervasyon-ekranlari` · **İnceleyen:** Ayşe Beyza
@@ -102,9 +102,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 13. Ayşe Beyza — Rezervasyon API'sini tamamla
 **Dal:** 05'te açılan `feature/rezervasyon-api` · **İnceleyen:** Emir
 
-- [ ] Dalı güncel `development` ile eşitle. `rezervasyon/` içinde entity, repository, servis ve controller kodunu yaz. 09'daki arayüzü uygula ve komutları controller'a bağla. Oturumdaki kullanıcıyı 10'daki kimlik mekanizmasından al. Slot oluştururken bitişi 09'daki süreyle hesapla.
-- [ ] 05'teki dört API çağrısını çalıştır. Liste yalnızca seçilen tarih ve makinenin boş saatlerini, rezervasyonlarım yalnızca oturum sahibinin kayıtlarını versin. Dolu slot için `409` gövdesinde `kod: SLOT_DOLU`, arızalı makine için `409` gövdesinde `kod: MAKINE_ARIZALI` dön. Başka öğrenciye ait rezervasyonu iptal `403` dönsün. İki `409` örneğini `arayuz/api/rezervasyon.md` dosyasına ekle.
-- [ ] İptal veritabanına başarıyla kaydedilince `slotId` içeren `SlotBosaldi` olayını yayımla. Olay tipini Rana'ya teslim et. Kuyruk dinleyicisi henüz eklenmemişken iptal `204` dönebilsin.
+- [x] Dalı güncel `development` ile eşitle. `rezervasyon/` içinde entity, repository, servis ve controller kodunu yaz. 09'daki arayüzü uygula ve komutları controller'a bağla. Oturumdaki kullanıcıyı 10'daki kimlik mekanizmasından al. Slot oluştururken bitişi 09'daki süreyle hesapla.
+- [x] 05'teki dört API çağrısını çalıştır. Liste yalnızca seçilen tarih ve makinenin boş saatlerini, rezervasyonlarım yalnızca oturum sahibinin kayıtlarını versin. Dolu slot için `409` gövdesinde `kod: SLOT_DOLU`, arızalı makine için `409` gövdesinde `kod: MAKINE_ARIZALI` dön. Başka öğrenciye ait rezervasyonu iptal `403` dönsün. İki `409` örneğini `arayuz/api/rezervasyon.md` dosyasına ekle.
+- [x] İptal veritabanına başarıyla kaydedilince `slotId` içeren `SlotBosaldi` olayını yayımla. Olay tipini Rana'ya teslim et. Kuyruk dinleyicisi henüz eklenmemişken iptal `204` dönebilsin.
 - [ ] **Geçiş koşulu.** A ve B aynı slota eşzamanlı istek attığında tek `201`, tek `409` ve tek aktif kayıt var. B, A'nın kaydını iptal edemiyor. A iptal ettiğinde bir geçmiş satırı ekleniyor. Dört API örneği gerçek cevaplarla eşleşiyor ve PR birleşti.
 
 ### 14. Beyza Mazıcı — Flutter rezervasyon ekranlarını gerçek API'ye bağla
