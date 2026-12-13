@@ -141,7 +141,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 - [x] `SlotBosaldi` olayında o slotun `BEKLIYOR` kayıtlarından ilk öğrenciyi seç. Seçilen kaydı `BILDIRILDI` yap ve `SiraGeldi` olayını yayımla. Kuyruk boşsa olay yayımlama. Öğrenci bildirimden sonra rezervasyonu normal API ile yapabilsin.
 - [x] `GET /api/bildirimlerim` oturum sahibinin bildirimlerini `id`, `slotId`, `mesaj`, `olusturmaZamani` alanlarıyla versin. İstekleri ve cevapları `arayuz/api/kuyruk_bildirim.md` dosyasına koy.
 - [x] Kuyruk kontrolü için yerel demo veritabanına `104` kimlikli C'yi, B ile aynı öğrenci rolü ve oda bağlantısıyla, ayrı bir e-posta adresiyle ekle. Baki'nin demo parola özeti biçimini kullan.
-- [ ] **Geçiş koşulu.** A slot sahibiyken B ve C bu sırayla katıldığında A'nın iptali yalnız B için bildirim oluşturuyor. C kaydı `BEKLIYOR` kalıyor. C yeniden giriş yaptıktan sonra API üzerinden bu kaydı listeleyip iptal edebiliyor. Beyza Mazıcı API örneklerine erişebiliyor ve PR birleşti.
+- [x] **Geçiş koşulu.** A slot sahibiyken B ve C bu sırayla katıldığında A'nın iptali yalnız B için bildirim oluşturuyor. C kaydı `BEKLIYOR` kalıyor. C yeniden giriş yaptıktan sonra API üzerinden bu kaydı listeleyip iptal edebiliyor. Beyza Mazıcı API örneklerine erişebiliyor ve PR birleşti.
 
 ### 18. Baki — Arıza ve bakım API'lerini bağla
 **Dal:** `feature/ariza-bakim-api` · **İnceleyen:** Beyza Mazıcı
