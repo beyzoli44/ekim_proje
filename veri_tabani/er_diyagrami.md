@@ -1,6 +1,6 @@
 # Veritabanı ER diyagramı
 
-Bu taslak, `development` dalındaki 01–02 SQL dosyaları ile 03 ve 04 için ekip dallarında bulunan SQL dosyalarındaki 16 tabloyu ve yabancı anahtarları gösterir. 05. dosyanın arıza, bakım ve bildirim tabloları şema tesliminde eklenir.
+Bu diyagram, `development` dalında yer alan SQL 01–04 dosyalarındaki 16 tabloyu ve yabancı anahtarlarını gösterir. Aynı tablolar [şema taslağında](schema_taslak.sql) bir araya getirilmiştir. Arıza, bakım ve bildirim tabloları SQL 05 tesliminde diyagrama eklenecektir.
 
 ```mermaid
 erDiagram
