@@ -88,7 +88,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 **Dal:** `feature/sema-entegrasyonu` · **İnceleyen:** Beyza Mazıcı
 
 - [ ] SQL 01–05 dosyalarını bu sırayla `veri_tabani/schema.sql` içinde birleştir. `veri_tabani/er_diyagrami.md` dosyasında 20 tabloyu ve yabancı anahtarları göster.
-- [ ] `veri_tabani/ornek_veri.sql` dosyasını şema kurulumu sonrası çalışacak biçimde hazırla. Ortak yurt, iki makine, A, B, yönetici ve slot `1001` kurulsun. Baki'nin 10. adımda teslim ettiği demo parola özetlerini kullan. Sonraki demolarda arıza ve sıra bildirimi açılabilmesi için ilgili tür kayıtlarını, manuel ceza girişi için bir ceza türünü ekle. Sabit kimliklerden sonra otomatik üretilecek kimlikler mevcut kayıtlarla çakışmasın.
+- [x] `veri_tabani/ornek_veri.sql` dosyasında ortak yurt, iki makine, A, B, yönetici, slot `1001` ve manuel ceza için bir tür hazırla. Baki'nin 10. adımda teslim ettiği demo parola özetlerini kullan. Sabit kimliklerden sonra otomatik üretilecek kimlikler mevcut kayıtlarla çakışmasın. SQL 01–04 üzerinde doğrula.
+- [ ] SQL 05 eklendiğinde arıza ve sıra bildirimi demosu için gerekli tür kayıtlarını `veri_tabani/ornek_veri.sql` dosyasına ekle.
 - [x] `veri_tabani/README.md` içinde boş veritabanında çalıştırılacak iki dosyanın sırasını yaz. Önce `schema.sql`, ardından `ornek_veri.sql`.
 - [ ] **Geçiş koşulu.** Boş `camasirhane` veritabanında iki dosya hatasız çalışıyor. 20 tablo, iptal trigger'ı, rapor view'ı, bakım prosedürü, iki makine ve slot `1001` görünüyor. A, B ve yönetici giriş yapabiliyor. PR birleşti.
 

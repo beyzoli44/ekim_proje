@@ -1,6 +1,8 @@
 # Veri Tabanı
 
-Birleşik şema ve demo verisi 11. adımda bu klasöre eklenecek. [ER diyagramı](er_diyagrami.md) SQL parçalarındaki tablo ilişkilerini gösterir.
+[ER diyagramı](er_diyagrami.md) SQL parçalarındaki tablo ilişkilerini gösterir. [Demo verisi](ornek_veri.sql), çamaşırhane 1, iki makine, iki öğrenci, yönetici, slot 1001 ve bir ceza türü kurar. Slot, dosyanın çalıştırıldığı günü izleyen gün Türkiye saatiyle 10.00–11.00 arasındadır. Giriş bilgileri [oturum belgesinde](../arayuz/api/oturum.md) bulunur.
+
+Birleşik şema hazırlanana kadar bu demo verisini boş veritabanına `sql/` içindeki 01–04 dosyalarını sırayla yükledikten sonra çalıştırın. `ornek_veri.sql` ortak kayıtları da yüklediği için bu kurulumda doğrudan onu kullanın.
 
 > Not: Backend (Spring Boot) tablo oluşturmaz (`ddl-auto: none`). Tabloların oluşması için bu klasördeki `.sql` dosyasının pgAdmin'de çalıştırılması gerekir.
 
