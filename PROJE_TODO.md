@@ -22,15 +22,15 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 02. Büşra — Makine tablolarını ekle
 **Dal:** `feature/makine-tablolari` · **İnceleyen:** Emir
 
-- [ ] `veri_tabani/sql/02_makine_tablolari.sql` dosyasına `makine_turu`, `makine`, `yikama_programi` ve `makine_durum_gecmisi` tablolarını ekle. Makineyi çamaşırhaneye ve türüne bağla. Makine durumu `BOS`, `CALISIYOR` veya `ARIZALI` olsun. Geçmiş satırı makine kimliği, önceki durum, yeni durum ve değişiklik zamanını tutsun.
-- [ ] **Geçiş koşulu.** SQL 01'den sonra SQL 02 çalışıyor, geçersiz makine durumu reddediliyor ve PR birleşti. Ayşe Beyza slotta `makine.id` değerini, Baki makine sorgusunda `camasirhane_id` alanını kullanır.
+- [x] `veri_tabani/sql/02_makine_tablolari.sql` dosyasına `makine_turu`, `makine`, `yikama_programi` ve `makine_durum_gecmisi` tablolarını ekle. Makineyi çamaşırhaneye ve türüne bağla. Makine durumu `BOS`, `CALISIYOR` veya `ARIZALI` olsun. Geçmiş satırı makine kimliği, önceki durum, yeni durum ve değişiklik zamanını tutsun.
+- [x] **Geçiş koşulu.** SQL 01'den sonra SQL 02 çalışıyor, geçersiz makine durumu reddediliyor ve PR birleşti. Ayşe Beyza slotta `makine.id` değerini, Baki makine sorgusunda `camasirhane_id` alanını kullanır.
 
 ### 03. Ayşe Beyza — Slot ve rezervasyon şemasını hazırla
 **Dal:** `feature/rezervasyon-tablolari` · **İnceleyen:** Emir
 
-- [ ] `veri_tabani/sql/03_rezervasyon_tablolari.sql` dosyasına `slot`, `rezervasyon` ve `rezervasyon_gecmisi` tablolarını ekle. Slotu makineye, rezervasyonu slota ve öğrenciye bağla. Bitiş başlangıçtan sonra olsun. `AKTIF` kayıtlar için `slot_id` üzerinde kısmi benzersiz indeks ekle.
-- [ ] İptal trigger'ı rezervasyon kimliğini, eski ve yeni durumu ve işlem zamanını geçmişe yazsın. SQL 01–03'ü sırayla çalıştır. İlk aktif kaydı ekle, ikinciyi dene, ilkini iptal et, ikinciyi tekrar ekle.
-- [ ] **Geçiş koşulu.** İlk ikinci-kayıt denemesi reddediliyor, iptalden sonraki deneme başarılı, iptal geçmişinde bir satır var ve PR birleşti.
+- [x] `veri_tabani/sql/03_rezervasyon_tablolari.sql` dosyasına `slot`, `rezervasyon` ve `rezervasyon_gecmisi` tablolarını ekle. Slotu makineye, rezervasyonu slota ve öğrenciye bağla. Bitiş başlangıçtan sonra olsun. `AKTIF` kayıtlar için `slot_id` üzerinde kısmi benzersiz indeks ekle.
+- [x] İptal trigger'ı rezervasyon kimliğini, eski ve yeni durumu ve işlem zamanını geçmişe yazsın. SQL 01–03'ü sırayla çalıştır. İlk aktif kaydı ekle, ikinciyi dene, ilkini iptal et, ikinciyi tekrar ekle.
+- [x] **Geçiş koşulu.** İlk ikinci-kayıt denemesi reddediliyor, iptalden sonraki deneme başarılı, iptal geçmişinde bir satır var ve PR birleşti.
 
 ### 04. Baki — Makine listeleme API'sini teslim et
 **Dal:** `feature/makine-listeleme-api` · **İnceleyen:** Büşra
@@ -72,10 +72,10 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 09. Emir — Command, Proxy ve Singleton kodunu teslim et
 **Dal:** `feature/rezervasyon-kaliplari` · **İnceleyen:** Ayşe Beyza
 
-- [ ] `rezervasyon/` altında `RezervasyonOlusturCommand`, `RezervasyonIptalCommand` ve çağıracakları servis arayüzünü yaz. Oluşturma girdileri `kullaniciId` ve `slotId`, iptal girdileri `kullaniciId` ve `rezervasyonId` olsun. Arayüzü Ayşe Beyza 13. adımda uygulayabilsin.
-- [ ] `RezervasyonYetkiProxy` oturum kimliği ile rezervasyon sahibinin kimliğini karşılaştırsın ve farklı kimlikte iptal komutunu çalıştırmasın. `common/` içinde 60 dakikalık varsayılan slot süresini sağlayan tek örnekli yapılandırmayı hazırla. Ayşe Beyza bu süreyi slot bitişi hesaplanırken kullanır.
-- [ ] `tasarim_kaliplari/command.md`, `proxy.md`, `singleton.md` dosyalarına gerçek sınıfları, UML diyagramını ve gösterim adımını yaz.
-- [ ] **Geçiş koşulu.** Java kodu derleniyor, yetkisiz iptal kontrolünde iptal işlemi çağrılmıyor, Ayşe Beyza arayüzü okuyabiliyor ve PR birleşti.
+- [x] `rezervasyon/` altında `RezervasyonOlusturCommand`, `RezervasyonIptalCommand` ve çağıracakları servis arayüzünü yaz. Oluşturma girdileri `kullaniciId` ve `slotId`, iptal girdileri `kullaniciId` ve `rezervasyonId` olsun. Arayüzü Ayşe Beyza 13. adımda uygulayabilsin.
+- [x] `RezervasyonYetkiProxy` oturum kimliği ile rezervasyon sahibinin kimliğini karşılaştırsın ve farklı kimlikte iptal komutunu çalıştırmasın. `common/` içinde 60 dakikalık varsayılan slot süresini sağlayan tek örnekli yapılandırmayı hazırla. Ayşe Beyza bu süreyi slot bitişi hesaplanırken kullanır.
+- [x] `tasarim_kaliplari/command.md`, `proxy.md`, `singleton.md` dosyalarına gerçek sınıfları, UML diyagramını ve gösterim adımını yaz.
+- [x] **Geçiş koşulu.** Java kodu derleniyor, yetkisiz iptal kontrolünde iptal işlemi çağrılmıyor, Ayşe Beyza arayüzü okuyabiliyor ve PR birleşti.
 
 ### 10. Baki — Giriş ve oturum kimliğini teslim et
 **Dal:** `feature/kullanici-oturum-api` · **İnceleyen:** Emir
@@ -89,7 +89,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 - [ ] SQL 01–05 dosyalarını bu sırayla `veri_tabani/schema.sql` içinde birleştir. `veri_tabani/er_diyagrami.md` dosyasında 20 tabloyu ve yabancı anahtarları göster.
 - [ ] `veri_tabani/ornek_veri.sql` dosyasını şema kurulumu sonrası çalışacak biçimde hazırla. Ortak yurt, iki makine, A, B, yönetici ve slot `1001` kurulsun. Baki'nin 10. adımda teslim ettiği demo parola özetlerini kullan. Sonraki demolarda arıza ve sıra bildirimi açılabilmesi için ilgili tür kayıtlarını, manuel ceza girişi için bir ceza türünü ekle. Sabit kimliklerden sonra otomatik üretilecek kimlikler mevcut kayıtlarla çakışmasın.
-- [ ] `veri_tabani/README.md` içinde boş veritabanında çalıştırılacak iki dosyanın sırasını yaz. Önce `schema.sql`, ardından `ornek_veri.sql`.
+- [x] `veri_tabani/README.md` içinde boş veritabanında çalıştırılacak iki dosyanın sırasını yaz. Önce `schema.sql`, ardından `ornek_veri.sql`.
 - [ ] **Geçiş koşulu.** Boş `camasirhane` veritabanında iki dosya hatasız çalışıyor. 20 tablo, iptal trigger'ı, rapor view'ı, bakım prosedürü, iki makine ve slot `1001` görünüyor. A, B ve yönetici giriş yapabiliyor. PR birleşti.
 
 ### 12. Büşra — Makine kalıplarını ve Repository diyagramını teslim et

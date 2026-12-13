@@ -1,0 +1,75 @@
+DOSYA: veri_tabani/sql/01_ortak_tablolar.sql
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+COMMIT
+DOSYA: veri_tabani/sql/02_makine_tablolari.sql
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+DOSYA: veri_tabani/sql/03_rezervasyon_tablolari.sql
+BEGIN
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE FUNCTION
+CREATE TRIGGER
+COMMIT
+DOSYA: veri_tabani/ornek_ortak_veri.sql
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 3
+INSERT 0 3
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+COMMIT
+DOSYA: veri_tabani/test/03_rezervasyon_test.sql
+BEGIN
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+DO
+psql:veri_tabani/test/03_rezervasyon_test.sql:27: NOTICE:  PASS: Bitis baslangictan once olamaz
+INSERT 0 1
+psql:veri_tabani/test/03_rezervasyon_test.sql:54: NOTICE:  PASS: Ikinci aktif rezervasyon dogru indeksle reddedildi
+DO
+psql:veri_tabani/test/03_rezervasyon_test.sql:54: NOTICE:  PASS: Ilk ogrencinin aktif rezervasyonu korundu
+UPDATE 1
+DO
+psql:veri_tabani/test/03_rezervasyon_test.sql:67: NOTICE:  PASS: Iptal triggeri kimlik, eski/yeni durum ve zamani kaydetti
+UPDATE 1
+DO
+psql:veri_tabani/test/03_rezervasyon_test.sql:79: NOTICE:  PASS: Tekrar iptal gecmisi cogaltmadi
+INSERT 0 1
+psql:veri_tabani/test/03_rezervasyon_test.sql:92: NOTICE:  PASS: Iptal sonrasi ikinci ogrenci slotu alabildi
+DO
+  id  | slot_id | kullanici_id | durum
+------+---------+--------------+-------
+ 2001 |    1001 |          101 | IPTAL
+ 2002 |    1001 |          102 | AKTIF
+(2 rows)
+
+ rezervasyon_id | eski_durum | yeni_durum |         islem_zamani
+----------------+------------+------------+-------------------------------
+           2001 | AKTIF      | IPTAL      | 2026-12-13 15:45:06.831744+03
+(1 row)
+
+ROLLBACK
