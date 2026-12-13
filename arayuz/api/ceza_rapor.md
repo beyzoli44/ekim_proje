@@ -1,0 +1,76 @@
+# Ceza ve rapor API'si
+
+> Bu örnekler API yazılmadan önce hazırlandı. Uygulama sırasında bir alan değişirse bu dosya aynı PR'da güncellenir.
+
+Bütün çağrılar `Authorization: Bearer <token>` başlığı ister ve yalnızca yöneticiye açıktır. Öğrenci token'ıyla yapılan istek `403 Forbidden` alır. Saatler ofsetli ISO 8601 biçimindedir.
+
+| Çağrı | İş | Başarılı cevap |
+|---|---|---|
+| `POST /api/cezalar` | Öğrenciye ceza ekle | `201` |
+| `GET /api/cezalar?kullaniciId=101` | Öğrencinin cezalarını listele | `200` |
+| `GET /api/raporlar/ozet` | Yönetici raporunu getir | `200` |
+
+## Ceza ekle
+
+`POST /api/cezalar`
+
+```json
+{
+  "kullaniciId": 101,
+  "cezaTuruId": 1,
+  "aciklama": "Rezervasyon saatinde gelmedi."
+}
+```
+
+`201 Created`
+
+```json
+{
+  "id": 1,
+  "kullaniciId": 101,
+  "cezaTuruId": 1,
+  "aciklama": "Rezervasyon saatinde gelmedi.",
+  "olusturmaZamani": "2026-12-14T11:30:00+03:00"
+}
+```
+
+## Cezaları listele
+
+`GET /api/cezalar?kullaniciId=101`
+
+`200 OK`
+
+```json
+[
+  {
+    "id": 1,
+    "kullaniciId": 101,
+    "cezaTuruId": 1,
+    "aciklama": "Rezervasyon saatinde gelmedi.",
+    "olusturmaZamani": "2026-12-14T11:30:00+03:00"
+  }
+]
+```
+
+En yeni ceza önce gelir. Öğrencinin cezası yoksa `[]` döner.
+
+## Yönetici raporu
+
+`GET /api/raporlar/ozet`
+
+Yönetici isteği, `200 OK`:
+
+```json
+{
+  "makineRezervasyonSayilari": [
+    { "makineId": 1, "aktifRezervasyonSayisi": 1 },
+    { "makineId": 2, "aktifRezervasyonSayisi": 0 }
+  ],
+  "acikArizaSayisi": 0,
+  "toplamCezaSayisi": 1
+}
+```
+
+Aktif rezervasyonu olmayan makine de `0` ile listede yer alır.
+
+Öğrenci isteği gövdesiz `403 Forbidden` alır.
