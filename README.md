@@ -19,7 +19,8 @@
 
 ## Kişi Bazında Yapılacaklar
 
-**İlk demo hedefi.** Öğrenci A, Flutter'da yarın 10.00–11.00 için boş bir makine bulur, rezervasyon yapar ve uygulamayı yeniden açtığında kaydını görür. Öğrenci B aynı saati almaya çalıştığında API `409 Conflict` döndürür ve A'nın kaydı korunur.
+**İlk demo hedefi.** Öğrenci A, Flutter'da yarın 10.00–11.00 için boş bir makine bulur, rezervasyon yapar ve uygulamayı yeniden açtığında kaydını görür. Öğrenci B aynı saati almaya çalıştığında API `409 Conflict` döndürür ve A'nın kaydı korunur. 
+**Test kodu yazmayın. Bu proje için test koduna gerek yok.**
 
 ### Dal açma ve PR sırası
 
