@@ -151,7 +151,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 19. Rana — Ceza API'sini ve rapor sorgularını teslim et
 **Dal:** `feature/ceza-rapor-api` · **İnceleyen:** Emir
 
-- [ ] Yönetici için `POST /api/cezalar` çağrısında `kullaniciId`, `cezaTuruId` ve `aciklama` al, `201` dön. `GET /api/cezalar?kullaniciId=101` yalnız ilgili öğrencinin cezalarını dönsün. API örneklerini `arayuz/api/ceza_rapor.md` dosyasına yaz.
+- [x] Yönetici için `POST /api/cezalar` çağrısında `kullaniciId`, `cezaTuruId` ve `aciklama` al, `201` dön. `GET /api/cezalar?kullaniciId=101` yalnız ilgili öğrencinin cezalarını dönsün. API örneklerini `arayuz/api/ceza_rapor.md` dosyasına yaz.
 - [ ] View'dan makine bazında aktif rezervasyon sayılarını, arıza tablosundan açık arıza sayısını ve ceza tablosundan toplam ceza sayısını okuyan üç sorgu metodu yaz. Emir'e sınıf ve metot adlarını PR üzerinden teslim et.
 - [ ] **Geçiş koşulu.** Yönetici örnek cezayı oluşturup listeliyor, öğrenci yönetici çağrılarına erişemiyor, üç sorgu pgAdmin sonuçlarıyla eşleşiyor ve PR birleşti.
 
