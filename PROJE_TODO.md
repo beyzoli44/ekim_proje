@@ -42,9 +42,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 05. Ayşe Beyza — Rezervasyon API örneklerini Flutter'a ver
 **Dal:** `feature/rezervasyon-api` · **Teslim alan:** Beyza Mazıcı
 
-- [ ] `arayuz/api/rezervasyon.md` dosyasına dört örnek koy. `GET /api/makineler/1/slotlar?tarih=YYYY-MM-DD` için `id`, `baslangic`, `bitis` alanlarını göster. `POST /api/rezervasyonlar` için `{"slotId":1001}` isteğini, `201` cevabını ve dolu slot için `409` cevabını göster. `GET /api/rezervasyonlarim` için öğrencinin kayıt dizisini, `DELETE /api/rezervasyonlar/{id}` için `204` ve `403` örneklerini yaz.
-- [ ] Rezervasyon cevabındaki alanları `id`, `slotId`, `makineId`, `baslangic`, `bitis` ve `durum` olarak sabitle. Alanları uygularken değiştirmen gerekirse aynı PR'da örnekleri de güncelle ve Beyza Mazıcı'ya bildir.
-- [ ] **Geçiş koşulu.** Dal GitHub'a gönderildi, Beyza Mazıcı iki API örneğini okuyabiliyor ve dört çağrının örnekleri tamam. Bu dalın PR'ı 13. adımın sonunda birleşir.
+- [x] `arayuz/api/rezervasyon.md` dosyasına dört örnek koy. `GET /api/makineler/1/slotlar?tarih=YYYY-MM-DD` için `id`, `baslangic`, `bitis` alanlarını göster. `POST /api/rezervasyonlar` için `{"slotId":1001}` isteğini, `201` cevabını ve dolu slot için `409` cevabını göster. `GET /api/rezervasyonlarim` için öğrencinin kayıt dizisini, `DELETE /api/rezervasyonlar/{id}` için `204` ve `403` örneklerini yaz.
+- [x] Rezervasyon cevabındaki alanları `id`, `slotId`, `makineId`, `baslangic`, `bitis` ve `durum` olarak sabitle. Alanları uygularken değiştirmen gerekirse aynı PR'da örnekleri de güncelle ve Beyza Mazıcı'ya bildir.
+- [x] **Geçiş koşulu.** Dal GitHub'a gönderildi, Beyza Mazıcı iki API örneğini okuyabiliyor ve dört çağrının örnekleri tamam. Bu dalın PR'ı 13. adımın sonunda birleşir.
 
 ### 06. Beyza Mazıcı — Flutter ekranlarını örnek cevaplarla çalıştır
 **Dal:** `feature/flutter-rezervasyon-ekranlari` · **İnceleyen:** Ayşe Beyza
