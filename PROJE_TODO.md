@@ -159,8 +159,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 20. Emir — Rapor Facade'ını birleştir
 **Dal:** `feature/rapor-facade` · **İnceleyen:** Rana
 
-- [ ] `rapor/RaporFacade.java` içinde `ozetGetir()` metodu Rana'nın üç sorgusunu çağırsın. Sonuçta `makineRezervasyonSayilari`, `acikArizaSayisi` ve `toplamCezaSayisi` alanlarını doldur. Makine sayıları için her öğede `makineId` ve `aktifRezervasyonSayisi` kullan.
-- [ ] `tasarim_kaliplari/facade.md` dosyasına UML diyagramını ve üç sorgudan tek sonucu üreten çağrıyı ekle.
+- [x] `rapor/RaporFacade.java` içinde `ozetGetir()` ile mevcut makine ve ceza sorgularını, dışarıdan sağlanan açık arıza sayısıyla birleştir. Sonuçta `makineRezervasyonSayilari`, `acikArizaSayisi` ve `toplamCezaSayisi` alanlarını doldur. Makine sayıları için her öğede `makineId` ve `aktifRezervasyonSayisi` kullan.
+- [ ] Rana'nın açık arıza sorgusunu `RaporFacade` sınıfına bağla ve özeti üç gerçek sorguyla doğrula.
+- [x] `tasarim_kaliplari/facade.md` dosyasına UML diyagramını ve üç sorgudan tek sonucu üreten çağrıyı ekle.
 - [ ] **Geçiş koşulu.** Sınıf derleniyor, üç alan beklenen değerlerle dönüyor, Rana çağıracağı metodu biliyor ve PR birleşti.
 
 ### 21. Rana — Yönetici raporunu API'den aç
