@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.camasirhane.rapor.RaporOzeti.MakineRezervasyonSayisi;
 
 /**
- * Yerel PostgreSQL'de SQL 01–04'ün ve ornek_ortak_veri.sql'in kurulu olmasını ister.
+ * Yerel PostgreSQL'de SQL 01–05'in ve ornek_ortak_veri.sql'in kurulu olmasını ister.
  * Her test kendi transaction'ında çalışır ve sonunda geri alınır.
  */
 @SpringBootTest
@@ -50,6 +50,25 @@ class RaporSorgulariTests {
         jdbc.update("insert into ceza (kullanici_id, ceza_turu_id, aciklama) values (101, ?, 'Test')", turId);
 
         assertThat(raporSorgulari.toplamCezaSayisi()).isEqualTo(once + 1);
+    }
+
+    @Test
+    void acikArizaSayisiKapaliArizayiSaymaz() {
+        long once = raporSorgulari.acikArizaSayisi();
+        Long turId = jdbc.queryForObject("""
+                insert into makine_turu (ad, kapasite_kg, varsayilan_sure_dk, slot_suresi_dk)
+                values ('RAPOR-TEST', 8, 60, 60) returning id""", Long.class);
+        long makineId = makineEkle(turId, "RAPOR-TEST-1");
+        arizaEkle(makineId, "ACIK");
+        arizaEkle(makineId, "KAPALI");
+
+        assertThat(raporSorgulari.acikArizaSayisi()).isEqualTo(once + 1);
+    }
+
+    private void arizaEkle(long makineId, String durum) {
+        jdbc.update("""
+                insert into ariza (makine_id, bildiren_kullanici_id, baslik, aciklama, durum)
+                values (?, 101, 'Test', 'Test', ?)""", makineId, durum);
     }
 
     private long makineEkle(Long turId, String kod) {

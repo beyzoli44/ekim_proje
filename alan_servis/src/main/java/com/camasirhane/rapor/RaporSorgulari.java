@@ -9,8 +9,6 @@ import com.camasirhane.rapor.RaporOzeti.MakineRezervasyonSayisi;
 
 /**
  * Yönetici raporunun okuduğu sorgular. {@code RaporFacade} bu metotları çağırır.
- * <p>
- * Açık arıza sayısı, {@code ariza} tablosu (08. adım) birleşince eklenecektir.
  */
 @Repository
 public class RaporSorgulari {
@@ -31,6 +29,10 @@ public class RaporSorgulari {
                         satir.getLong("makine_id"),
                         satir.getLong("aktif_rezervasyon_sayisi")))
                 .list();
+    }
+
+    public long acikArizaSayisi() {
+        return jdbcClient.sql("select count(*) from ariza where durum = 'ACIK'").query(Long.class).single();
     }
 
     public long toplamCezaSayisi() {

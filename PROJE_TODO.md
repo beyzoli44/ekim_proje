@@ -156,7 +156,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 **Dal:** `feature/ceza-rapor-api` · **İnceleyen:** Emir
 
 - [x] Yönetici için `POST /api/cezalar` çağrısında `kullaniciId`, `cezaTuruId` ve `aciklama` al, `201` dön. `GET /api/cezalar?kullaniciId=101` yalnız ilgili öğrencinin cezalarını dönsün. API örneklerini `arayuz/api/ceza_rapor.md` dosyasına yaz.
-- [ ] View'dan makine bazında aktif rezervasyon sayılarını, arıza tablosundan açık arıza sayısını ve ceza tablosundan toplam ceza sayısını okuyan üç sorgu metodu yaz. Emir'e sınıf ve metot adlarını PR üzerinden teslim et.
+- [x] View'dan makine bazında aktif rezervasyon sayılarını, arıza tablosundan açık arıza sayısını ve ceza tablosundan toplam ceza sayısını okuyan üç sorgu metodu yaz. Emir'e sınıf ve metot adlarını PR üzerinden teslim et.
 - [ ] **Geçiş koşulu.** Yönetici örnek cezayı oluşturup listeliyor, öğrenci yönetici çağrılarına erişemiyor, üç sorgu pgAdmin sonuçlarıyla eşleşiyor ve PR birleşti.
 
 ### 20. Emir — Rapor Facade'ını birleştir
