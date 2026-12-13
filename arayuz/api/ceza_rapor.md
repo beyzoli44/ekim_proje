@@ -1,8 +1,8 @@
 # Ceza ve rapor API'si
 
-> Bu örnekler API yazılmadan önce hazırlandı. Uygulama sırasında bir alan değişirse bu dosya aynı PR'da güncellenir.
+> Ceza çağrıları çalışıyor. `GET /api/raporlar/ozet` henüz yazılmadı, örneği ekranı hazırlamak içindir.
 
-Bütün çağrılar `Authorization: Bearer <token>` başlığı ister ve yalnızca yöneticiye açıktır. Öğrenci token'ıyla yapılan istek `403 Forbidden` alır. Saatler ofsetli ISO 8601 biçimindedir.
+Bütün çağrılar `Authorization: Bearer <token>` başlığı ister ve yalnızca yöneticiye açıktır. Öğrenci token'ıyla yapılan istek `403 Forbidden`, token'ı eksik veya geçersiz istek `401 Unauthorized` alır. Saatler ofsetli ISO 8601 biçimindedir. Aynı an `+03:00` veya `Z` ofsetiyle gelebilir, ekranda yerel saate çevirin.
 
 | Çağrı | İş | Başarılı cevap |
 |---|---|---|
@@ -33,6 +33,8 @@ Bütün çağrılar `Authorization: Bearer <token>` başlığı ister ve yalnız
   "olusturmaZamani": "2026-12-14T11:30:00+03:00"
 }
 ```
+
+Eksik alan veya boş açıklama için `400 Bad Request`, öğrenci ya da ceza türü yoksa `404 Not Found` döner.
 
 ## Cezaları listele
 

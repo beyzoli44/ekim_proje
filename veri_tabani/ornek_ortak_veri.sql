@@ -19,12 +19,15 @@ values
     (2, 'GOREVLI'),
     (3, 'YONETICI');
 
--- Demo parola özetleri 10. adımda teslim edilene kadar sifre_hash boş kalır.
-insert into public.kullanici (id, rol_id, oda_id, ad, soyad, eposta)
+-- PBKDF2-HMAC-SHA256 demo parolaları: arayuz/api/oturum.md.
+insert into public.kullanici (id, rol_id, oda_id, ad, soyad, eposta, sifre_hash)
 values
-    (101, 1, 1, 'Öğrenci', 'A', 'ogrenci.a@example.com'),
-    (102, 1, 1, 'Öğrenci', 'B', 'ogrenci.b@example.com'),
-    (103, 3, null, 'Demo', 'Yönetici', 'yonetici@example.com');
+    (101, 1, 1, 'Öğrenci', 'A', 'ogrenci.a@example.com',
+     '4dafb123f4d95a2008525ea2bf8686c63f7a652de40d3aa0a5c806c3c49de7070da3d69d64d9e6807c1f1a8ea28ef67a'),
+    (102, 1, 1, 'Öğrenci', 'B', 'ogrenci.b@example.com',
+     'b576d699c6150d95ae72d32430050584a0a5701c04c518fbba74436252de16b659aae8d0f4341cbcca0370b0d01917fa'),
+    (103, 3, null, 'Demo', 'Yönetici', 'yonetici@example.com',
+     '47b939ed78acfd688fb7aa701751c2e012d20d751b5ee3b8ffaa0f3c7e0ffa20e20d2dbd0839b221eb600f8ec7acc9d7');
 
 -- Sabit demo kimliklerinden sonra otomatik kimlikler çakışmasın.
 alter table public.yurt alter column id restart with 2;

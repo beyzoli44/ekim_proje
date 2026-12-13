@@ -7,9 +7,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Yerel PostgreSQL'de şemanın ve demo öğrencilerinin (101, 102) kurulu olmasını ister.
@@ -66,6 +66,6 @@ class CezaServisiTests {
     @Test
     void olmayanOgrenciyeCezaEklenemez() {
         assertThatThrownBy(() -> cezaServisi.ekle(-1L, cezaTuruId, "Geçersiz"))
-                .isInstanceOf(DataIntegrityViolationException.class);
+                .isInstanceOf(ResponseStatusException.class);
     }
 }
