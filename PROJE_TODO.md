@@ -80,8 +80,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 10. Baki — Giriş ve oturum kimliğini teslim et
 **Dal:** `feature/kullanici-oturum-api` · **İnceleyen:** Emir
 
-- [ ] `POST /api/oturum` isteğinde `eposta` ve `sifre` kabul et. Başarıda `200` ve `token`, `kullaniciId`, `rol`, `camasirhaneId` alanlarını döndür. Hatalı parolada `401` ver. Öğrencinin çamaşırhanesini oda ve blok ilişkisinden bul. Yönetici için atama yoksa alan boş olabilir.
-- [ ] `arayuz/api/oturum.md` dosyasına istek, cevap ve `Authorization: Bearer <token>` örneği koy. Emir, Ayşe Beyza ve Rana'ya servis içinde kimlik ve rolün nasıl okunacağını göster. Emir'e örnek SQL için iki öğrencinin ve yöneticinin demo parola özetlerini ver.
+- [x] `POST /api/oturum` isteğinde `eposta` ve `sifre` kabul et. Başarıda `200` ve `token`, `kullaniciId`, `rol`, `camasirhaneId` alanlarını döndür. Hatalı parolada `401` ver. Öğrencinin çamaşırhanesini oda ve blok ilişkisinden bul. Yönetici için atama yoksa alan boş olabilir.
+- [x] `arayuz/api/oturum.md` dosyasına istek, cevap ve `Authorization: Bearer <token>` örneği koy. Emir, Ayşe Beyza ve Rana'ya servis içinde kimlik ve rolün nasıl okunacağını göster. Emir'e örnek SQL için iki öğrencinin ve yöneticinin demo parola özetlerini ver.
 - [ ] **Geçiş koşulu.** A ve yönetici doğru rolle giriş yapabiliyor, yanlış parola `401` dönüyor, Emir demo özetlerini almış ve PR birleşti.
 
 ### 11. Emir — Birleşik şemayı ve demo verisini hazırla
