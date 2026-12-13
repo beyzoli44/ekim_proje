@@ -87,6 +87,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 11. Emir — Birleşik şemayı ve demo verisini hazırla
 **Dal:** `feature/sema-entegrasyonu` · **İnceleyen:** Beyza Mazıcı
 
+- [x] SQL 01–04 dosyalarındaki 16 tabloyu `veri_tabani/schema_taslak.sql` dosyasında birleştir. Boş PostgreSQL'de taslağın aynı tabloları, yabancı anahtarları, iptal trigger'ını ve rapor view'ını kurduğunu doğrula. ER diyagramında taslak kapsamını güncelle.
 - [ ] SQL 01–05 dosyalarını bu sırayla `veri_tabani/schema.sql` içinde birleştir. `veri_tabani/er_diyagrami.md` dosyasında 20 tabloyu ve yabancı anahtarları göster.
 - [x] `veri_tabani/ornek_veri.sql` dosyasında ortak yurt, iki makine, A, B, yönetici, slot `1001` ve manuel ceza için bir tür hazırla. Baki'nin 10. adımda teslim ettiği demo parola özetlerini kullan. Sabit kimliklerden sonra otomatik üretilecek kimlikler mevcut kayıtlarla çakışmasın. SQL 01–04 üzerinde doğrula.
 - [ ] SQL 05 eklendiğinde arıza ve sıra bildirimi demosu için gerekli tür kayıtlarını `veri_tabani/ornek_veri.sql` dosyasına ekle.
