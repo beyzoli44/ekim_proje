@@ -28,8 +28,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 03. Ayşe Beyza — Slot ve rezervasyon şemasını hazırla
 **Dal:** `feature/rezervasyon-tablolari` · **İnceleyen:** Emir
 
-- [ ] `veri_tabani/sql/03_rezervasyon_tablolari.sql` dosyasına `slot`, `rezervasyon` ve `rezervasyon_gecmisi` tablolarını ekle. Slotu makineye, rezervasyonu slota ve öğrenciye bağla. Bitiş başlangıçtan sonra olsun. `AKTIF` kayıtlar için `slot_id` üzerinde kısmi benzersiz indeks ekle.
-- [ ] İptal trigger'ı rezervasyon kimliğini, eski ve yeni durumu ve işlem zamanını geçmişe yazsın. SQL 01–03'ü sırayla çalıştır. İlk aktif kaydı ekle, ikinciyi dene, ilkini iptal et, ikinciyi tekrar ekle.
+- [x] `veri_tabani/sql/03_rezervasyon_tablolari.sql` dosyasına `slot`, `rezervasyon` ve `rezervasyon_gecmisi` tablolarını ekle. Slotu makineye, rezervasyonu slota ve öğrenciye bağla. Bitiş başlangıçtan sonra olsun. `AKTIF` kayıtlar için `slot_id` üzerinde kısmi benzersiz indeks ekle.
+- [x] İptal trigger'ı rezervasyon kimliğini, eski ve yeni durumu ve işlem zamanını geçmişe yazsın. SQL 01–03'ü sırayla çalıştır. İlk aktif kaydı ekle, ikinciyi dene, ilkini iptal et, ikinciyi tekrar ekle.
 - [ ] **Geçiş koşulu.** İlk ikinci-kayıt denemesi reddediliyor, iptalden sonraki deneme başarılı, iptal geçmişinde bir satır var ve PR birleşti.
 
 ### 04. Baki — Makine listeleme API'sini teslim et
