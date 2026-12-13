@@ -72,9 +72,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 09. Emir — Command, Proxy ve Singleton kodunu teslim et
 **Dal:** `feature/rezervasyon-kaliplari` · **İnceleyen:** Ayşe Beyza
 
-- [ ] `rezervasyon/` altında `RezervasyonOlusturCommand`, `RezervasyonIptalCommand` ve çağıracakları servis arayüzünü yaz. Oluşturma girdileri `kullaniciId` ve `slotId`, iptal girdileri `kullaniciId` ve `rezervasyonId` olsun. Arayüzü Ayşe Beyza 13. adımda uygulayabilsin.
-- [ ] `RezervasyonYetkiProxy` oturum kimliği ile rezervasyon sahibinin kimliğini karşılaştırsın ve farklı kimlikte iptal komutunu çalıştırmasın. `common/` içinde 60 dakikalık varsayılan slot süresini sağlayan tek örnekli yapılandırmayı hazırla. Ayşe Beyza bu süreyi slot bitişi hesaplanırken kullanır.
-- [ ] `tasarim_kaliplari/command.md`, `proxy.md`, `singleton.md` dosyalarına gerçek sınıfları, UML diyagramını ve gösterim adımını yaz.
+- [x] `rezervasyon/` altında `RezervasyonOlusturCommand`, `RezervasyonIptalCommand` ve çağıracakları servis arayüzünü yaz. Oluşturma girdileri `kullaniciId` ve `slotId`, iptal girdileri `kullaniciId` ve `rezervasyonId` olsun. Arayüzü Ayşe Beyza 13. adımda uygulayabilsin.
+- [x] `RezervasyonYetkiProxy` oturum kimliği ile rezervasyon sahibinin kimliğini karşılaştırsın ve farklı kimlikte iptal komutunu çalıştırmasın. `common/` içinde 60 dakikalık varsayılan slot süresini sağlayan tek örnekli yapılandırmayı hazırla. Ayşe Beyza bu süreyi slot bitişi hesaplanırken kullanır.
+- [x] `tasarim_kaliplari/command.md`, `proxy.md`, `singleton.md` dosyalarına gerçek sınıfları, UML diyagramını ve gösterim adımını yaz.
 - [ ] **Geçiş koşulu.** Java kodu derleniyor, yetkisiz iptal kontrolünde iptal işlemi çağrılmıyor, Ayşe Beyza arayüzü okuyabiliyor ve PR birleşti.
 
 ### 10. Baki — Giriş ve oturum kimliğini teslim et
