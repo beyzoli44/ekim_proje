@@ -176,9 +176,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 22. Beyza Mazıcı — Kuyruk, bildirim, arıza ve rapor ekranlarını bağla
 **Dal:** `feature/flutter-kuyruk-ariza-rapor` · **İnceleyen:** Rana
 
-- [ ] Rezervasyon isteği `SLOT_DOLU` döndüğünde aynı slot için “Kuyruğa katıl” düğmesini göster. “Kuyruğum” ekranında `GET /api/kuyrugum` ile kayıtları yükle. “Ayrıl” düğmesi seçilen kaydın `id` değeriyle silme isteği atsın ve listeyi yenilesin. Bildirim ekranında mesajı ve oluşturulma zamanını göster. Slot açıldığı bildirildiğinde öğrenci boş saat ekranına dönüp rezervasyon yapabilsin.
-- [ ] Makine ekranına arıza bildirme işlemini ekle. Yönetici raporunda makine başına aktif rezervasyonları, açık arıza sayısını ve toplam ceza sayısını göster. Öğrenci oturumunda yönetici raporu bağlantısını gösterme.
-- [ ] **Geçiş koşulu.** Emülatörde A rezervasyonu iptal ettiğinde B bildirimini görebiliyor. Öğrenci arıza bildirebiliyor, yönetici üç sayıyı ekranda okuyabiliyor ve PR birleşti.
+- [x] Rezervasyon isteği `SLOT_DOLU` döndüğünde aynı slot için “Kuyruğa katıl” düğmesini göster. “Kuyruğum” ekranında `GET /api/kuyrugum` ile kayıtları yükle. “Ayrıl” düğmesi seçilen kaydın `id` değeriyle silme isteği atsın ve listeyi yenilesin. Bildirim ekranında mesajı ve oluşturulma zamanını göster. Slot açıldığı bildirildiğinde öğrenci boş saat ekranına dönüp rezervasyon yapabilsin.
+- [x] Makine ekranına arıza bildirme işlemini ekle. Yönetici raporunda makine başına aktif rezervasyonları, açık arıza sayısını ve toplam ceza sayısını göster. Öğrenci oturumunda yönetici raporu bağlantısını gösterme.
+- [x] **Geçiş koşulu.** Emülatörde A rezervasyonu iptal ettiğinde B bildirimini görebiliyor. Öğrenci arıza bildirebiliyor, yönetici üç sayıyı ekranda okuyabiliyor ve PR birleşti.
 
 ## Tam demo, ders sunumları ve teslim
 
