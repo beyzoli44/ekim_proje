@@ -118,11 +118,13 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 ### 15. Ayşe Beyza — İlk demoyu güncel development üzerinden doğrula
 
-- [ ] Ayşe Beyza, temiz demo verisiyle ekip demosu için Spring Boot'u çalıştırır.
+- [x] Ayşe Beyza, temiz demo verisiyle ekip demosu için Spring Boot'u çalıştırır.
 - [x] Baki, güncel `development` ve temiz demo verisiyle `/api/health` cevabının `UP` olduğunu, iki öğrencinin giriş yapabildiğini ve iki makinenin listelendiğini gösterir.
 - [ ] Beyza Mazıcı iki oturum açar. B slota ait ekranı açık tutarken A, `1001` slotunu alır. A rezervasyonlarım ekranını yeniden açar. B eski ekrandan aynı saati onaylar ve dolu saat mesajını görür.
 - [ ] Ayşe Beyza pgAdmin'de `1001` için yalnız A'ya ait bir aktif kayıt olduğunu gösterir. B'nin iptal isteğinin `403` döndüğünü, A'nın iptalinden sonra geçmiş satırı oluştuğunu kontrol eder.
 - [ ] **Geçiş koşulu.** Ekip tek bir `development` commit'i üzerinden giriş, listeleme, rezervasyon, çakışma ve iptali gösterdi. Kuyruk demosu için slot ve kullanıcı verileri yeniden hazırlanabilir.
+
+**Yerel doğrulama (14 Aralık 2026):** `aee2f376347720f037b970634d4c3c97391ddf95` sürümünde Spring Boot ve ayrı PostgreSQL demo ortamı çalıştırıldı. Flutter web ve Android emülatöründe iki öğrenciyle rezervasyon, eski ekrandan çakışma, yeniden listeleme ve iptal kontrolleri geçti. Tek aktif kayıt, yetkisiz iptalde `403` ve iptal geçmişi SQL/API üzerinden doğrulandı. SQL kontrolü psql ile yapıldı; pgAdmin gösterimi ve ekiple ortak canlı demo beklediğinden ilgili kutular açık bırakıldı. [Sonuçlar ve gösterim adımları](alan_servis/docs/demo15/15_dogrulama.md).
 
 ## Kuyruk, bakım, cezalar ve yönetici ekranı
 

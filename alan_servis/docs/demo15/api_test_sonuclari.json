@@ -1,0 +1,110 @@
+[
+  {
+    "adim": "Tablo sayisi",
+    "beklenen": "20",
+    "gercek": "20",
+    "basarili": true
+  },
+  {
+    "adim": "Health",
+    "beklenen": "UP",
+    "gercek": "UP",
+    "basarili": true
+  },
+  {
+    "adim": "A giris",
+    "beklenen": 200,
+    "gercek": 200,
+    "basarili": true
+  },
+  {
+    "adim": "B giris",
+    "beklenen": 200,
+    "gercek": 200,
+    "basarili": true
+  },
+  {
+    "adim": "Makine sayisi",
+    "beklenen": 2,
+    "gercek": 2,
+    "basarili": true
+  },
+  {
+    "adim": "B onceden bos slotu gordu",
+    "beklenen": 1,
+    "gercek": 1,
+    "basarili": true
+  },
+  {
+    "adim": "A rezervasyon",
+    "beklenen": 201,
+    "gercek": 201,
+    "basarili": true
+  },
+  {
+    "adim": "A yeniden okudugunda kayit var",
+    "beklenen": 1,
+    "gercek": 1,
+    "basarili": true
+  },
+  {
+    "adim": "B ayni slot",
+    "beklenen": 409,
+    "gercek": 409,
+    "basarili": true
+  },
+  {
+    "adim": "B cakisma kodu",
+    "beklenen": "SLOT_DOLU",
+    "gercek": "SLOT_DOLU",
+    "basarili": true
+  },
+  {
+    "adim": "Tek aktif rezervasyon",
+    "beklenen": "1",
+    "gercek": "1",
+    "basarili": true
+  },
+  {
+    "adim": "Aktif kayit A ya ait",
+    "beklenen": "101",
+    "gercek": "101",
+    "basarili": true
+  },
+  {
+    "adim": "B yetkisiz iptal",
+    "beklenen": 403,
+    "gercek": 403,
+    "basarili": true
+  },
+  {
+    "adim": "A kaydi korundu",
+    "beklenen": "AKTIF",
+    "gercek": "AKTIF",
+    "basarili": true
+  },
+  {
+    "adim": "A iptal",
+    "beklenen": 204,
+    "gercek": 204,
+    "basarili": true
+  },
+  {
+    "adim": "Iptal govdesi bos",
+    "beklenen": 0,
+    "gercek": 0,
+    "basarili": true
+  },
+  {
+    "adim": "Iptal gecmisi",
+    "beklenen": "1",
+    "gercek": "1",
+    "basarili": true
+  },
+  {
+    "adim": "Slot tekrar bos",
+    "beklenen": 1,
+    "gercek": 1,
+    "basarili": true
+  }
+]

@@ -1,0 +1,9 @@
+ id | slot_id | kullanici_id | durum 
+----+---------+--------------+-------
+  4 |    1001 |          101 | AKTIF
+(1 row)
+
+ aktif_kayit 
+-------------
+           1
+(1 row)
