@@ -150,7 +150,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 - [x] `POST /api/arizalar` çağrısında oturumdaki öğrencinin `makineId` ve `aciklama` alanlarını al. Arızayı ekle, State üzerinden makineyi `ARIZALI` yap ve `201` dön.
 - [x] `POST /api/arizalar/{id}/bakim` çağrısında görevli veya yönetici için bakım prosedürünü çalıştır. Durumu `BOS` yapmayı aynı servis transaction'ında tamamla ve `204` dön. Öğrenci isteğinde `403` dön.
 - [x] Arıza ve bakım API örneklerini `arayuz/api/ariza.md` dosyasına yaz.
-- [ ] **Geçiş koşulu.** Arıza açıldığında yeni rezervasyon `409` alıyor. Yönetici bakım kaydını tamamlayınca arıza kapanıyor, makine boş görünüyor ve yeni rezervasyon alınabiliyor. PR birleşti.
+- [x] **Geçiş koşulu.** Arıza açıldığında yeni rezervasyon `409` alıyor. Yönetici bakım kaydını tamamlayınca arıza kapanıyor, makine boş görünüyor ve yeni rezervasyon alınabiliyor. PR birleşti.
 
 ### 19. Rana — Ceza API'sini ve rapor sorgularını teslim et
 **Dal:** `feature/ceza-rapor-api` · **İnceleyen:** Emir
