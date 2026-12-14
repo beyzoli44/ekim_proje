@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../kuyruk/kuyrugum_ekrani.dart';
 import '../modeller/makine.dart';
 import '../modeller/slot.dart';
 import '../ortak/durum_gorunumleri.dart';
@@ -28,6 +29,8 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
   List<BosSlot> _slotlar = const [];
   bool _yukleniyor = true;
   int? _islemdekiSlotId;
+  int? _kuyrugaKatilinacakSlotId;
+  bool _kuyrugaKatiliniyor = false;
   String? _hataMesaji;
   bool _baglantiHatasiMi = false;
   String? _uyariMesaji;
@@ -50,6 +53,7 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
       _baglantiHatasiMi = false;
       if (!uyariyiKoru) {
         _uyariMesaji = null;
+        _kuyrugaKatilinacakSlotId = null;
       }
     });
 
@@ -109,6 +113,7 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
     setState(() {
       _islemdekiSlotId = slot.id;
       _uyariMesaji = null;
+      _kuyrugaKatilinacakSlotId = null;
     });
 
     try {
@@ -139,6 +144,7 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
       setState(() {
         _islemdekiSlotId = null;
         _uyariMesaji = hata.mesaj;
+        _kuyrugaKatilinacakSlotId = hata.slotDoluMu ? slot.id : null;
       });
 
       ScaffoldMessenger.of(context)
@@ -151,6 +157,67 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
       if (hata.cakismaMi || hata.durumKodu == 404) {
         await _slotlariYukle(uyariyiKoru: true);
       }
+    }
+  }
+
+  Future<void> _kuyrugaKatil(int slotId) async {
+    if (_kuyrugaKatiliniyor) {
+      return;
+    }
+
+    setState(() {
+      _kuyrugaKatiliniyor = true;
+    });
+
+    try {
+      await widget.api.kuyrugaKatil(slotId);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _kuyrugaKatiliniyor = false;
+        _kuyrugaKatilinacakSlotId = null;
+        _uyariMesaji = null;
+      });
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text('Slot #$slotId için kuyruğa katıldınız.'),
+            action: SnackBarAction(
+              label: 'Kuyruğum',
+              onPressed: () {
+                if (!mounted) {
+                  return;
+                }
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => KuyrugumEkrani(api: widget.api),
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+    } on ApiHatasi catch (hata) {
+      if (!mounted) {
+        return;
+      }
+      if (hata.oturumSuresiDolduMu) {
+        _girisEkraninaDon(hata.mesaj);
+        return;
+      }
+      setState(() {
+        _kuyrugaKatiliniyor = false;
+        if (hata.zatenKuyruktaMi) {
+          _kuyrugaKatilinacakSlotId = null;
+          _uyariMesaji = hata.mesaj;
+        }
+      });
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(hata.mesaj)));
     }
   }
 
@@ -210,39 +277,66 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
 
   Widget _uyariBandiniOlustur(BuildContext context) {
     final tema = Theme.of(context);
+    final kuyrukSlotId = _kuyrugaKatilinacakSlotId;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       color: tema.colorScheme.errorContainer,
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(
-            Icons.warning_amber_rounded,
-            color: tema.colorScheme.onErrorContainer,
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              _uyariMesaji!,
-              style: tema.textTheme.bodyMedium?.copyWith(
+          Row(
+            children: [
+              Icon(
+                Icons.warning_amber_rounded,
                 color: tema.colorScheme.onErrorContainer,
-                fontWeight: FontWeight.w600,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  _uyariMesaji!,
+                  style: tema.textTheme.bodyMedium?.copyWith(
+                    color: tema.colorScheme.onErrorContainer,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                icon: Icon(
+                  Icons.close,
+                  size: 18,
+                  color: tema.colorScheme.onErrorContainer,
+                ),
+                onPressed: () {
+                  setState(() {
+                    _uyariMesaji = null;
+                    _kuyrugaKatilinacakSlotId = null;
+                  });
+                },
+              ),
+            ],
+          ),
+          if (kuyrukSlotId != null) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerRight,
+              child: FilledButton.icon(
+                onPressed: _kuyrugaKatiliniyor
+                    ? null
+                    : () => _kuyrugaKatil(kuyrukSlotId),
+                icon: _kuyrugaKatiliniyor
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.hourglass_top, size: 18),
+                label: Text('Kuyruğa katıl (Slot #$kuyrukSlotId)'),
               ),
             ),
-          ),
-          IconButton(
-            visualDensity: VisualDensity.compact,
-            icon: Icon(
-              Icons.close,
-              size: 18,
-              color: tema.colorScheme.onErrorContainer,
-            ),
-            onPressed: () {
-              setState(() {
-                _uyariMesaji = null;
-              });
-            },
-          ),
+          ],
         ],
       ),
     );

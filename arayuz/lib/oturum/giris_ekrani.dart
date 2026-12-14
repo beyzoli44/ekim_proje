@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../makine/makine_listesi.dart';
+import '../rapor/yonetici_raporu_ekrani.dart';
 import '../servis/api_hatasi.dart';
 import '../servis/api_istemcisi.dart';
 import '../yapilandirma/uygulama_yapilandirmasi.dart';
@@ -58,7 +59,7 @@ class _GirisEkraniState extends State<GirisEkrani> {
     });
 
     try {
-      await widget.api.girisYap(
+      final oturum = await widget.api.girisYap(
         eposta: _epostaDenetleyici.text,
         sifre: _sifreDenetleyici.text,
       );
@@ -68,7 +69,9 @@ class _GirisEkraniState extends State<GirisEkrani> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (_) => MakineListesiEkrani(api: widget.api),
+          builder: (_) => oturum.yoneticiMi
+              ? YoneticiRaporuEkrani(api: widget.api)
+              : MakineListesiEkrani(api: widget.api),
         ),
       );
     } on ApiHatasi catch (hata) {
