@@ -92,14 +92,14 @@ Diğer kişiler komutlardaki dal adını kendi ilk dalıyla değiştirsin. Her P
 ### Baki — Makine listeleme, oturum, kullanıcı ve arıza servisleri
 
 1. **`feature/makine-listeleme-api`**
-   - [ ] `arayuz/api/makineler.md` içine `GET /api/makineler?camasirhaneId=1` için çamaşır ve kurutma makinesi örneklerini yaz. Her kayıtta `id`, `ad`, `tur` ve `durum` bulunsun. Beyza Mazıcı ekranı bu örnekle kurabilir.
-   - [ ] Emir ve Büşra'nın tablolarıyla eşlenen Java sınıflarını ve Spring Data JPA repository'sini hazırla. Sorgu yalnızca parametredeki çamaşırhanenin makinelerini dönsün. Ortak demo verisiyle iki kayıt, makinesi olmayan çamaşırhane için boş liste bekle.
+   - [x] `arayuz/api/makineler.md` içine `GET /api/makineler?camasirhaneId=1` için çamaşır ve kurutma makinesi örneklerini yaz. Her kayıtta `id`, `ad`, `tur` ve `durum` bulunsun. Beyza Mazıcı ekranı bu örnekle kurabilir.
+   - [x] Emir ve Büşra'nın tablolarıyla eşlenen Java sınıflarını ve Spring Data JPA repository'sini hazırla. Sorgu yalnızca parametredeki çamaşırhanenin makinelerini dönsün. Ortak demo verisiyle iki kayıt, makinesi olmayan çamaşırhane için boş liste bekle.
 2. **`feature/kullanici-oturum-api`**
-   - [ ] `POST /api/oturum` çağrısı `eposta` ve `sifre` alsın. Başarıda `200` ile `token`, `kullaniciId`, `rol` ve `camasirhaneId` alanlarını dönsün. Geçersiz bilgilerde `401` dönsün. Çamaşırhane bilgisi öğrencinin oda ve blok ilişkisinden gelsin. Çamaşırhane ataması olmayan yönetici için alan boş olabilir.
-   - [ ] `arayuz/api/oturum.md` dosyasında `Authorization: Bearer <token>` örneğini yaz. Öğrenci, görevli ve yönetici kimliğine servis içinden erişim biçimini Emir, Ayşe Beyza ve Rana'ya teslim et.
+   - [x] `POST /api/oturum` çağrısı `eposta` ve `sifre` alsın. Başarıda `200` ile `token`, `kullaniciId`, `rol` ve `camasirhaneId` alanlarını dönsün. Geçersiz bilgilerde `401` dönsün. Çamaşırhane bilgisi öğrencinin oda ve blok ilişkisinden gelsin. Çamaşırhane ataması olmayan yönetici için alan boş olabilir.
+   - [x] `arayuz/api/oturum.md` dosyasında `Authorization: Bearer <token>` örneğini yaz. Öğrenci, görevli ve yönetici kimliğine servis içinden erişim biçimini Emir, Ayşe Beyza ve Rana'ya teslim et.
 3. **`feature/ariza-bakim-api`**
-   - [ ] `POST /api/arizalar` çağrısı oturumdaki öğrenciden `makineId` ve `aciklama` alıp `201` ile arıza kaydını dönsün. Büşra'nın State kodunu kullanarak makineyi `ARIZALI` yap. `POST /api/arizalar/{id}/bakim` görevli veya yöneticiden `aciklama` alsın ve Beyza Mazıcı'nın bakım prosedürünü çağırıp `204` dönsün.
-   - [ ] Bakım prosedürü ve State ile makineyi `BOS` durumuna alma işlemini aynı servis transaction'ında çalıştır. İstek ve cevapları `arayuz/api/ariza.md` dosyasına yaz. Öğrenci bakım açmaya çalışınca `403` bekle. Bir arıza aç, rezervasyonun reddedildiğini gör, ardından yetkili kullanıcıyla bakım kaydedip makinenin yeniden `BOS` olduğunu doğrula.
+   - [x] `POST /api/arizalar` çağrısı oturumdaki öğrenciden `makineId` ve `aciklama` alıp `201` ile arıza kaydını dönsün. Büşra'nın State kodunu kullanarak makineyi `ARIZALI` yap. `POST /api/arizalar/{id}/bakim` görevli veya yöneticiden `aciklama` alsın ve Beyza Mazıcı'nın bakım prosedürünü çağırıp `204` dönsün.
+   - [x] Bakım prosedürü ve State ile makineyi `BOS` durumuna alma işlemini aynı servis transaction'ında çalıştır. İstek ve cevapları `arayuz/api/ariza.md` dosyasına yaz. Öğrenci bakım açmaya çalışınca `403` bekle. Bir arıza aç, rezervasyonun reddedildiğini gör, ardından yetkili kullanıcıyla bakım kaydedip makinenin yeniden `BOS` olduğunu doğrula.
 
 ### Beyza Mazıcı — Flutter arayüzü ve veritabanı
 
