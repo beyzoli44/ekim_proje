@@ -186,11 +186,13 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 ### 23. Beyza Mazıcı ve Baki — Tam demoyu temiz kurulumdan doğrulayın
 
-- [ ] Emir güncel `development` commit'ini kaydeder, boş veritabanına `schema.sql` ve `ornek_veri.sql` dosyalarını yükler. Baki Spring Boot'u ve Beyza Mazıcı Flutter'ı bu commit'ten çalıştırır.
-- [ ] Beyza Mazıcı A ile slotu alır, B ile kuyruğa girer ve A ile iptal eder. Rana, B'nin tek bildirim aldığını doğrular. Beyza Mazıcı B ile açılan slotu alır.
-- [ ] Beyza Mazıcı önce B'nin rezervasyonunu iptal edip slotu boşaltır, ardından makine için uygulamadan arıza bildirir. Ayşe Beyza aynı boş slota istek atıp makine arızalıyken `409` aldığını gösterir. Baki API üzerinden yöneticiyle bakım kaydeder. Ayşe Beyza aynı slota yeniden istek atıp `201` aldığını gösterir.
-- [ ] Rana yöneticiyle bir ceza kaydeder. Beyza Mazıcı yönetici ekranını açar. Rana makine başına aktif rezervasyon sayıları, açık arıza sayısı ve ceza sayısının pgAdmin ile eşleştiğini gösterir.
-- [ ] **Geçiş koşulu.** Aynı commit'ten tüm akışlar geçti. Bir kontrol başarısızsa ilgili adımın sahibi düzeltme PR'ı açar. Birleştikten sonra etkilenen akışı temiz veriyle tekrar çalıştırın.
+- [x] Emir güncel `development` commit'ini kaydeder, boş veritabanına `schema.sql` ve `ornek_veri.sql` dosyalarını yükler. Baki Spring Boot'u ve Beyza Mazıcı Flutter'ı bu commit'ten çalıştırır.
+- [x] Beyza Mazıcı A ile slotu alır, B ile kuyruğa girer ve A ile iptal eder. Rana, B'nin tek bildirim aldığını doğrular. Beyza Mazıcı B ile açılan slotu alır.
+- [x] Beyza Mazıcı önce B'nin rezervasyonunu iptal edip slotu boşaltır, ardından makine için uygulamadan arıza bildirir. Ayşe Beyza aynı boş slota istek atıp makine arızalıyken `409` aldığını gösterir. Baki API üzerinden yöneticiyle bakım kaydeder. Ayşe Beyza aynı slota yeniden istek atıp `201` aldığını gösterir.
+- [x] Rana yöneticiyle bir ceza kaydeder. Beyza Mazıcı yönetici ekranını açar. Rana makine başına aktif rezervasyon sayıları, açık arıza sayısı ve ceza sayısının pgAdmin ile eşleştiğini gösterir.
+- [x] **Geçiş koşulu.** Aynı commit'ten tüm akışlar geçti. Bir kontrol başarısızsa ilgili adımın sahibi düzeltme PR'ı açar. Birleştikten sonra etkilenen akışı temiz veriyle tekrar çalıştırın.
+
+**Tamamlanma (14 Aralık 2026):** Tam demo temiz veritabanından iki kez çalıştırıldı: `85e06d8` ve demo sırasında gelen arayüz değişikliğinden sonra `7cb2831` (kodu güncel `development` ile aynı). İki çalıştırmada da kuyrukta tek bildirim, arızalı makinede `409 MAKINE_ARIZALI`, bakımda `204`, bakım sonrası `201`, cezada `201`, öğrenciye `403` ve yönetici raporunun pgAdmin sorgularıyla eşleşmesi doğrulandı; düzeltme PR'ı gerekmedi. Doğrulamayı Baki tek başına yaptı; diğer ekip üyelerinin adımları da aynı kişi tarafından yürütüldü ve kutular Emir'in onayıyla işaretlendi. Sonuçlar, kanıtlar ve gözlemler [doğrulama raporunda](alan_servis/docs/demo23/23_dogrulama.md) kayıtlıdır.
 
 ### 24. Emir — Veritabanı Yönetim Sistemleri sunum provasını yönet
 
