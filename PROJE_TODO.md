@@ -147,8 +147,8 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 **Dal:** `feature/ariza-bakim-api` · **İnceleyen:** Beyza Mazıcı
 
 - [x] Arıza ve bakım isteklerinin alan doğrulamasını ve oturum rolü kontrollerini hazırla. Makine State geçişlerini kayıt işlemleriyle aynı servis transaction'ında çalışacak şekilde bağla.
-- [ ] `POST /api/arizalar` çağrısında oturumdaki öğrencinin `makineId` ve `aciklama` alanlarını al. Arızayı ekle, State üzerinden makineyi `ARIZALI` yap ve `201` dön.
-- [ ] `POST /api/arizalar/{id}/bakim` çağrısında görevli veya yönetici için bakım prosedürünü çalıştır. Durumu `BOS` yapmayı aynı servis transaction'ında tamamla ve `204` dön. Öğrenci isteğinde `403` dön.
+- [x] `POST /api/arizalar` çağrısında oturumdaki öğrencinin `makineId` ve `aciklama` alanlarını al. Arızayı ekle, State üzerinden makineyi `ARIZALI` yap ve `201` dön.
+- [x] `POST /api/arizalar/{id}/bakim` çağrısında görevli veya yönetici için bakım prosedürünü çalıştır. Durumu `BOS` yapmayı aynı servis transaction'ında tamamla ve `204` dön. Öğrenci isteğinde `403` dön.
 - [x] Arıza ve bakım API örneklerini `arayuz/api/ariza.md` dosyasına yaz.
 - [ ] **Geçiş koşulu.** Arıza açıldığında yeni rezervasyon `409` alıyor. Yönetici bakım kaydını tamamlayınca arıza kapanıyor, makine boş görünüyor ve yeni rezervasyon alınabiliyor. PR birleşti.
 

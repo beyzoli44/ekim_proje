@@ -7,10 +7,12 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
 /** Arıza ve bakım kayıtlarını makine durum geçişiyle aynı transaction içinde işler. */
+@Service
 @Validated
 public class ArizaServisi {
 
@@ -29,6 +31,9 @@ public class ArizaServisi {
         var kimlik = oturumlar.kimlikGetir(authorization);
         kimlik.rolDogrula(KullaniciRolu.OGRENCI);
 
+        // Kilit olmadan eşzamanlı iki istek de makineyi BOS görür ve iki açık arıza oluşur.
+        // Kilitten sonra okunan durum, önceki işlemin commit ettiği güncel durumdur.
+        kayitlar.makineyiKilitle(istek.makineId());
         makineDurumlari.arizaAc(istek.makineId(), kimlik.kullaniciId());
         long arizaId = kayitlar.arizaOlustur(istek.makineId(), kimlik.kullaniciId(), istek.aciklama());
         return new ArizaCevabi(arizaId, istek.makineId(), istek.aciklama());
