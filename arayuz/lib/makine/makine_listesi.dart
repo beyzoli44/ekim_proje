@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../bildirim/bildirimlerim_ekrani.dart';
 import '../kuyruk/kuyrugum_ekrani.dart';

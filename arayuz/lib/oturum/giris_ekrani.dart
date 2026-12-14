@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../makine/makine_listesi.dart';
 import '../rapor/yonetici_raporu_ekrani.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../kuyruk/kuyrugum_ekrani.dart';
 import '../modeller/makine.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../modeller/rapor_ozeti.dart';
 import '../ortak/durum_gorunumleri.dart';
