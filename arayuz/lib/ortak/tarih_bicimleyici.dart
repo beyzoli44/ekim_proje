@@ -43,6 +43,13 @@ class TarihBicimleyici {
     return '${ekranTarihi(baslangic)} • ${saatAraligi(baslangic, bitis)}';
   }
 
+  /// Yerel tarih ve saat (`GG.AA.YYYY • SS:dd`).
+  static String tarihSaat(DateTime zaman) {
+    final yerel = zaman.toLocal();
+    return '${ekranTarihi(yerel)} • '
+        '${_ikiHane(yerel.hour)}:${_ikiHane(yerel.minute)}';
+  }
+
   /// Tarihin saat bilgisini sıfırlar.
   static DateTime gunBaslangici(DateTime tarih) {
     return DateTime(tarih.year, tarih.month, tarih.day);

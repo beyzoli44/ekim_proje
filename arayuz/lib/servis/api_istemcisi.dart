@@ -3,8 +3,12 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../modeller/ariza_kaydi.dart';
+import '../modeller/bekleme_kaydi.dart';
+import '../modeller/bildirim.dart';
 import '../modeller/makine.dart';
 import '../modeller/oturum_bilgisi.dart';
+import '../modeller/rapor_ozeti.dart';
 import '../modeller/rezervasyon.dart';
 import '../modeller/slot.dart';
 import '../ortak/tarih_bicimleyici.dart';
@@ -20,6 +24,7 @@ class ApiIstemcisi {
   String _tabanAdres;
   OturumBilgisi? _oturum;
   final Map<int, String> _makineAdlari = {};
+  List<Makine> _sonMakineler = const [];
 
   ApiIstemcisi({
     http.Client? httpIstemcisi,
@@ -34,6 +39,8 @@ class ApiIstemcisi {
   OturumBilgisi? get oturum => _oturum;
 
   bool get girisYapildiMi => _oturum != null;
+
+  List<Makine> get sonMakineler => List.unmodifiable(_sonMakineler);
 
   void tabanAdresiGuncelle(String yeniAdres) {
     final temiz = UygulamaYapilandirmasi.adresiTemizle(yeniAdres);
@@ -53,6 +60,7 @@ class ApiIstemcisi {
   void cikisYap() {
     _oturum = null;
     _makineAdlari.clear();
+    _sonMakineler = const [];
   }
 
   void kapat() {
@@ -84,6 +92,7 @@ class ApiIstemcisi {
       final bilgi = OturumBilgisi.fromJson(veri, eposta: temizEposta);
       _oturum = bilgi;
       _makineAdlari.clear();
+      _sonMakineler = const [];
       return bilgi;
     }
 
@@ -121,6 +130,7 @@ class ApiIstemcisi {
       final makineler = liste
           .map((item) => Makine.fromJson(item as Map<String, dynamic>))
           .toList();
+      _sonMakineler = makineler;
       for (final makine in makineler) {
         _makineAdlari[makine.id] = makine.ad;
       }
@@ -290,6 +300,230 @@ class ApiIstemcisi {
     _oturumVeyaGenelHataFirlat(
       cevap,
       varsayilanMesaj: 'Rezervasyon iptal edilemedi.',
+    );
+  }
+
+  /// `POST /api/kuyruk`
+  Future<BeklemeKaydi> kuyrugaKatil(int slotId) async {
+    final cevap = await _istekGonder(
+      () => _http.post(
+        _uri('/api/kuyruk'),
+        headers: _basliklar(oturumZorunlu: true, jsonGonder: true),
+        body: jsonEncode({'slotId': slotId}),
+      ),
+    );
+
+    if (cevap.statusCode == 201) {
+      final veri = _jsonNesneOku(cevap);
+      return BeklemeKaydi.fromJson(veri);
+    }
+
+    if (cevap.statusCode == 409) {
+      final kod = _hataKoduOku(cevap);
+      if (kod == 'ZATEN_KUYRUKTA') {
+        throw const ApiHatasi(
+          mesaj: 'Bu saat için zaten kuyruktasınız.',
+          durumKodu: 409,
+          kod: 'ZATEN_KUYRUKTA',
+        );
+      }
+      throw ApiHatasi(
+        mesaj: 'Kuyruğa katılma işlemi çakışma nedeniyle tamamlanamadı.',
+        durumKodu: 409,
+        kod: kod,
+      );
+    }
+
+    if (cevap.statusCode == 403) {
+      throw const ApiHatasi(
+        mesaj: 'Kuyruğa katılmak için öğrenci oturumu gereklidir.',
+        durumKodu: 403,
+      );
+    }
+
+    if (cevap.statusCode == 404) {
+      throw const ApiHatasi(
+        mesaj: 'Seçilen zaman dilimi bulunamadı.',
+        durumKodu: 404,
+      );
+    }
+
+    _oturumVeyaGenelHataFirlat(
+      cevap,
+      varsayilanMesaj: 'Kuyruğa katılınamadı.',
+    );
+  }
+
+  /// `GET /api/kuyrugum`
+  Future<List<BeklemeKaydi>> kuyrugumuGetir() async {
+    final cevap = await _istekGonder(
+      () => _http.get(
+        _uri('/api/kuyrugum'),
+        headers: _basliklar(oturumZorunlu: true),
+      ),
+    );
+
+    if (cevap.statusCode == 200) {
+      final liste = _jsonListeOku(cevap);
+      return liste
+          .map((item) => BeklemeKaydi.fromJson(item as Map<String, dynamic>))
+          .toList();
+    }
+
+    if (cevap.statusCode == 403) {
+      throw const ApiHatasi(
+        mesaj: 'Kuyruk kayıtlarını görüntülemek için öğrenci oturumu gereklidir.',
+        durumKodu: 403,
+      );
+    }
+
+    _oturumVeyaGenelHataFirlat(
+      cevap,
+      varsayilanMesaj: 'Kuyruk kayıtları yüklenemedi.',
+    );
+  }
+
+  /// `DELETE /api/kuyruk/{id}`
+  Future<void> kuyruktanAyril(int kayitId) async {
+    final cevap = await _istekGonder(
+      () => _http.delete(
+        _uri('/api/kuyruk/$kayitId'),
+        headers: _basliklar(oturumZorunlu: true),
+      ),
+    );
+
+    if (cevap.statusCode == 204) {
+      return;
+    }
+
+    if (cevap.statusCode == 403) {
+      throw const ApiHatasi(
+        mesaj: 'Bu kuyruk kaydından ayrılma yetkiniz yok.',
+        durumKodu: 403,
+      );
+    }
+
+    if (cevap.statusCode == 404) {
+      throw const ApiHatasi(
+        mesaj: 'Kuyruk kaydı bulunamadı.',
+        durumKodu: 404,
+      );
+    }
+
+    _oturumVeyaGenelHataFirlat(
+      cevap,
+      varsayilanMesaj: 'Kuyruktan ayrılma işlemi tamamlanamadı.',
+    );
+  }
+
+  /// `GET /api/bildirimlerim`
+  Future<List<Bildirim>> bildirimlerimiGetir() async {
+    final cevap = await _istekGonder(
+      () => _http.get(
+        _uri('/api/bildirimlerim'),
+        headers: _basliklar(oturumZorunlu: true),
+      ),
+    );
+
+    if (cevap.statusCode == 200) {
+      final liste = _jsonListeOku(cevap);
+      return liste
+          .map((item) => Bildirim.fromJson(item as Map<String, dynamic>))
+          .toList();
+    }
+
+    if (cevap.statusCode == 403) {
+      throw const ApiHatasi(
+        mesaj: 'Bildirimleri görüntülemek için öğrenci oturumu gereklidir.',
+        durumKodu: 403,
+      );
+    }
+
+    _oturumVeyaGenelHataFirlat(
+      cevap,
+      varsayilanMesaj: 'Bildirimler yüklenemedi.',
+    );
+  }
+
+  /// `POST /api/arizalar`
+  Future<ArizaKaydi> arizaBildir({
+    required int makineId,
+    required String aciklama,
+  }) async {
+    final cevap = await _istekGonder(
+      () => _http.post(
+        _uri('/api/arizalar'),
+        headers: _basliklar(oturumZorunlu: true, jsonGonder: true),
+        body: jsonEncode({
+          'makineId': makineId,
+          'aciklama': aciklama.trim(),
+        }),
+      ),
+    );
+
+    if (cevap.statusCode == 201) {
+      final veri = _jsonNesneOku(cevap);
+      return ArizaKaydi.fromJson(veri);
+    }
+
+    if (cevap.statusCode == 400) {
+      throw const ApiHatasi(
+        mesaj: 'Lütfen geçerli bir arıza açıklaması girin.',
+        durumKodu: 400,
+      );
+    }
+
+    if (cevap.statusCode == 403) {
+      throw const ApiHatasi(
+        mesaj: 'Arıza bildirmek için öğrenci oturumu gereklidir.',
+        durumKodu: 403,
+      );
+    }
+
+    if (cevap.statusCode == 404) {
+      throw const ApiHatasi(
+        mesaj: 'Seçilen makine bulunamadı.',
+        durumKodu: 404,
+      );
+    }
+
+    if (cevap.statusCode == 409) {
+      throw const ApiHatasi(
+        mesaj: 'Bu makine için şu anda arıza bildirilemiyor.',
+        durumKodu: 409,
+      );
+    }
+
+    _oturumVeyaGenelHataFirlat(
+      cevap,
+      varsayilanMesaj: 'Arıza bildirilemedi.',
+    );
+  }
+
+  /// `GET /api/raporlar/ozet`
+  Future<RaporOzeti> yoneticiRaporuGetir() async {
+    final cevap = await _istekGonder(
+      () => _http.get(
+        _uri('/api/raporlar/ozet'),
+        headers: _basliklar(oturumZorunlu: true),
+      ),
+    );
+
+    if (cevap.statusCode == 200) {
+      final veri = _jsonNesneOku(cevap);
+      return RaporOzeti.fromJson(veri);
+    }
+
+    if (cevap.statusCode == 403) {
+      throw const ApiHatasi(
+        mesaj: 'Yönetici raporunu görüntüleme yetkiniz yok.',
+        durumKodu: 403,
+      );
+    }
+
+    _oturumVeyaGenelHataFirlat(
+      cevap,
+      varsayilanMesaj: 'Yönetici raporu yüklenemedi.',
     );
   }
 

@@ -18,6 +18,8 @@ class ApiHatasi implements Exception {
 
   bool get makineArizaliMi => durumKodu == 409 && kod == 'MAKINE_ARIZALI';
 
+  bool get zatenKuyruktaMi => durumKodu == 409 && kod == 'ZATEN_KUYRUKTA';
+
   bool get cakismaMi => durumKodu == 409;
 
   @override

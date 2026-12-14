@@ -12,6 +12,12 @@ Yurt Çamaşırhane Sıra ve Rezervasyon Sistemi için Flutter arayüzü.
 | Rezervasyon oluşturma | `POST /api/rezervasyonlar` |
 | Rezervasyonlarım | `GET /api/rezervasyonlarim` |
 | Rezervasyon iptal | `DELETE /api/rezervasyonlar/{id}` |
+| Kuyruğa katılma | `POST /api/kuyruk` |
+| Kuyruğum | `GET /api/kuyrugum` |
+| Kuyruktan ayrılma | `DELETE /api/kuyruk/{id}` |
+| Bildirimlerim | `GET /api/bildirimlerim` |
+| Arıza bildirme | `POST /api/arizalar` |
+| Yönetici raporu | `GET /api/raporlar/ozet` |
 
 ## Sunucu Adresi Yapılandırması
 

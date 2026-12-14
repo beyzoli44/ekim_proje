@@ -15,6 +15,10 @@ class OturumBilgisi {
 
   bool get ogrenciMi => rol == 'OGRENCI';
 
+  bool get yoneticiMi => rol == 'YONETICI';
+
+  bool get gorevliMi => rol == 'GOREVLI';
+
   factory OturumBilgisi.fromJson(
     Map<String, dynamic> json, {
     required String eposta,
