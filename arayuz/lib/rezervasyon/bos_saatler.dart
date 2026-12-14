@@ -1,81 +1,337 @@
 import 'package:flutter/material.dart';
-import '../makine/makine_listesi.dart';
+
+import '../modeller/makine.dart';
+import '../modeller/slot.dart';
+import '../ortak/durum_gorunumleri.dart';
+import '../ortak/tarih_bicimleyici.dart';
+import '../oturum/giris_ekrani.dart';
+import '../servis/api_hatasi.dart';
+import '../servis/api_istemcisi.dart';
 import 'rezervasyonlarim.dart';
 
-class BosSaatlerEkrani extends StatelessWidget {
+class BosSaatlerEkrani extends StatefulWidget {
+  final ApiIstemcisi api;
   final Makine makine;
 
-  const BosSaatlerEkrani({super.key, required this.makine});
+  const BosSaatlerEkrani({
+    super.key,
+    required this.api,
+    required this.makine,
+  });
 
-  // Makine 1 secilince 1001 slotu gorunecek sekilde ornek slotlar
-  List> _slotlariGetir(int makineId) {
-    if (makineId == 1) {
-      return [
-        {
-          'slotId': 1001,
-          'makineId': 1,
-          'baslangic': '10:00',
-          'bitis': '11:00',
-          'durum': 'MUSAIT',
-        },
-        {
-          'slotId': 1002,
-          'makineId': 1,
-          'baslangic': '11:00',
-          'bitis': '12:00',
-          'durum': 'MUSAIT',
-        },
-      ];
-    }
-    return [
-      {
-        'slotId': 2001,
-        'makineId': makineId,
-        'baslangic': '14:00',
-        'bitis': '15:00',
-        'durum': 'MUSAIT',
-      },
-    ];
+  @override
+  State<BosSaatlerEkrani> createState() => _BosSaatlerEkraniState();
+}
+
+class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
+  late DateTime _seciliTarih;
+  List<BosSlot> _slotlar = const [];
+  bool _yukleniyor = true;
+  int? _islemdekiSlotId;
+  String? _hataMesaji;
+  bool _baglantiHatasiMi = false;
+  String? _uyariMesaji;
+
+  @override
+  void initState() {
+    super.initState();
+    _seciliTarih = TarihBicimleyici.yarin();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _slotlariYukle();
+      }
+    });
   }
 
-  void _onaylaVeGit(BuildContext context, Map<String, dynamic> slot) {
-    final yeniKayit = {
-      'id': 501,
-      'slotId': slot['slotId'],
-      'makineId': makine.id,
-      'makineAd': makine.ad,
-      'baslangic': slot['baslangic'],
-      'bitis': slot['bitis'],
-      'durum': 'ONAYLANDI',
-    };
+  Future<void> _slotlariYukle({bool uyariyiKoru = false}) async {
+    setState(() {
+      _yukleniyor = true;
+      _hataMesaji = null;
+      _baglantiHatasiMi = false;
+      if (!uyariyiKoru) {
+        _uyariMesaji = null;
+      }
+    });
 
-    RezervasyonDeposu.ekle(yeniKayit);
+    try {
+      final liste = await widget.api.bosSlotlariGetir(
+        makineId: widget.makine.id,
+        tarih: _seciliTarih,
+      );
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _slotlar = liste;
+        _yukleniyor = false;
+      });
+    } on ApiHatasi catch (hata) {
+      if (!mounted) {
+        return;
+      }
+      if (hata.oturumSuresiDolduMu) {
+        _girisEkraninaDon(hata.mesaj);
+        return;
+      }
+      setState(() {
+        _yukleniyor = false;
+        _hataMesaji = hata.mesaj;
+        _baglantiHatasiMi = hata.baglantiHatasiMi;
+      });
+    }
+  }
 
-    Navigator.pushReplacement(
+  Future<void> _tarihDegistir(DateTime yeniTarih) async {
+    setState(() {
+      _seciliTarih = TarihBicimleyici.gunBaslangici(yeniTarih);
+    });
+    await _slotlariYukle();
+  }
+
+  Future<void> _tarihSeciciAc() async {
+    final bugun = TarihBicimleyici.gunBaslangici(DateTime.now());
+    final secilen = await showDatePicker(
+      context: context,
+      initialDate: _seciliTarih,
+      firstDate: bugun.subtract(const Duration(days: 7)),
+      lastDate: bugun.add(const Duration(days: 30)),
+    );
+    if (secilen != null && mounted) {
+      await _tarihDegistir(secilen);
+    }
+  }
+
+  Future<void> _rezervasyonOlustur(BosSlot slot) async {
+    if (_islemdekiSlotId != null) {
+      return;
+    }
+
+    setState(() {
+      _islemdekiSlotId = slot.id;
+      _uyariMesaji = null;
+    });
+
+    try {
+      await widget.api.rezervasyonOlustur(slot.id);
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(content: Text('Rezervasyon oluşturuldu.')),
+        );
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => RezervasyonlarimEkrani(api: widget.api),
+        ),
+      );
+    } on ApiHatasi catch (hata) {
+      if (!mounted) {
+        return;
+      }
+      if (hata.oturumSuresiDolduMu) {
+        _girisEkraninaDon(hata.mesaj);
+        return;
+      }
+
+      setState(() {
+        _islemdekiSlotId = null;
+        _uyariMesaji = hata.mesaj;
+      });
+
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(hata.mesaj)),
+        );
+
+      // SLOT_DOLU, MAKINE_ARIZALI veya 404 durumlarında boş saatleri yenile.
+      if (hata.cakismaMi || hata.durumKodu == 404) {
+        await _slotlariYukle(uyariyiKoru: true);
+      }
+    }
+  }
+
+  void _girisEkraninaDon(String uyari) {
+    if (!mounted) {
+      return;
+    }
+    Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (_) => const RezervasyonlarimEkrani()),
+      MaterialPageRoute(
+        builder: (_) => GirisEkrani(
+          api: widget.api,
+          baslangicUyarisi: uyari,
+        ),
+      ),
+      (_) => false,
+    );
+  }
+
+  Widget _tarihSecimCubugu(BuildContext context) {
+    return Material(
+      color: Theme.of(context).colorScheme.primary.withAlpha(15),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        child: Row(
+          children: [
+            IconButton(
+              tooltip: 'Önceki gün',
+              icon: const Icon(Icons.chevron_left),
+              onPressed: _yukleniyor
+                  ? null
+                  : () => _tarihDegistir(
+                        _seciliTarih.subtract(const Duration(days: 1)),
+                      ),
+            ),
+            Expanded(
+              child: TextButton.icon(
+                onPressed: _yukleniyor ? null : _tarihSeciciAc,
+                icon: const Icon(Icons.calendar_today, size: 18),
+                label: Text(TarihBicimleyici.etiketliTarih(_seciliTarih)),
+              ),
+            ),
+            IconButton(
+              tooltip: 'Sonraki gün',
+              icon: const Icon(Icons.chevron_right),
+              onPressed: _yukleniyor
+                  ? null
+                  : () => _tarihDegistir(
+                        _seciliTarih.add(const Duration(days: 1)),
+                      ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _uyariBandiniOlustur(BuildContext context) {
+    final tema = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      color: tema.colorScheme.errorContainer,
+      child: Row(
+        children: [
+          Icon(
+            Icons.warning_amber_rounded,
+            color: tema.colorScheme.onErrorContainer,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              _uyariMesaji!,
+              style: tema.textTheme.bodyMedium?.copyWith(
+                color: tema.colorScheme.onErrorContainer,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            icon: Icon(
+              Icons.close,
+              size: 18,
+              color: tema.colorScheme.onErrorContainer,
+            ),
+            onPressed: () {
+              setState(() {
+                _uyariMesaji = null;
+              });
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _listeIcerigi(BuildContext context) {
+    if (_yukleniyor) {
+      return const YuklemeDurumu(mesaj: 'Boş saatler yükleniyor...');
+    }
+
+    if (_hataMesaji != null) {
+      return HataDurumu(
+        mesaj: _hataMesaji!,
+        baglantiHatasiMi: _baglantiHatasiMi,
+        onTekrarDene: () => _slotlariYukle(uyariyiKoru: _uyariMesaji != null),
+      );
+    }
+
+    if (_slotlar.isEmpty) {
+      return BosListeDurumu(
+        ikon: Icons.event_busy,
+        baslik: 'Boş saat bulunamadı',
+        aciklama: widget.makine.arizaliMi
+            ? 'Makine şu anda kullanılamıyor.'
+            : '${TarihBicimleyici.ekranTarihi(_seciliTarih)} tarihinde uygun saat yok.',
+        onYenile: _slotlariYukle,
+      );
+    }
+
+    return RefreshIndicator(
+      onRefresh: _slotlariYukle,
+      child: ListView.separated(
+        padding: const EdgeInsets.all(16),
+        itemCount: _slotlar.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 10),
+        itemBuilder: (context, index) {
+          final slot = _slotlar[index];
+          final buSlotIsleniyor = _islemdekiSlotId == slot.id;
+
+          return Card(
+            child: ListTile(
+              leading: const CircleAvatar(
+                child: Icon(Icons.schedule),
+              ),
+              title: Text(
+                TarihBicimleyici.saatAraligi(slot.baslangic, slot.bitis),
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                '${TarihBicimleyici.ekranTarihi(slot.baslangic)} • Slot #${slot.id}',
+              ),
+              trailing: FilledButton(
+                onPressed: _islemdekiSlotId != null
+                    ? null
+                    : () => _rezervasyonOlustur(slot),
+                child: buSlotIsleniyor
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('Onayla'),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final slotlar = _slotlariGetir(makine.id);
-
     return Scaffold(
-      appBar: AppBar(title: Text('${makine.ad} - Bos Saatler')),
-      body: ListView.builder(
-        itemCount: slotlar.length,
-        itemBuilder: (context, index) {
-          final slot = slotlar[index];
-          return ListTile(
-            title: Text('Slot #${slot['slotId']} • ${slot['baslangic']}–${slot['bitis']}'),
-            subtitle: Text('Durum: ${slot['durum']}'),
-            trailing: ElevatedButton(
-              child: const Text('Onayla'),
-              onPressed: () => _onaylaVeGit(context, slot),
-            ),
-          );
-        },
+      appBar: AppBar(
+        title: Text('${widget.makine.ad} - Boş Saatler'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            tooltip: 'Yenile',
+            onPressed: _yukleniyor ? null : _slotlariYukle,
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          _tarihSecimCubugu(context),
+          if (_uyariMesaji != null) _uyariBandiniOlustur(context),
+          Expanded(child: _listeIcerigi(context)),
+        ],
       ),
     );
   }
