@@ -2,6 +2,11 @@
 
 `RaporFacade.ozetGetir()`, makine bazında aktif rezervasyon sayısını, açık arıza sayısını ve toplam ceza sayısını tek bir `RaporOzeti` nesnesinde birleştirir. `RaporFacade` bir Spring servisidir ve üç sorguyu `RaporSorgulari` üzerinden çalıştırır.
 
+## Kaynak kodda kullanım
+
+- `GET /api/raporlar/ozet` için controller, yönetici rolünü doğruladıktan sonra Facade'ı tek çağrıyla kullanır. [RaporController.java:23–27](../alan_servis/src/main/java/com/camasirhane/rapor/RaporController.java#L23-L27)
+- Facade, üç sorgunun sonucunu tek bir `RaporOzeti` nesnesinde birleştirir. [RaporFacade.java:15–19](../alan_servis/src/main/java/com/camasirhane/rapor/RaporFacade.java#L15-L19)
+
 ## Rapor özeti
 
 ```mermaid

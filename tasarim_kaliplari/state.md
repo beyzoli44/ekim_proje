@@ -2,6 +2,13 @@
 
 `Makine`, mevcut `MakineDurumu` değerine karşılık gelen `MakineState` uygulamasını (`BosDurum`, `CalisiyorDurum`, `ArizaliDurum`) kullanır. Her somut durum yalnızca izin verilen geçişlere onay verir; geçersiz bir geçişte `GecersizMakineDurumGecisiException` (`409 Conflict`) fırlatılır ve makinenin durumu ile `makine_durum_gecmisi` tablosu değişmeden kalır.
 
+## Kaynak kodda kullanım
+
+- `Makine`, geçiş kararını mevcut duruma devreder ve izin verilen geçişler için geçmiş kaydı oluşturur. [Makine.java:47–70](../alan_servis/src/main/java/com/camasirhane/makine/Makine.java#L47-L70)
+- `MakineState.of()` mevcut durum değerini ilgili somut durum nesnesine eşler. [MakineState.java:16–21](../alan_servis/src/main/java/com/camasirhane/makine/MakineState.java#L16-L21)
+- Çalıştırma, işi bitirme, arıza açma ve bakım kapatma işlemlerinde servis ilgili geçişi çağırır, ardından makineyi ve geçmişi kaydeder. [MakineDurumServisi.java:31–33](../alan_servis/src/main/java/com/camasirhane/makine/MakineDurumServisi.java#L31-L33), [MakineDurumServisi.java:46–48](../alan_servis/src/main/java/com/camasirhane/makine/MakineDurumServisi.java#L46-L48), [MakineDurumServisi.java:64–66](../alan_servis/src/main/java/com/camasirhane/makine/MakineDurumServisi.java#L64-L66), [MakineDurumServisi.java:82–84](../alan_servis/src/main/java/com/camasirhane/makine/MakineDurumServisi.java#L82-L84)
+- Arıza kaydı açıldığında ve bakım tamamlandığında `ArizaServisi` bu geçişleri tetikler. [ArizaServisi.java:32](../alan_servis/src/main/java/com/camasirhane/ariza/ArizaServisi.java#L32), [ArizaServisi.java:43](../alan_servis/src/main/java/com/camasirhane/ariza/ArizaServisi.java#L43)
+
 ## Sınıf diyagramı
 
 ```mermaid

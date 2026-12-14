@@ -7,6 +7,12 @@
 
 `KuyrukSecici`, seçimi tanımlı stratejiye devreden bağlam sınıfıdır. Her iki strateji yalnızca `BEKLIYOR` durumundaki kayıtları değerlendirir.
 
+## Kaynak kodda kullanım
+
+- Boşalan slot için `KuyrukServisi`, bekleyen kayıtlarla `KuyrukSecici.siradakiniSec()` metodunu çağırır. [KuyrukServisi.java:84–87](../alan_servis/src/main/java/com/camasirhane/kuyruk/KuyrukServisi.java#L84-L87)
+- `KuyrukSecici` seçimi varsayılan stratejiye devreder. `@Primary` ile bağlanan geliş sırası stratejisi uygulamadaki seçim kuralıdır. [KuyrukSecici.java:22–23](../alan_servis/src/main/java/com/camasirhane/kuyruk/KuyrukSecici.java#L22-L23), [GelisSirasiStratejisi.java:15–29](../alan_servis/src/main/java/com/camasirhane/kuyruk/GelisSirasiStratejisi.java#L15-L29)
+- Öncelik kuralı alternatif bir strateji olarak tanımlıdır. Seçicinin ikinci metodu, açıkça verilen stratejiyi çalıştırır. [OncelikStratejisi.java:14–28](../alan_servis/src/main/java/com/camasirhane/kuyruk/OncelikStratejisi.java#L14-L28), [KuyrukSecici.java:27–28](../alan_servis/src/main/java/com/camasirhane/kuyruk/KuyrukSecici.java#L27-L28)
+
 ## Sınıf diyagramı
 
 ```mermaid

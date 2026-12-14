@@ -4,6 +4,12 @@
 
 Aynı `(kullaniciId, slotId)` olayı tekrar işlendiğinde `BildirimRepository.existsByKullaniciIdAndSlotIdAndBildirimTuruId(...)` kontrolü ve veritabanındaki `uq_bildirim_sira_kullanici_slot` tekil indeksi sayesinde ikinci satır oluşturulmaz; öğrenci ve slot için tek bildirim kalır.
 
+## Kaynak kodda kullanım
+
+- Rezervasyon iptali kaydedildikten sonra `SlotBosaldi` yayımlanır. Dinleyici, olayı kuyruk servisine iletir. [RezervasyonServisi.java:111–112](../alan_servis/src/main/java/com/camasirhane/rezervasyon/RezervasyonServisi.java#L111-L112), [SlotBosaldiDinleyicisi.java:27–30](../alan_servis/src/main/java/com/camasirhane/kuyruk/SlotBosaldiDinleyicisi.java#L27-L30)
+- Kuyruk servisi, seçilen öğrenci için `SiraGeldi` olayını yayımlar. [KuyrukServisi.java:89](../alan_servis/src/main/java/com/camasirhane/kuyruk/KuyrukServisi.java#L89)
+- Gözlemci arayüzü `siraGeldi()` metodunu tanımlar. Somut gözlemci olayı `@EventListener` ile alır, yinelenen kaydı kontrol eder ve bildirimi yazar. [SiraGeldiGozlemcisi.java:4–6](../alan_servis/src/main/java/com/camasirhane/bildirim/SiraGeldiGozlemcisi.java#L4-L6), [SiraBildirimiGozlemcisi.java:37–50](../alan_servis/src/main/java/com/camasirhane/bildirim/SiraBildirimiGozlemcisi.java#L37-L50)
+
 ## Sınıf diyagramı
 
 ```mermaid

@@ -2,6 +2,13 @@
 
 `MakineFabrikasi`, makine türüne göre nesne üretimini alt sınıflara bırakan soyut üreticidir. `CamasirMakinesiFabrikasi` ve `KurutmaMakinesiFabrikasi`, `tipOlustur()` fabrika metodunu uygulayarak sırasıyla `CamasirMakinesi` (`CAMASIR`) ve `KurutmaMakinesi` (`KURUTMA`) ürünlerini döndürür. Üst sınıftaki `turOlustur()` ve `makineOlustur(camasirhaneId, kod)` metotları somut sınıfa bağlı kalmadan `MakineTuru` ve başlangıç durumu `BOS` olan `Makine` nesnesini kurar.
 
+## Kaynak kodda kullanım
+
+- Soyut fabrika `tipOlustur()` metodunu tanımlar. `makineOlustur()` içinden çağrılan `turOlustur()`, türü oluşturmak için bu metoda başvurur. [MakineFabrikasi.java:9–16](../alan_servis/src/main/java/com/camasirhane/makine/MakineFabrikasi.java#L9-L16)
+- Somut fabrikalar `tipOlustur()` içinde kendi ürünlerini oluşturur. [CamasirMakinesiFabrikasi.java:7–8](../alan_servis/src/main/java/com/camasirhane/makine/CamasirMakinesiFabrikasi.java#L7-L8), [KurutmaMakinesiFabrikasi.java:7–8](../alan_servis/src/main/java/com/camasirhane/makine/KurutmaMakinesiFabrikasi.java#L7-L8)
+
+Bu fabrikaları çağıran bir uygulama akışı henüz yok. Aşağıdaki örnek, bir istemcinin fabrikaları nasıl çağırabileceğini gösterir.
+
 ```mermaid
 classDiagram
     class MakineTipi {

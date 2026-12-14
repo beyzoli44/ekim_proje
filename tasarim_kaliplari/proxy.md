@@ -2,6 +2,12 @@
 
 `RezervasyonYetkiProxy` ve koruduğu `RezervasyonIptalCommand`, `RezervasyonCommand<Void>` arayüzünü uygular. Proxy, komuttaki rezervasyon kimliğiyle kayıtlı sahibi sorgular. Kimlikler eşleşirse komutu çalıştırır. Farklıysa `403 Forbidden` taşıyan `ResponseStatusException` fırlatır ve iptal servisi çağrısına ulaşılmaz.
 
+## Kaynak kodda kullanım
+
+- İptal isteğinde controller komutu Proxy'ye sarar ve Proxy'nin `calistir()` metodunu çağırır. [RezervasyonController.java:56–57](../alan_servis/src/main/java/com/camasirhane/rezervasyon/RezervasyonController.java#L56-L57)
+- Proxy kayıtlı sahibi sorgular, kimlikleri karşılaştırır ve eşleşme varsa iptal komutunu çalıştırır. [RezervasyonYetkiProxy.java:18–24](../alan_servis/src/main/java/com/camasirhane/rezervasyon/RezervasyonYetkiProxy.java#L18-L24)
+- Proxy'nin kullandığı sahiplik sorgusu rezervasyon kaydını okur. [RezervasyonServisi.java:92–93](../alan_servis/src/main/java/com/camasirhane/rezervasyon/RezervasyonServisi.java#L92-L93)
+
 ```mermaid
 classDiagram
     class RezervasyonCommand~Sonuc~ {

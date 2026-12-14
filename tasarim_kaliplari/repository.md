@@ -2,6 +2,11 @@
 
 `MakineRepository`, Spring Data JPA'nın `JpaRepository<Makine, Long>` arayüzünü genişleterek veritabanı erişimini iş ve API katmanından ayırır. `MakineController`, doğrudan SQL veya `EntityManager` kullanmadan `camasirhaneyeGoreListele(camasirhaneId)` çağrısıyla seçilen çamaşırhanedeki makineleri `MakineCevabi` projeksiyonu olarak okur.
 
+## Kaynak kodda kullanım
+
+- `GET /api/makineler` isteğinde controller, `camasirhaneyeGoreListele(camasirhaneId)` metodunu çağırır. [MakineController.java:22](../alan_servis/src/main/java/com/camasirhane/makine/MakineController.java#L22)
+- `MakineRepository`, `JpaRepository` arayüzünü genişletir ve makineleri çamaşırhaneye göre süzüp `MakineCevabi` olarak döndüren sorguyu tanımlar. [MakineRepository.java:9–17](../alan_servis/src/main/java/com/camasirhane/makine/MakineRepository.java#L9-L17)
+
 ## Sınıf diyagramı
 
 ```mermaid
