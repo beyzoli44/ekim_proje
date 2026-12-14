@@ -1,3 +1,7 @@
+analyzer:
+  exclude:
+    - build/**
+    - ios/**
 linter:
   rules:
     - avoid_print
