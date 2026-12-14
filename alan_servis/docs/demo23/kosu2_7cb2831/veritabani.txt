@@ -1,0 +1,65 @@
+== rezervasyon
+ id | slot_id | kullanici_id | durum |       olusturma_zamani
+----+---------+--------------+-------+-------------------------------
+  1 |    1001 |          101 | IPTAL | 2026-12-14 18:52:22.535836+03
+  2 |    1001 |          101 | IPTAL | 2026-12-14 18:53:15.081585+03
+  3 |    1001 |          101 | IPTAL | 2026-12-14 18:56:57.370701+03
+  4 |    1001 |          102 | IPTAL | 2026-12-14 19:01:18.816516+03
+  5 |    1001 |          102 | AKTIF | 2026-12-14 19:03:44.968861+03
+
+== rezervasyon_gecmisi
+ rezervasyon_id | eski_durum | yeni_durum |         islem_zamani
+----------------+------------+------------+-------------------------------
+              1 | AKTIF      | IPTAL      | 2026-12-14 18:52:32.120908+03
+              2 | AKTIF      | IPTAL      | 2026-12-14 18:54:36.896434+03
+              3 | AKTIF      | IPTAL      | 2026-12-14 18:58:55.379224+03
+              4 | AKTIF      | IPTAL      | 2026-12-14 19:02:02.363355+03
+
+== bekleme_kaydi
+ id | slot_id | kullanici_id |   durum    |        katilma_zamani
+----+---------+--------------+------------+-------------------------------
+  1 |    1001 |          102 | BILDIRILDI | 2026-12-14 18:57:35.263251+03
+
+== bildirim
+ id | kullanici_id | slot_id |           mesaj            | okundu |       olusturma_zamani
+----+--------------+---------+----------------------------+--------+-------------------------------
+  1 |          102 |    1001 | Beklediğiniz saat boşaldı. | f      | 2026-12-14 18:58:55.405514+03
+
+== ariza
+ id | makine_id | bildiren_kullanici_id |      baslik       | durum  |       olusturma_zamani        |        kapanma_zamani
+----+-----------+-----------------------+-------------------+--------+-------------------------------+-------------------------------
+  1 |         1 |                   102 | Makine Su almiyor | KAPALI | 2026-12-14 19:02:16.096128+03 | 2026-12-14 19:02:43.385956+03
+
+== bakim
+ id | ariza_id | gorevli_id |            aciklama             |         bakim_zamani
+----+----------+------------+---------------------------------+-------------------------------
+  1 |        1 |        103 | Su giriş filtresi değiştirildi. | 2026-12-14 19:02:43.385956+03
+
+== makine_durum_gecmisi
+ makine_id | onceki_durum | yeni_durum | degistiren_id |     degisiklik_zamani
+-----------+--------------+------------+---------------+----------------------------
+         1 | BOS          | ARIZALI    |           102 | 2026-12-14 19:02:16.113102
+         1 | ARIZALI      | BOS        |           103 | 2026-12-14 19:02:43.396446
+
+== makine
+ id | durum
+----+-------
+  1 | BOS
+  2 | BOS
+
+== ceza
+ id | kullanici_id | ceza_turu_id |           aciklama            |       olusturma_zamani
+----+--------------+--------------+-------------------------------+-------------------------------
+  1 |          101 |            1 | Rezervasyon saatinde gelmedi. | 2026-12-14 19:03:59.189965+03
+
+== rapor: makine_rezervasyon_ozeti
+ makine_id | aktif_rezervasyon_sayisi
+-----------+--------------------------
+         1 |                        1
+         2 |                        0
+
+== rapor: acik ariza / toplam ceza
+ acik_ariza | toplam_ceza
+------------+-------------
+          0 |           1
+
