@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../modeller/rezervasyon.dart';
+import '../ortak/arayuz_parcalari.dart';
 import '../ortak/durum_gorunumleri.dart';
+import '../ortak/uygulama_temasi.dart';
 import '../ortak/tarih_bicimleyici.dart';
 import '../oturum/giris_ekrani.dart';
 import '../servis/api_hatasi.dart';
@@ -9,8 +11,9 @@ import '../servis/api_istemcisi.dart';
 
 class RezervasyonlarimEkrani extends StatefulWidget {
   final ApiIstemcisi api;
+  final bool? sekmeEtkin;
 
-  const RezervasyonlarimEkrani({super.key, required this.api});
+  const RezervasyonlarimEkrani({super.key, required this.api, this.sekmeEtkin});
 
   @override
   State<RezervasyonlarimEkrani> createState() => _RezervasyonlarimEkraniState();
@@ -28,6 +31,18 @@ class _RezervasyonlarimEkraniState extends State<RezervasyonlarimEkrani> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
+        _rezervasyonlariYukle();
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant RezervasyonlarimEkrani oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.sekmeEtkin != true || oldWidget.sekmeEtkin == true) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.sekmeEtkin == true && !_yukleniyor) {
         _rezervasyonlariYukle();
       }
     });
@@ -129,9 +144,7 @@ class _RezervasyonlarimEkraniState extends State<RezervasyonlarimEkrani> {
       });
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(hata.mesaj)),
-        );
+        ..showSnackBar(SnackBar(content: Text(hata.mesaj)));
       if (hata.durumKodu == 404) {
         await _rezervasyonlariYukle();
       }
@@ -145,10 +158,7 @@ class _RezervasyonlarimEkraniState extends State<RezervasyonlarimEkrani> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (_) => GirisEkrani(
-          api: widget.api,
-          baslangicUyarisi: uyari,
-        ),
+        builder: (_) => GirisEkrani(api: widget.api, baslangicUyarisi: uyari),
       ),
       (_) => false,
     );
@@ -179,86 +189,81 @@ class _RezervasyonlarimEkraniState extends State<RezervasyonlarimEkrani> {
     return RefreshIndicator(
       onRefresh: _rezervasyonlariYukle,
       child: ListView.separated(
-        padding: const EdgeInsets.all(16),
+        key: const PageStorageKey('rezervasyonlar'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: icerikBoslugu,
         itemCount: _rezervasyonlar.length,
         separatorBuilder: (_, __) => const SizedBox(height: 10),
         itemBuilder: (context, index) {
           final kayit = _rezervasyonlar[index];
           final tema = Theme.of(context);
           final iptalEdiliyor = _iptalEdilenId == kayit.id;
-          final durumRengi =
-              kayit.aktifMi ? Colors.green.shade700 : tema.colorScheme.outline;
-
           return Card(
             child: Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      const IslemIkonu(Icons.event_available_outlined),
+                      const SizedBox(width: 12),
                       Expanded(
-                        child: Text(
-                          widget.api.makineAdiGetir(kayit.makineId),
-                          style: tema.textTheme.titleMedium,
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: durumRengi.withAlpha(30),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          kayit.durumEtiketi,
-                          style: TextStyle(
-                            color: durumRengi,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.api.makineAdiGetir(kayit.makineId),
+                              style: tema.textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              TarihBicimleyici.tarihSaatAraligi(
+                                kayit.baslangic,
+                                kayit.bitis,
+                              ),
+                              style: tema.textTheme.bodyMedium,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Slot #${kayit.slotId} · Rezervasyon #${kayit.id}',
+                              style: tema.textTheme.bodySmall?.copyWith(
+                                color: tema.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            const SizedBox(height: 9),
+                            DurumEtiketi(
+                              kayit.durumEtiketi,
+                              renk: kayit.aktifMi
+                                  ? tema.colorScheme.primary
+                                  : tema.colorScheme.onSurfaceVariant,
+                            ),
+                          ],
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    TarihBicimleyici.tarihSaatAraligi(
-                      kayit.baslangic,
-                      kayit.bitis,
-                    ),
-                    style: tema.textTheme.bodyLarge,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Slot #${kayit.slotId} • Rezervasyon #${kayit.id}',
-                    style: tema.textTheme.bodySmall?.copyWith(
-                      color: tema.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
                   if (kayit.aktifMi) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 8),
                     Align(
                       alignment: Alignment.centerRight,
-                      child: OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
+                      child: TextButton(
+                        style: TextButton.styleFrom(
                           foregroundColor: tema.colorScheme.error,
                         ),
                         onPressed: _iptalEdilenId != null
                             ? null
                             : () => _iptalOnaylaVeCalistir(kayit),
-                        icon: iptalEdiliyor
-                            ? const SizedBox(
-                                width: 16,
-                                height: 16,
+                        child: iptalEdiliyor
+                            ? const SizedBox.square(
+                                dimension: 16,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
+                                  semanticsLabel: 'Rezervasyon iptal ediliyor',
                                 ),
                               )
-                            : const Icon(Icons.cancel_outlined, size: 18),
-                        label: const Text('İptal Et'),
+                            : const Text('Rezervasyonu iptal et'),
                       ),
                     ),
                   ],
@@ -275,7 +280,7 @@ class _RezervasyonlarimEkraniState extends State<RezervasyonlarimEkrani> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Rezervasyonlarım'),
+        automaticallyImplyLeading: widget.sekmeEtkin == null,
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -284,7 +289,10 @@ class _RezervasyonlarimEkraniState extends State<RezervasyonlarimEkrani> {
           ),
         ],
       ),
-      body: _icerikOlustur(context),
+      body: EkranAlani(
+        baslik: 'Rezervasyonlarım',
+        icerik: _icerikOlustur(context),
+      ),
     );
   }
 }

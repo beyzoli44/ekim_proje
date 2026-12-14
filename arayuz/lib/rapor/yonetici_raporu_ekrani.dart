@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../modeller/rapor_ozeti.dart';
+import '../ortak/arayuz_parcalari.dart';
 import '../ortak/durum_gorunumleri.dart';
+import '../ortak/uygulama_temasi.dart';
 import '../oturum/giris_ekrani.dart';
 import '../servis/api_hatasi.dart';
 import '../servis/api_istemcisi.dart';
@@ -75,10 +77,7 @@ class _YoneticiRaporuEkraniState extends State<YoneticiRaporuEkrani> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (_) => GirisEkrani(
-          api: widget.api,
-          baslangicUyarisi: uyari,
-        ),
+        builder: (_) => GirisEkrani(api: widget.api, baslangicUyarisi: uyari),
       ),
       (_) => false,
     );
@@ -98,15 +97,9 @@ class _YoneticiRaporuEkraniState extends State<YoneticiRaporuEkrani> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(ikon, color: renk, size: 28),
+            IslemIkonu(ikon, renk: renk, zemin: renk.withValues(alpha: .10)),
             const SizedBox(height: 12),
-            Text(
-              '$deger',
-              style: tema.textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: renk,
-              ),
-            ),
+            Text('$deger', style: tema.textTheme.headlineLarge),
             const SizedBox(height: 4),
             Text(
               baslik,
@@ -143,53 +136,56 @@ class _YoneticiRaporuEkraniState extends State<YoneticiRaporuEkrani> {
     }
 
     final tema = Theme.of(context);
-    final oturum = widget.api.oturum;
-
     return RefreshIndicator(
       onRefresh: _raporuYukle,
       child: ListView(
-        padding: const EdgeInsets.all(16),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: icerikBoslugu,
         children: [
-          if (oturum != null) ...[
-            Text(
-              '${oturum.eposta} • Yönetici',
-              style: tema.textTheme.bodySmall?.copyWith(
-                color: tema.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
-          Row(
-            children: [
-              Expanded(
-                child: _ozetKarti(
-                  context: context,
-                  ikon: Icons.report_problem_outlined,
-                  baslik: 'Açık Arıza Sayısı',
-                  deger: ozet.acikArizaSayisi,
-                  renk: tema.colorScheme.error,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _ozetKarti(
-                  context: context,
-                  ikon: Icons.gavel_outlined,
-                  baslik: 'Toplam Ceza Sayısı',
-                  deger: ozet.toplamCezaSayisi,
-                  renk: Colors.orange.shade800,
-                ),
-              ),
-            ],
+          LayoutBuilder(
+            builder: (context, alan) {
+              const bosluk = 12.0;
+              final buyukYazi = MediaQuery.textScalerOf(context).scale(14) > 20;
+              final kartGenisligi = alan.maxWidth >= 290 && !buyukYazi
+                  ? (alan.maxWidth - bosluk) / 2
+                  : alan.maxWidth;
+              return Wrap(
+                spacing: bosluk,
+                runSpacing: bosluk,
+                children: [
+                  SizedBox(
+                    width: kartGenisligi,
+                    child: _ozetKarti(
+                      context: context,
+                      ikon: Icons.build_outlined,
+                      baslik: 'Açık arıza',
+                      deger: ozet.acikArizaSayisi,
+                      renk: tema.colorScheme.error,
+                    ),
+                  ),
+                  SizedBox(
+                    width: kartGenisligi,
+                    child: _ozetKarti(
+                      context: context,
+                      ikon: Icons.gavel_outlined,
+                      baslik: 'Toplam ceza',
+                      deger: ozet.toplamCezaSayisi,
+                      renk: uyariRengi,
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
-          const SizedBox(height: 20),
-          Text(
-            'Makine Başına Aktif Rezervasyonlar',
-            style: tema.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
+          const SizedBox(height: 24),
+          Semantics(
+            header: true,
+            child: Text(
+              'Aktif rezervasyonlar',
+              style: tema.textTheme.titleLarge,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           if (ozet.makineRezervasyonSayilari.isEmpty)
             const Card(
               child: Padding(
@@ -205,29 +201,21 @@ class _YoneticiRaporuEkraniState extends State<YoneticiRaporuEkrani> {
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Card(
-                  child: ListTile(
-                    leading: const CircleAvatar(
-                      child: Icon(Icons.local_laundry_service),
-                    ),
-                    title: Text(widget.api.makineAdiGetir(kalem.makineId)),
-                    subtitle: const Text('Aktif rezervasyon sayısı'),
-                    trailing: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: aktifRenk.withAlpha(30),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        '${kalem.aktifRezervasyonSayisi}',
-                        style: TextStyle(
-                          color: aktifRenk,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
+                  child: KayitSatiri(
+                    ikon: Icons.local_laundry_service_outlined,
+                    icerik: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.api.makineAdiGetir(kalem.makineId),
+                          style: tema.textTheme.titleMedium,
                         ),
-                      ),
+                        const SizedBox(height: 4),
+                        DurumEtiketi(
+                          '${kalem.aktifRezervasyonSayisi} aktif rezervasyon',
+                          renk: aktifRenk,
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -242,7 +230,7 @@ class _YoneticiRaporuEkraniState extends State<YoneticiRaporuEkrani> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Yönetici Raporu'),
+        title: const UygulamaImzasi(),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -256,7 +244,11 @@ class _YoneticiRaporuEkraniState extends State<YoneticiRaporuEkrani> {
           ),
         ],
       ),
-      body: _icerikOlustur(context),
+      body: EkranAlani(
+        baslik: 'Yönetici raporu',
+        aciklama: widget.api.oturum?.eposta,
+        icerik: _icerikOlustur(context),
+      ),
     );
   }
 }

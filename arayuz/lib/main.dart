@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'ortak/uygulama_temasi.dart';
 import 'oturum/giris_ekrani.dart';
 import 'servis/api_istemcisi.dart';
 
@@ -34,10 +35,7 @@ class _RezervasyonUygulamasiState extends State<RezervasyonUygulamasi> {
     return MaterialApp(
       title: 'Yurt Çamaşırhane',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.teal,
-      ),
+      theme: uygulamaTemasi(),
       home: GirisEkrani(api: _api),
     );
   }

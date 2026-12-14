@@ -1,15 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../modeller/bekleme_kaydi.dart';
+import '../ortak/arayuz_parcalari.dart';
 import '../ortak/durum_gorunumleri.dart';
+import '../ortak/uygulama_temasi.dart';
 import '../oturum/giris_ekrani.dart';
 import '../servis/api_hatasi.dart';
 import '../servis/api_istemcisi.dart';
 
 class KuyrugumEkrani extends StatefulWidget {
   final ApiIstemcisi api;
+  final bool? sekmeEtkin;
 
-  const KuyrugumEkrani({super.key, required this.api});
+  const KuyrugumEkrani({super.key, required this.api, this.sekmeEtkin});
 
   @override
   State<KuyrugumEkrani> createState() => _KuyrugumEkraniState();
@@ -27,6 +30,18 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
+        _kayitlariYukle();
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant KuyrugumEkrani oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.sekmeEtkin != true || oldWidget.sekmeEtkin == true) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.sekmeEtkin == true && !_yukleniyor) {
         _kayitlariYukle();
       }
     });
@@ -109,9 +124,7 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
       });
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          const SnackBar(content: Text('Kuyruktan ayrıldınız.')),
-        );
+        ..showSnackBar(const SnackBar(content: Text('Kuyruktan ayrıldınız.')));
       await _kayitlariYukle();
     } on ApiHatasi catch (hata) {
       if (!mounted) {
@@ -126,9 +139,7 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
       });
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(hata.mesaj)),
-        );
+        ..showSnackBar(SnackBar(content: Text(hata.mesaj)));
       if (hata.durumKodu == 404) {
         await _kayitlariYukle();
       }
@@ -142,10 +153,7 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (_) => GirisEkrani(
-          api: widget.api,
-          baslangicUyarisi: uyari,
-        ),
+        builder: (_) => GirisEkrani(api: widget.api, baslangicUyarisi: uyari),
       ),
       (_) => false,
     );
@@ -168,8 +176,7 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
       return BosListeDurumu(
         ikon: Icons.hourglass_empty,
         baslik: 'Aktif kuyruk kaydınız yok',
-        aciklama:
-            'Dolu bir saate denk geldiğinizde "Kuyruğa katıl" düğmesiyle sıraya girebilirsiniz.',
+        aciklama: 'Dolu bir saate denk geldiğinizde "Kuyruğa katıl" düğmesiyle sıraya girebilirsiniz.',
         onYenile: _kayitlariYukle,
       );
     }
@@ -177,7 +184,9 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
     return RefreshIndicator(
       onRefresh: _kayitlariYukle,
       child: ListView.separated(
-        padding: const EdgeInsets.all(16),
+        key: const PageStorageKey('kuyruk'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: icerikBoslugu,
         itemCount: _kayitlar.length,
         separatorBuilder: (_, __) => const SizedBox(height: 10),
         itemBuilder: (context, index) {
@@ -186,16 +195,30 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
           final ayriliyor = _ayrilanKayitId == kayit.id;
 
           return Card(
-            child: ListTile(
-              leading: const CircleAvatar(
-                child: Icon(Icons.hourglass_top),
+            child: KayitSatiri(
+              ikon: Icons.hourglass_empty_rounded,
+              icerik: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Slot #${kayit.slotId}',
+                    style: tema.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Kayıt #${kayit.id}',
+                    style: tema.textTheme.bodySmall?.copyWith(
+                      color: tema.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  DurumEtiketi(
+                    kayit.durumEtiketi,
+                    renk: tema.colorScheme.primary,
+                  ),
+                ],
               ),
-              title: Text(
-                'Slot #${kayit.slotId}',
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              subtitle: Text('Kayıt #${kayit.id} • ${kayit.durumEtiketi}'),
-              trailing: OutlinedButton(
+              islem: OutlinedButton(
                 style: OutlinedButton.styleFrom(
                   foregroundColor: tema.colorScheme.error,
                 ),
@@ -203,12 +226,14 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
                     ? null
                     : () => _kuyruktanAyril(kayit),
                 child: ayriliyor
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                    ? const SizedBox.square(
+                        dimension: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          semanticsLabel: 'Kuyruktan ayrılıyor',
+                        ),
                       )
-                    : const Text('Ayrıl'),
+                    : const Text('Sıradan ayrıl'),
               ),
             ),
           );
@@ -221,7 +246,7 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Kuyruğum'),
+        automaticallyImplyLeading: widget.sekmeEtkin == null,
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -230,7 +255,7 @@ class _KuyrugumEkraniState extends State<KuyrugumEkrani> {
           ),
         ],
       ),
-      body: _icerikOlustur(context),
+      body: EkranAlani(baslik: 'Kuyruğum', icerik: _icerikOlustur(context)),
     );
   }
 }

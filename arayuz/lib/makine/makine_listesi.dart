@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../bildirim/bildirimlerim_ekrani.dart';
-import '../kuyruk/kuyrugum_ekrani.dart';
 import '../modeller/makine.dart';
+import '../ogrenci/ogrenci_sekmesi.dart';
+import '../ortak/arayuz_parcalari.dart';
 import '../ortak/durum_gorunumleri.dart';
+import '../ortak/uygulama_temasi.dart';
 import '../oturum/giris_ekrani.dart';
 import '../rapor/yonetici_raporu_ekrani.dart';
 import '../rezervasyon/bos_saatler.dart';
-import '../rezervasyon/rezervasyonlarim.dart';
 import '../servis/api_hatasi.dart';
 import '../servis/api_istemcisi.dart';
 
@@ -15,8 +15,9 @@ export '../modeller/makine.dart';
 
 class MakineListesiEkrani extends StatefulWidget {
   final ApiIstemcisi api;
+  final ValueChanged<OgrenciSekmesi>? onSekmeSec;
 
-  const MakineListesiEkrani({super.key, required this.api});
+  const MakineListesiEkrani({super.key, required this.api, this.onSekmeSec});
 
   @override
   State<MakineListesiEkrani> createState() => _MakineListesiEkraniState();
@@ -42,7 +43,9 @@ class _MakineListesiEkraniState extends State<MakineListesiEkrani> {
   Future<void> _makineleriYukle() async {
     final oturum = widget.api.oturum;
     if (oturum == null) {
-      _girisEkraninaDon('Oturum bilgisi bulunamadı. Lütfen tekrar giriş yapın.');
+      _girisEkraninaDon(
+        'Oturum bilgisi bulunamadı. Lütfen tekrar giriş yapın.',
+      );
       return;
     }
 
@@ -107,10 +110,7 @@ class _MakineListesiEkraniState extends State<MakineListesiEkrani> {
     });
 
     try {
-      await widget.api.arizaBildir(
-        makineId: makine.id,
-        aciklama: aciklama,
-      );
+      await widget.api.arizaBildir(makineId: makine.id, aciklama: aciklama);
       if (!mounted) {
         return;
       }
@@ -152,10 +152,7 @@ class _MakineListesiEkraniState extends State<MakineListesiEkrani> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (_) => GirisEkrani(
-          api: widget.api,
-          baslangicUyarisi: uyari,
-        ),
+        builder: (_) => GirisEkrani(api: widget.api, baslangicUyarisi: uyari),
       ),
       (_) => false,
     );
@@ -163,81 +160,167 @@ class _MakineListesiEkraniState extends State<MakineListesiEkrani> {
 
   Color _durumRengi(BuildContext context, String durum) {
     final renkler = Theme.of(context).colorScheme;
-    switch (durum) {
-      case 'BOS':
-        return Colors.green.shade700;
-      case 'CALISIYOR':
-        return Colors.orange.shade800;
-      case 'ARIZALI':
-        return renkler.error;
-      default:
-        return renkler.secondary;
-    }
+    return switch (durum) {
+      'BOS' => renkler.primary,
+      'CALISIYOR' => uyariRengi,
+      'ARIZALI' => renkler.error,
+      _ => renkler.onSurfaceVariant,
+    };
   }
 
-  Widget _hizliGezinmeCubugu(BuildContext context) {
-    final oturum = widget.api.oturum;
-    if (oturum == null) {
-      return const SizedBox.shrink();
-    }
+  void _sayfayiAc(Widget ekran) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => ekran));
+  }
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          if (oturum.ogrenciMi) ...[
-            ActionChip(
-              avatar: const Icon(Icons.event_available, size: 18),
-              label: const Text('Rezervasyonlarım'),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => RezervasyonlarimEkrani(api: widget.api),
-                  ),
-                );
-              },
+  Widget _musaitlikPaneli(BuildContext context) {
+    final tema = Theme.of(context);
+    final bosMakineSayisi = _makineler
+        .where((makine) => makine.durum == 'BOS')
+        .length;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(18),
+      child: ColoredBox(
+        color: koyuYesilRenk,
+        child: Stack(
+          children: [
+            const Positioned(
+              width: 195,
+              top: -46,
+              bottom: -78,
+              right: -18,
+              child: ExcludeSemantics(
+                child: CustomPaint(painter: TamburDeseni()),
+              ),
             ),
-            ActionChip(
-              avatar: const Icon(Icons.hourglass_top, size: 18),
-              label: const Text('Kuyruğum'),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => KuyrugumEkrani(api: widget.api),
+            Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  const IslemIkonu(
+                    Icons.check_circle_outline_rounded,
+                    renk: Color(0xFFDDF5DF),
+                    zemin: Color(0xFF295448),
                   ),
-                );
-              },
-            ),
-            ActionChip(
-              avatar: const Icon(Icons.notifications_outlined, size: 18),
-              label: const Text('Bildirimlerim'),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => BildirimlerimEkrani(api: widget.api),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Boş makine',
+                      style: tema.textTheme.titleMedium?.copyWith(
+                        color: const Color(0xFFF2FBF2),
+                      ),
+                    ),
                   ),
-                );
-              },
+                  const SizedBox(width: 12),
+                  Text(
+                    '$bosMakineSayisi / ${_makineler.length}',
+                    semanticsLabel:
+                        '${_makineler.length} makineden $bosMakineSayisi tanesi boş',
+                    style: tema.textTheme.headlineSmall?.copyWith(
+                      color: const Color(0xFFF2FBF2),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
-          if (oturum.yoneticiMi)
-            ActionChip(
-              avatar: const Icon(Icons.bar_chart, size: 18),
-              label: const Text('Yönetici Raporu'),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => YoneticiRaporuEkrani(api: widget.api),
+        ),
+      ),
+    );
+  }
+
+  Widget _makineKarti(BuildContext context, Makine makine) {
+    final tema = Theme.of(context);
+    final arizaGonderiliyor = _arizaBildirilenMakineId == makine.id;
+    final arizaBildirilebilir = widget.api.oturum?.ogrenciMi ?? false;
+
+    void bosSaatleriAc() {
+      _sayfayiAc(
+        BosSaatlerEkrani(
+          api: widget.api,
+          makine: makine,
+          onSekmeSec: widget.onSekmeSec,
+        ),
+      );
+    }
+
+    return Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          InkWell(
+            onTap: bosSaatleriAc,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  IslemIkonu(
+                    makine.tur == 'KURUTMA'
+                        ? Icons.air_rounded
+                        : Icons.local_laundry_service_outlined,
+                    boyut: 48,
                   ),
-                );
-              },
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(makine.ad, style: tema.textTheme.titleMedium),
+                        const SizedBox(height: 3),
+                        Text(
+                          '${makine.turEtiketi} · #${makine.id}',
+                          style: tema.textTheme.bodySmall?.copyWith(
+                            color: tema.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        DurumEtiketi(
+                          makine.durumEtiketi,
+                          renk: _durumRengi(context, makine.durum),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
+          ),
+          const Divider(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                TextButton.icon(
+                  onPressed: bosSaatleriAc,
+                  icon: const Icon(Icons.arrow_forward_rounded, size: 17),
+                  iconAlignment: IconAlignment.end,
+                  label: const Text('Boş saatleri gör'),
+                ),
+                if (arizaBildirilebilir)
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      foregroundColor: tema.colorScheme.onSurfaceVariant,
+                    ),
+                    onPressed:
+                        makine.arizaliMi || _arizaBildirilenMakineId != null
+                        ? null
+                        : () => _arizaBildir(makine),
+                    icon: arizaGonderiliyor
+                        ? const SizedBox.square(
+                            dimension: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              semanticsLabel: 'Arıza bildiriliyor',
+                            ),
+                          )
+                        : const Icon(Icons.flag_outlined, size: 17),
+                    label: Text(makine.arizaliMi ? 'Arızalı' : 'Arıza bildir'),
+                  ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -256,12 +339,11 @@ class _MakineListesiEkraniState extends State<MakineListesiEkrani> {
       );
     }
 
-    final oturum = widget.api.oturum;
-    if (oturum?.camasirhaneId == null) {
+    if (widget.api.oturum?.camasirhaneId == null) {
       return const BosListeDurumu(
-        ikon: Icons.info_outline,
+        ikon: Icons.info_outline_rounded,
         baslik: 'Atanmış çamaşırhane bulunamadı',
-        aciklama: 'Bu hesap herhangi bir çamaşırhaneye bağlı görünmüyor.',
+        aciklama: 'Bu hesap bir çamaşırhaneye bağlı değil.',
       );
     }
 
@@ -269,7 +351,6 @@ class _MakineListesiEkraniState extends State<MakineListesiEkrani> {
       return BosListeDurumu(
         ikon: Icons.local_laundry_service_outlined,
         baslik: 'Kayıtlı makine bulunamadı',
-        aciklama: 'Çamaşırhanenizde şu anda listelenecek makine yok.',
         onYenile: _makineleriYukle,
       );
     }
@@ -277,114 +358,16 @@ class _MakineListesiEkraniState extends State<MakineListesiEkrani> {
     return RefreshIndicator(
       onRefresh: _makineleriYukle,
       child: ListView.separated(
-        padding: const EdgeInsets.all(16),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: icerikBoslugu,
         itemCount: _makineler.length + 1,
-        separatorBuilder: (_, __) => const SizedBox(height: 10),
-        itemBuilder: (context, index) {
-          if (index == 0) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text(
-                '${oturum!.eposta} • Çamaşırhane #${oturum.camasirhaneId}',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-              ),
-            );
-          }
-
-          final makine = _makineler[index - 1];
-          final durumRengi = _durumRengi(context, makine.durum);
-          final arizaGonderiliyor = _arizaBildirilenMakineId == makine.id;
-
-          return Card(
-            child: Column(
-              children: [
-                ListTile(
-                  leading: CircleAvatar(
-                    child: Icon(
-                      makine.tur == 'KURUTMA'
-                          ? Icons.dry_cleaning
-                          : Icons.local_laundry_service,
-                    ),
-                  ),
-                  title: Text(makine.ad),
-                  subtitle: Text('Makine #${makine.id} • ${makine.turEtiketi}'),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: durumRengi.withAlpha(30),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          makine.durumEtiketi,
-                          style: TextStyle(
-                            color: durumRengi,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      const Icon(Icons.chevron_right),
-                    ],
-                  ),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => BosSaatlerEkrani(
-                          api: widget.api,
-                          makine: makine,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                if (oturum!.ogrenciMi)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton.icon(
-                          style: TextButton.styleFrom(
-                            foregroundColor:
-                                Theme.of(context).colorScheme.error,
-                          ),
-                          onPressed:
-                              makine.arizaliMi || _arizaBildirilenMakineId != null
-                                  ? null
-                                  : () => _arizaBildir(makine),
-                          icon: arizaGonderiliyor
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : const Icon(
-                                  Icons.report_problem_outlined,
-                                  size: 18,
-                                ),
-                          label: Text(
-                            makine.arizaliMi ? 'Arızalı' : 'Arıza Bildir',
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          );
-        },
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
+        itemBuilder: (context, index) => index == 0
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: _musaitlikPaneli(context),
+              )
+            : _makineKarti(context, _makineler[index - 1]),
       ),
     );
   }
@@ -392,42 +375,38 @@ class _MakineListesiEkraniState extends State<MakineListesiEkrani> {
   @override
   Widget build(BuildContext context) {
     final oturum = widget.api.oturum;
+    final camasirhaneId = oturum?.camasirhaneId;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Makine Listesi'),
+        automaticallyImplyLeading: widget.onSekmeSec == null,
+        title: const UygulamaImzasi(),
         actions: [
           if (oturum?.yoneticiMi ?? false)
             IconButton(
-              icon: const Icon(Icons.bar_chart),
-              tooltip: 'Yönetici Raporu',
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => YoneticiRaporuEkrani(api: widget.api),
-                  ),
-                );
-              },
+              icon: const Icon(Icons.bar_chart_rounded),
+              tooltip: 'Yönetici raporu',
+              onPressed: () =>
+                  _sayfayiAc(YoneticiRaporuEkrani(api: widget.api)),
             ),
           IconButton(
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh_rounded),
             tooltip: 'Yenile',
             onPressed: _yukleniyor ? null : _makineleriYukle,
           ),
           IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: 'Çıkış Yap',
+            icon: const Icon(Icons.logout_rounded),
+            tooltip: 'Çıkış yap',
             onPressed: _cikisYap,
           ),
         ],
       ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _hizliGezinmeCubugu(context),
-          Expanded(child: _icerikOlustur(context)),
-        ],
+      body: EkranAlani(
+        baslik: 'Makineler',
+        aciklama: camasirhaneId == null
+            ? null
+            : 'Çamaşırhane #$camasirhaneId · ${oturum!.eposta}',
+        icerik: _icerikOlustur(context),
       ),
     );
   }
@@ -461,24 +440,32 @@ class _ArizaBildirDialogState extends State<_ArizaBildirDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text('${widget.makine.ad} - Arıza Bildir'),
+      title: const Text('Arıza bildir'),
+      scrollable: true,
       content: Form(
         key: _formAnahtari,
-        child: TextFormField(
-          controller: _aciklamaDenetleyici,
-          maxLines: 3,
-          autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Arıza açıklaması',
-            hintText: 'Örn: Makine su almıyor.',
-            border: OutlineInputBorder(),
-          ),
-          validator: (deger) {
-            if (deger == null || deger.trim().isEmpty) {
-              return 'Lütfen arıza açıklaması girin.';
-            }
-            return null;
-          },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(widget.makine.ad),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _aciklamaDenetleyici,
+              maxLines: 3,
+              autofocus: true,
+              decoration: const InputDecoration(
+                labelText: 'Arıza açıklaması',
+                hintText: 'Örn: Makine su almıyor.',
+              ),
+              validator: (deger) {
+                if (deger == null || deger.trim().isEmpty) {
+                  return 'Lütfen arıza açıklaması girin.';
+                }
+                return null;
+              },
+            ),
+          ],
         ),
       ),
       actions: [
@@ -486,10 +473,7 @@ class _ArizaBildirDialogState extends State<_ArizaBildirDialog> {
           onPressed: () => Navigator.pop(context),
           child: const Text('Vazgeç'),
         ),
-        FilledButton(
-          onPressed: _gonder,
-          child: const Text('Bildir'),
-        ),
+        FilledButton(onPressed: _gonder, child: const Text('Bildir')),
       ],
     );
   }

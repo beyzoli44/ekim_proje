@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'arayuz_parcalari.dart';
+
 class YuklemeDurumu extends StatelessWidget {
   final String mesaj;
 
@@ -8,12 +10,15 @@ class YuklemeDurumu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(),
+            const SizedBox.square(
+              dimension: 24,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
             const SizedBox(height: 16),
             Text(
               mesaj,
@@ -45,12 +50,12 @@ class BosListeDurumu extends StatelessWidget {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(ikon, size: 56, color: tema.colorScheme.outline),
+            IslemIkonu(ikon, boyut: 58),
             const SizedBox(height: 16),
             Text(
               baslik,
@@ -98,15 +103,16 @@ class HataDurumu extends StatelessWidget {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              baglantiHatasiMi ? Icons.wifi_off : Icons.error_outline,
-              size: 56,
-              color: tema.colorScheme.error,
+            IslemIkonu(
+              baglantiHatasiMi ? Icons.wifi_off_rounded : Icons.error_outline,
+              boyut: 58,
+              renk: tema.colorScheme.error,
+              zemin: tema.colorScheme.errorContainer,
             ),
             const SizedBox(height: 16),
             Text(

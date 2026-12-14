@@ -2,7 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../modeller/bildirim.dart';
 import '../modeller/makine.dart';
+import '../ogrenci/ogrenci_sekmesi.dart';
+import '../ortak/arayuz_parcalari.dart';
 import '../ortak/durum_gorunumleri.dart';
+import '../ortak/uygulama_temasi.dart';
 import '../ortak/tarih_bicimleyici.dart';
 import '../oturum/giris_ekrani.dart';
 import '../rezervasyon/bos_saatler.dart';
@@ -11,8 +14,15 @@ import '../servis/api_istemcisi.dart';
 
 class BildirimlerimEkrani extends StatefulWidget {
   final ApiIstemcisi api;
+  final bool? sekmeEtkin;
+  final ValueChanged<OgrenciSekmesi>? onSekmeSec;
 
-  const BildirimlerimEkrani({super.key, required this.api});
+  const BildirimlerimEkrani({
+    super.key,
+    required this.api,
+    this.sekmeEtkin,
+    this.onSekmeSec,
+  });
 
   @override
   State<BildirimlerimEkrani> createState() => _BildirimlerimEkraniState();
@@ -29,6 +39,18 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
+        _bildirimleriYukle();
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant BildirimlerimEkrani oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.sekmeEtkin != true || oldWidget.sekmeEtkin == true) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && widget.sekmeEtkin == true && !_yukleniyor) {
         _bildirimleriYukle();
       }
     });
@@ -89,12 +111,16 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
       }
     }
 
-    if (!mounted) {
+    if (!mounted || widget.sekmeEtkin == false) {
       return;
     }
 
     if (makineler.isEmpty) {
-      Navigator.pop(context);
+      if (widget.onSekmeSec case final onSekmeSec?) {
+        onSekmeSec(OgrenciSekmesi.makineler);
+      } else {
+        Navigator.maybePop(context);
+      }
       return;
     }
 
@@ -153,6 +179,7 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
         builder: (_) => BosSaatlerEkrani(
           api: widget.api,
           makine: hedefMakine,
+          onSekmeSec: widget.onSekmeSec,
         ),
       ),
     );
@@ -165,10 +192,7 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (_) => GirisEkrani(
-          api: widget.api,
-          baslangicUyarisi: uyari,
-        ),
+        builder: (_) => GirisEkrani(api: widget.api, baslangicUyarisi: uyari),
       ),
       (_) => false,
     );
@@ -191,8 +215,7 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
       return BosListeDurumu(
         ikon: Icons.notifications_none,
         baslik: 'Henüz bildiriminiz yok',
-        aciklama:
-            'Kuyrukta beklediğiniz bir saat açıldığında bildirim burada görünür.',
+        aciklama: 'Kuyrukta beklediğiniz bir saat açıldığında bildirim burada görünür.',
         onYenile: _bildirimleriYukle,
       );
     }
@@ -200,7 +223,9 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
     return RefreshIndicator(
       onRefresh: _bildirimleriYukle,
       child: ListView.separated(
-        padding: const EdgeInsets.all(16),
+        key: const PageStorageKey('bildirimler'),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: icerikBoslugu,
         itemCount: _bildirimler.length,
         separatorBuilder: (_, __) => const SizedBox(height: 10),
         itemBuilder: (context, index) {
@@ -209,20 +234,14 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
 
           return Card(
             child: Padding(
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      CircleAvatar(
-                        backgroundColor: tema.colorScheme.primary.withAlpha(30),
-                        child: Icon(
-                          Icons.notifications_active_outlined,
-                          color: tema.colorScheme.primary,
-                        ),
-                      ),
+                      const IslemIkonu(Icons.notifications_outlined),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -259,10 +278,10 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
                     const SizedBox(height: 12),
                     Align(
                       alignment: Alignment.centerRight,
-                      child: FilledButton.icon(
+                      child: TextButton.icon(
                         onPressed: () => _bosSaatlereGit(bildirim),
                         icon: const Icon(Icons.schedule, size: 18),
-                        label: const Text('Boş Saatlere Git'),
+                        label: const Text('Boş saatleri gör'),
                       ),
                     ),
                   ],
@@ -279,7 +298,7 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Bildirimlerim'),
+        automaticallyImplyLeading: widget.sekmeEtkin == null,
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -288,7 +307,10 @@ class _BildirimlerimEkraniState extends State<BildirimlerimEkrani> {
           ),
         ],
       ),
-      body: _icerikOlustur(context),
+      body: EkranAlani(
+        baslik: 'Bildirimlerim',
+        icerik: _icerikOlustur(context),
+      ),
     );
   }
 }

@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../kuyruk/kuyrugum_ekrani.dart';
 import '../modeller/makine.dart';
 import '../modeller/slot.dart';
+import '../ogrenci/ogrenci_sekmesi.dart';
+import '../ortak/arayuz_parcalari.dart';
 import '../ortak/durum_gorunumleri.dart';
+import '../ortak/uygulama_temasi.dart';
 import '../ortak/tarih_bicimleyici.dart';
 import '../oturum/giris_ekrani.dart';
 import '../servis/api_hatasi.dart';
@@ -13,11 +16,13 @@ import 'rezervasyonlarim.dart';
 class BosSaatlerEkrani extends StatefulWidget {
   final ApiIstemcisi api;
   final Makine makine;
+  final ValueChanged<OgrenciSekmesi>? onSekmeSec;
 
   const BosSaatlerEkrani({
     super.key,
     required this.api,
     required this.makine,
+    this.onSekmeSec,
   });
 
   @override
@@ -126,6 +131,8 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
         ..showSnackBar(
           const SnackBar(content: Text('Rezervasyon oluşturuldu.')),
         );
+      if (_ogrenciSekmesineDon(OgrenciSekmesi.rezervasyonlar)) return;
+
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -149,9 +156,7 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
 
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(hata.mesaj)),
-        );
+        ..showSnackBar(SnackBar(content: Text(hata.mesaj)));
 
       // SLOT_DOLU, MAKINE_ARIZALI veya 404 durumlarında boş saatleri yenile.
       if (hata.cakismaMi || hata.durumKodu == 404) {
@@ -187,7 +192,7 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
             action: SnackBarAction(
               label: 'Kuyruğum',
               onPressed: () {
-                if (!mounted) {
+                if (!mounted || _ogrenciSekmesineDon(OgrenciSekmesi.kuyruk)) {
                   return;
                 }
                 Navigator.push(
@@ -221,6 +226,16 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
     }
   }
 
+  bool _ogrenciSekmesineDon(OgrenciSekmesi sekme) {
+    final onSekmeSec = widget.onSekmeSec;
+    if (onSekmeSec == null) return false;
+    if (ModalRoute.of(context)?.isCurrent == true) {
+      Navigator.pop(context);
+      onSekmeSec(sekme);
+    }
+    return true;
+  }
+
   void _girisEkraninaDon(String uyari) {
     if (!mounted) {
       return;
@@ -228,46 +243,45 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (_) => GirisEkrani(
-          api: widget.api,
-          baslangicUyarisi: uyari,
-        ),
+        builder: (_) => GirisEkrani(api: widget.api, baslangicUyarisi: uyari),
       ),
       (_) => false,
     );
   }
 
   Widget _tarihSecimCubugu(BuildContext context) {
-    return Material(
-      color: Theme.of(context).colorScheme.primary.withAlpha(15),
+    return Card(
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 4),
         child: Row(
           children: [
             IconButton(
               tooltip: 'Önceki gün',
-              icon: const Icon(Icons.chevron_left),
+              icon: const Icon(Icons.chevron_left_rounded),
               onPressed: _yukleniyor
                   ? null
                   : () => _tarihDegistir(
-                        _seciliTarih.subtract(const Duration(days: 1)),
-                      ),
+                      _seciliTarih.subtract(const Duration(days: 1)),
+                    ),
             ),
             Expanded(
               child: TextButton.icon(
                 onPressed: _yukleniyor ? null : _tarihSeciciAc,
-                icon: const Icon(Icons.calendar_today, size: 18),
-                label: Text(TarihBicimleyici.etiketliTarih(_seciliTarih)),
+                icon: const Icon(Icons.calendar_today_outlined, size: 17),
+                label: Text(
+                  TarihBicimleyici.etiketliTarih(_seciliTarih),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
             IconButton(
               tooltip: 'Sonraki gün',
-              icon: const Icon(Icons.chevron_right),
+              icon: const Icon(Icons.chevron_right_rounded),
               onPressed: _yukleniyor
                   ? null
                   : () => _tarihDegistir(
-                        _seciliTarih.add(const Duration(days: 1)),
-                      ),
+                      _seciliTarih.add(const Duration(days: 1)),
+                    ),
             ),
           ],
         ),
@@ -282,7 +296,10 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      color: tema.colorScheme.errorContainer,
+      decoration: BoxDecoration(
+        color: tema.colorScheme.errorContainer,
+        borderRadius: BorderRadius.circular(14),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -303,7 +320,7 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
                 ),
               ),
               IconButton(
-                visualDensity: VisualDensity.compact,
+                tooltip: 'Uyarıyı kapat',
                 icon: Icon(
                   Icons.close,
                   size: 18,
@@ -333,7 +350,7 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.hourglass_top, size: 18),
-                label: Text('Kuyruğa katıl (Slot #$kuyrukSlotId)'),
+                label: const Text('Kuyruğa katıl'),
               ),
             ),
           ],
@@ -369,36 +386,47 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
     return RefreshIndicator(
       onRefresh: _slotlariYukle,
       child: ListView.separated(
-        padding: const EdgeInsets.all(16),
+        physics: const AlwaysScrollableScrollPhysics(),
+        padding: icerikBoslugu,
         itemCount: _slotlar.length,
         separatorBuilder: (_, __) => const SizedBox(height: 10),
         itemBuilder: (context, index) {
           final slot = _slotlar[index];
           final buSlotIsleniyor = _islemdekiSlotId == slot.id;
 
+          final tema = Theme.of(context);
           return Card(
-            child: ListTile(
-              leading: const CircleAvatar(
-                child: Icon(Icons.schedule),
+            child: KayitSatiri(
+              ikon: Icons.schedule_rounded,
+              icerik: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    TarihBicimleyici.saatAraligi(slot.baslangic, slot.bitis),
+                    style: tema.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Slot #${slot.id}',
+                    style: tema.textTheme.bodySmall?.copyWith(
+                      color: tema.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
-              title: Text(
-                TarihBicimleyici.saatAraligi(slot.baslangic, slot.bitis),
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-              subtitle: Text(
-                '${TarihBicimleyici.ekranTarihi(slot.baslangic)} • Slot #${slot.id}',
-              ),
-              trailing: FilledButton(
+              islem: FilledButton(
                 onPressed: _islemdekiSlotId != null
                     ? null
                     : () => _rezervasyonOlustur(slot),
                 child: buSlotIsleniyor
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                    ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          semanticsLabel: 'Rezervasyon oluşturuluyor',
+                        ),
                       )
-                    : const Text('Onayla'),
+                    : const Text('Ayır'),
               ),
             ),
           );
@@ -411,7 +439,6 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('${widget.makine.ad} - Boş Saatler'),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -420,12 +447,24 @@ class _BosSaatlerEkraniState extends State<BosSaatlerEkrani> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          _tarihSecimCubugu(context),
-          if (_uyariMesaji != null) _uyariBandiniOlustur(context),
-          Expanded(child: _listeIcerigi(context)),
-        ],
+      body: EkranAlani(
+        baslik: 'Boş saatler',
+        aciklama: widget.makine.ad,
+        icerik: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+              child: _tarihSecimCubugu(context),
+            ),
+            if (_uyariMesaji != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: _uyariBandiniOlustur(context),
+              ),
+            Expanded(child: _listeIcerigi(context)),
+          ],
+        ),
       ),
     );
   }
