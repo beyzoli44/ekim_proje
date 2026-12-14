@@ -112,9 +112,9 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 ### 14. Beyza Mazıcı — Flutter rezervasyon ekranlarını gerçek API'ye bağla
 **Dal:** `feature/flutter-rezervasyon-entegrasyonu` · **İnceleyen:** Ayşe Beyza
 
-- [ ] Giriş ekranını ekle. Sunucu adresini yapılandırmadan al ve giriş sonrası token'ı isteklerde kullan. Makine listesi, boş saatler, rezervasyon oluşturma, rezervasyonlarım ve iptal işlemlerini 04, 10 ve 13'teki API'lere bağla.
-- [ ] Yükleme, boş liste, giriş hatası ve bağlantı hatası durumlarını ekranda göster. `SLOT_DOLU` cevabında “Bu saat dolu”, `MAKINE_ARIZALI` cevabında “Makine şu anda kullanılamıyor” mesajını göster ve boş saatleri yenile.
-- [ ] **Geçiş koşulu.** A emülatörden rezervasyon yapabiliyor ve ekran yeniden açılınca kayıt veritabanından geliyor. B'nin önceden açık tuttuğu boş saat ekranından gelen çakışan isteği `409` alıyor. PR birleşti.
+- [x] Giriş ekranını ekle. Sunucu adresini yapılandırmadan al ve giriş sonrası token'ı isteklerde kullan. Makine listesi, boş saatler, rezervasyon oluşturma, rezervasyonlarım ve iptal işlemlerini 04, 10 ve 13'teki API'lere bağla.
+- [x] Yükleme, boş liste, giriş hatası ve bağlantı hatası durumlarını ekranda göster. `SLOT_DOLU` cevabında “Bu saat dolu”, `MAKINE_ARIZALI` cevabında “Makine şu anda kullanılamıyor” mesajını göster ve boş saatleri yenile.
+- [x] **Geçiş koşulu.** A emülatörden rezervasyon yapabiliyor ve ekran yeniden açılınca kayıt veritabanından geliyor. B'nin önceden açık tuttuğu boş saat ekranından gelen çakışan isteği `409` alıyor. PR birleşti.
 
 ### 15. Ayşe Beyza — İlk demoyu güncel development üzerinden doğrula
 
