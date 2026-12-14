@@ -1,6 +1,6 @@
 # 15. adım — İlk demo yerel doğrulama sonuçları
 
-14 Aralık 2026 tarihinde backend ve Flutter, `development` dalının **aee2f376347720f037b970634d4c3c97391ddf95** commit'inden alınan aynı kaynak kopyasıyla sınandı. Sonraki commit'lerin bu raporla test edildiği iddia edilmez.
+14 Aralık 2026 tarihinde ilk backend ve Flutter kontrolleri, `development` dalının **aee2f376347720f037b970634d4c3c97391ddf95** commit'inden alınan aynı kaynak kopyasıyla yapıldı. Aşağıdaki web ve Android sonuçları bu sürüme aittir. Sonraki API ve pgAdmin doğrulaması **d07b216c7682256d2eec45b3bcaf6dc1b99bed0e** kaynak sürümüyle tamamlandı; ayrıntıları [pgAdmin raporunda](15_pgadmin_dogrulama.md) bulunur.
 
 ## Ortam
 
@@ -39,9 +39,13 @@ Yetkisiz iptal kontrolü doğrudan yerel API üzerinden yapıldı; B'nin arayüz
 
 JSON sonuçları bağımsız API kontrolüne, HTTP kayıtları web ekran akışına aittir. Android sonuçları yukarıdaki gözlem tablosunda ayrıca belirtilmiştir.
 
-## Ekip demosunda kalan gösterim
+## Tamamlanma ve ekip demosu teyidi
 
-Yerel teknik kontroller tamamlandı. TODO'daki ekip üyelerinin birlikte canlı gösterimi ve pgAdmin gösterimi henüz yapılmış sayılmaz. Geçiş koşulu bu nedenle açık kalır.
+Yerel teknik kontroller ve pgAdmin gösterimi tamamlandı. Son kontrolde `camasirhane_demo` veritabanında A'ya ait tek aktif rezervasyon pgAdmin'de görüldü; B'nin iptal isteği `403` döndü, A'nın iptali `204` ile tamamlandı ve tek `AKTIF → IPTAL` geçmiş satırı pgAdmin'de gösterildi. Slot yeniden boş kaldı.
+
+Ayşe Beyza, ekiple aynı `development` sürümünde giriş, makine listesi, rezervasyon, dolu saat uyarısı ve iptal akışının tamamını gösterdiklerini teyit etti. Bu bilgi ekip demosuna ilişkin kullanıcı teyididir; yukarıdaki teknik kontrollerden ayrı değerlendirilir. Ekip demosunun commit kimliği ayrıca kaydedilmediğinden belirli bir commit'e bağlanmaz. TODO 15'in tüm kutuları bu teyit ve tamamlanan kontroller doğrultusunda işaretlendi.
+
+## Aynı gösterimi tekrar yapmak için
 
 1. Ekip aynı `development` commit'ini seçer. API ve Flutter bu commit'ten çalıştırılır. Yeni, ayrı bir demo veritabanına `schema.sql` ve `ornek_veri.sql` uygulanır; mevcut çalışma veritabanı sıfırlanmaz.
 2. Sağlık kontrolü, iki öğrenci girişi ve iki makine gösterilir. B boş slot ekranını açık tutar; A slotu alır ve rezervasyonlarım ekranını yeniden açar.
@@ -49,7 +53,7 @@ Yerel teknik kontroller tamamlandı. TODO'daki ekip üyelerinin birlikte canlı 
 4. A iptal etmeden önce pgAdmin'de aşağıdaki ilk iki sorgu gösterilir. Tek aktif kayıt bulunmalı ve `kullanici_id = 101` olmalıdır.
 5. B'nin oturumuyla A'nın **o gösterimde oluşan** rezervasyon kimliğine `DELETE /api/rezervasyonlar/{id}` isteği gönderilir. `403` beklenir; kayıt aktif kalmalıdır. Kanıtlardaki `4` veya `6` kimlikleri yeni gösterimde sabit kullanılmaz.
 6. A uygulamadan iptal eder. pgAdmin'de geçmiş sorgusu gösterilir; ilgili rezervasyon için tek `AKTIF → IPTAL` satırı beklenir. Aktif kayıt sayısı `0` olmalı ve B yenileyince slot yeniden görünmelidir.
-7. Bu gösterimler tamamlanınca TODO'nun kalan maddeleri ve geçiş koşulu işaretlenir. Kuyruk demosu için gerekli slot ve kullanıcı verileri ayrıca hazırlanır.
+7. Kuyruk demosu için gerekli slot ve kullanıcı verileri ayrıca hazırlanır. Bu doğrulama sonunda slot boş bırakıldı; kuyruk için ek kayıtlar bu adımda oluşturulmadı.
 
 ```sql
 -- A rezervasyon aldıktan sonra, iptalden önce:
