@@ -108,6 +108,7 @@ Diğer kişiler komutlardaki dal adını kendi ilk dalıyla değiştirsin. Her P
 2. **`feature/ariza-bakim-bildirim-sql`**
    - [ ] `veri_tabani/sql/05_ariza_bakim_bildirim.sql` içine `ariza`, `bakim`, `bildirim` ve `bildirim_turu` tablolarını yaz. Arızayı makineye ve bildiren kullanıcıya, bakımı arızaya ve görevliye, bildirimi öğrenciye, slota ve bildirim türüne bağla. Sıra bildirimi için aynı öğrenci ve slotta yinelenen kayıtları önle.
    - [ ] `bakim_kaydet(ariza_id, gorevli_id, aciklama)` prosedürü açık arızaya bir bakım kaydı açıp aynı işlemde arızayı kapatsın. Kapalı arıza için tekrar çağrıldığında ikinci bakım kaydı oluşmasın. Parametreleri Baki'ye, bildirim tablosu alanlarını Büşra'ya ver. pgAdmin'de bakım, arıza durumu ve örnek bildirim satırını göster.
+   - [x] `trg_arizali_makine_rezervasyon_engelle` trigger'ı ile arızalı makineye yeni rezervasyon yapılmasını engelle. Makine arızalansa bile öğrencinin mevcut rezervasyonunu iptal edebildiğini doğrula.
 3. **`feature/flutter-rezervasyon-entegrasyonu`**
    - [ ] Makine, rezervasyon ve oturum API'leri birleştikten sonra giriş ekranını ekle ve ilk üç ekranı gerçek API'lere bağla. Yükleme, boş liste ve hata durumlarını ekranda göster. `409` gelirse “Bu saat dolu” mesajı ver ve boş saatleri yenile. Öğrenci A ile rezervasyon yap, uygulamayı yeniden açıp kaydı doğrula. Öğrenci B ile aynı saati almaya çalış ve A'nın kaydının korunduğunu göster.
 4. **`feature/flutter-kuyruk-ariza-rapor`**
@@ -116,7 +117,7 @@ Diğer kişiler komutlardaki dal adını kendi ilk dalıyla değiştirsin. Her P
 ### İki ders için teslim sırası
 
 1. **İlk birleşen sürüm.** Beş SQL parçası, örnek veri, oturum, makine listeleme ve rezervasyon API'leri üzerinde ilk demo akışını `development` dalından çalıştırın. Sonraki demoya iptal, kuyruk ve bildirimi, son demoya arıza, bakım, ceza ve raporu ekleyin.
-2. **Veritabanı Yönetim Sistemleri.** Emir boş veritabanına şema kurulumunu ve ER diyagramını, Büşra makine durum geçmişini, Ayşe Beyza çakışma kısıtını ve trigger'ı, Rana rapor view'ını, Beyza Mazıcı bakım prosedürünü aynı veriler üzerinde göstersin.
+2. **Veritabanı Yönetim Sistemleri.** Emir boş veritabanına şema kurulumunu ve ER diyagramını, Büşra makine durum geçmişini, Ayşe Beyza çakışma kısıtını ve trigger'ı, Rana rapor view'ını, Beyza Mazıcı arızalı makineye rezervasyonu engelleyen trigger'ı ve bakım prosedürünü aynı veriler üzerinde göstersin.
 3. **Yazılım Tasarımı ve Kalıpları.** Emir Command, Proxy, Singleton ve Facade'ı göstersin. Büşra Factory Method, State, Strategy, Observer ve Repository'yi göstersin. Her kalıp için ilgili UML dosyasını açın ve kalıbı kullanan API çağrısını veya kullanıcı işlemini çalıştırın.
 
 ---

@@ -1,6 +1,6 @@
 # Çamaşırhane veritabanı
 
-Uygulama PostgreSQL kullanır. Spring Boot tabloları otomatik oluşturmaz (`ddl-auto: none`). İlk kurulumda [schema.sql](schema.sql) dosyasını çalıştırın. Bu dosya [sql/](sql/) klasöründeki 01–05 betiklerini birleştirir ve 20 tablo, 2 tetikleyici, 2 prosedür, 1 görünüm ve 1 materyalize görünüm oluşturur.
+Uygulama PostgreSQL kullanır. Spring Boot tabloları otomatik oluşturmaz (`ddl-auto: none`). İlk kurulumda [schema.sql](schema.sql) dosyasını çalıştırın. Bu dosya [sql/](sql/) klasöründeki 01–05 betiklerini birleştirir ve 20 tablo, 3 tetikleyici, 2 prosedür, 1 görünüm ve 1 materyalize görünüm oluşturur.
 
 Tabloların ilişkilerini [ER diyagramında](er_diyagrami.md), demo hesaplarının giriş bilgilerini [oturum belgesinde](../arayuz/api/oturum.md) bulabilirsiniz.
 
@@ -30,14 +30,17 @@ ORDER BY makine_id;
 
 ### Tetikleyiciler (Triggers)
 
-Tetikleyiciler, ilgili satır güncellendiğinde otomatik çalışır.
+Tetikleyiciler, ilgili satır eklendiğinde veya güncellendiğinde otomatik çalışır.
 
 - [`trg_rezervasyon_iptal_gecmisi`](sql/03_rezervasyon_tablolari.sql#L64) — Bir rezervasyonun durumu `IPTAL` olarak değiştiğinde, güncellemeden sonra rezervasyon kimliğini ve durum değişikliğini `rezervasyon_gecmisi` tablosuna kaydeder. Zaten iptal edilmiş bir rezervasyon için ikinci kayıt oluşturmaz.
 - [`trg_ariza_kapanma_zamani`](sql/05_ariza_bakim_bildirim.sql#L41) — Bir arıza `ACIK` durumundan `KAPALI` durumuna geçtiğinde, satır kaydedilmeden önce boş olan `kapanma_zamani` alanını `now()` ile doldurur. Girilmiş bir zamanı korur. Hem doğrudan SQL güncellemelerinde hem de `bakim_kaydet` çağrısında çalışır.
+- [`trg_arizali_makine_rezervasyon_engelle`](sql/05_ariza_bakim_bildirim.sql#L75) — Aktif bir rezervasyon oluşturulurken, yeniden etkinleştirilirken veya başka bir slota taşınırken hedef makinenin durumunu kontrol eder. Makine `ARIZALI` ise işlemi reddeder. Mevcut rezervasyonlar korunur ve iptal edilebilir.
+
+Mevcut bir kurulumda bu son tetikleyiciyi eklemek için PostgreSQL 14 ve üzeri sürümlerde [SQL 05 dosyasının 47–79. satırlarını](sql/05_ariza_bakim_bildirim.sql#L47-L79) Query Tool içinde çalıştırın.
 
 ### Prosedürler (Procedures)
 
-- [`bakim_kaydet`](sql/05_ariza_bakim_bildirim.sql#L80) — [Arıza servisi](../alan_servis/src/main/java/com/camasirhane/ariza/JdbcArizaKayitlari.java#L67) bu prosedüre arıza kimliğini, görevli kimliğini ve bakım açıklamasını iletir. Prosedür açık arıza için bir bakım kaydı ekler ve arızayı kapatır. Arıza zaten kapalıysa işlem yapmadan döner.
+- [`bakim_kaydet`](sql/05_ariza_bakim_bildirim.sql#L114) — [Arıza servisi](../alan_servis/src/main/java/com/camasirhane/ariza/JdbcArizaKayitlari.java#L67) bu prosedüre arıza kimliğini, görevli kimliğini ve bakım açıklamasını iletir. Prosedür açık arıza için bir bakım kaydı ekler ve arızayı kapatır. Arıza zaten kapalıysa işlem yapmadan döner.
 - [`gunluk_makine_rezervasyon_ozeti_yenile()`](sql/04_kuyruk_ceza_rapor.sql#L63) — Günlük rezervasyon raporunu yeniden hesaplar. Yenileme sırasında önceki sonuçlar okunabilir.
 
 ### Görünüm (View)

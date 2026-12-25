@@ -65,6 +65,7 @@ Bu liste [README'deki kişi bazlı görevleri](README.md#kişi-bazında-yapılac
 
 - [x] `veri_tabani/sql/05_ariza_bakim_bildirim.sql` içine `ariza`, `bakim`, `bildirim` ve `bildirim_turu` tablolarını ekle. Arızayı makine ve bildiren kullanıcıya, bakımı arıza ve görevliye, bildirimi kullanıcı, slot ve bildirim türüne bağla. Aynı öğrenci ve slot için yinelenen sıra bildirimini engelle.
 - [x] `bakim_kaydet(ariza_id, gorevli_id, aciklama)` prosedürü açık arızaya bakım kaydı ekleyip arızayı kapatsın. Kapalı arızada aynı çağrının tekrarı ikinci bakım satırı üretmesin. Baki'ye imzayı ve sonucu, Büşra'ya bildirim tablosu alanlarını PR üzerinden aktar.
+- [x] `05_ariza_bakim_bildirim.sql` ve `schema.sql` içine `trg_arizali_makine_rezervasyon_engelle` trigger'ını ekle. Arızalı makinede yeni ve yeniden etkinleştirilen rezervasyonların reddedildiğini, iptalin geçmişe yazıldığını doğrula.
 - [x] **Geçiş koşulu.** SQL 01–05 kuruluyor. pgAdmin'de ilk bakım çağrısı bir satır ekleyip arızayı kapatıyor, tekrar çağrıda bakım sayısı bir kalıyor ve PR birleşti.
 
 ## Rezervasyonu uçtan uca çalıştırın
