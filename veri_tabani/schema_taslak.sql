@@ -232,4 +232,26 @@ left join public.slot s on s.makine_id = m.id
 left join public.rezervasyon r on r.slot_id = s.id and r.durum = 'AKTIF'
 group by m.id;
 
+-- Slotun başlangıç gününe göre makine başına rezervasyon sayıları.
+create materialized view public.gunluk_makine_rezervasyon_ozeti as
+select
+    (s.baslangic at time zone 'Europe/Istanbul')::date as slot_tarihi,
+    s.makine_id,
+    count(*) filter (where r.durum = 'AKTIF') as aktif_rezervasyon_sayisi,
+    count(*) filter (where r.durum = 'IPTAL') as iptal_rezervasyon_sayisi
+from public.slot s
+join public.rezervasyon r on r.slot_id = s.id
+group by slot_tarihi, s.makine_id;
+
+create unique index uq_gunluk_makine_rezervasyon_ozeti
+    on public.gunluk_makine_rezervasyon_ozeti (slot_tarihi, makine_id);
+
+create procedure public.gunluk_makine_rezervasyon_ozeti_yenile()
+language plpgsql
+as $$
+begin
+    refresh materialized view concurrently public.gunluk_makine_rezervasyon_ozeti;
+end;
+$$;
+
 commit;
