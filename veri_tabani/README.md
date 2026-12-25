@@ -2,9 +2,14 @@
 
 [ER diyagramı](er_diyagrami.md) SQL parçalarındaki tablo ilişkilerini gösterir. [Demo verisi](ornek_veri.sql), çamaşırhane 1, iki makine, iki öğrenci, yönetici, slot 1001, bir ceza türü ve `SIRA_GELDI` bildirim türü kurar. Slot, dosyanın çalıştırıldığı günü izleyen gün Türkiye saatiyle 10.00–11.00 arasındadır. Giriş bilgileri [oturum belgesinde](../arayuz/api/oturum.md) bulunur.
 
-Boş veritabanına önce [birleşik şemayı](schema.sql), ardından `ornek_veri.sql` dosyasını yükleyin. Birleşik şema, `sql/` içindeki 01–05 dosyalarının 20 tablosunu, rezervasyon iptal trigger'ını, rapor view'ını ve bakım prosedürünü kurar.
+Boş veritabanına önce [birleşik şemayı](schema.sql), ardından `ornek_veri.sql` dosyasını yükleyin. Birleşik şema, `sql/` içindeki 01–05 dosyalarının 20 tablosunu, iki tetikleyiciyi, rapor görünümünü ve bakım prosedürünü kurar.
 
 > Not: Backend (Spring Boot) tablo oluşturmaz (`ddl-auto: none`). Tabloların oluşması için bu klasördeki `.sql` dosyasının pgAdmin'de çalıştırılması gerekir.
+
+## Tetikleyiciler (Triggers)
+
+- [`trg_rezervasyon_iptal_gecmisi`](sql/03_rezervasyon_tablolari.sql) — `rezervasyon.durum` değeri `IPTAL` olarak değiştiğinde güncellemeden sonra (`AFTER UPDATE`) `rezervasyon_gecmisi` tablosuna rezervasyon kimliğini, eski durumu ve yeni durumu kaydeder. Aynı rezervasyon tekrar `IPTAL` olarak güncellenirse yeni bir geçmiş kaydı oluşmaz.
+- [`trg_ariza_kapanma_zamani`](sql/05_ariza_bakim_bildirim.sql) — `ariza.durum` değeri `ACIK` durumundan `KAPALI` durumuna geçtiğinde satır kaydedilmeden önce (`BEFORE UPDATE`) `kapanma_zamani` alanı boşsa `now()` ile doldurur. Varsa mevcut veya güncellemede verilen zamanı korur. Hem doğrudan SQL güncellemelerinde hem de `bakim_kaydet` prosedürü arızayı kapattığında çalışır.
 
 ## pgAdmin'de `camasirhane` veritabanını oluşturma
 
